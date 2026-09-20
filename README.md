@@ -10,7 +10,7 @@ This repository contains the source code for my personal portfolio website, host
 
 ## About
 
-I am a Data Scientist based in Manchester specialising in:
+I am a Data Scientist based in Manchester, available immediately, specialising in:
 
 - Evaluation framework design
 - Predictive modelling and driver analysis
@@ -18,13 +18,23 @@ I am a Data Scientist based in Manchester specialising in:
 - Computer vision and scalable data pipelines
 - Industry benchmarking and decision intelligence
 
-My work spans government policy evaluation, wellbeing analytics at scale, and AI risk research.
+My work spans government policy evaluation, occupational health data platforms, wellbeing analytics at scale, and AI risk research.
 
 ---
 
-## Current Role
+## Most Recent Role
 
-**Data Scientist – Robertson Cooper (Oct 2025 – Present)**  
+**Data Scientist – IPRS Group (Oct 2025 – Aug 2026)**  
+Occupational health and workforce wellbeing group. Concurrent workstreams across IPRS Health and Robertson Cooper. Available immediately.
+
+**IPRS Health: Reporting and Data Platform**  
+- Saved 40 hours of team effort per week by migrating 255 legacy Excel reports onto a single Power BI framework, redefining KPIs with 8 team leads  
+- Delivered a reusable data product covering 450,000+ patient records across eight teams, building a cloud data warehouse in Microsoft Fabric with Gen2 Dataflows and automated pipelines  
+- Established a single source of truth across 90+ tables through star schema design in SQL, Power Query and DAX  
+- Standardised auditable patient data handling organisation-wide through a layered governance framework of pseudonymisation, row-level security and role-based access control  
+- Trained 6 analysts to a shared coding standard via SQL and Fabric bootcamps  
+
+**Robertson Cooper: Client Workforce Analytics**  
 - Integrated analyses across 12 validated wellbeing metrics to identify organisational risk hotspots and trend shifts  
 - Built benchmarking frameworks on 56,000+ survey records with Git-versioned CI/CD workflows  
 - Developed predictive driver models explaining up to ~75% variance in organisational outcomes  
@@ -56,9 +66,12 @@ My work spans government policy evaluation, wellbeing analytics at scale, and AI
 Python (Pandas, NumPy, Scikit-learn, OpenCV, TensorFlow, Keras), R, Java, JavaScript  
 
 **Data & Visualisation**  
-SQL, NoSQL, Databricks, Power BI, Tableau, Excel  
+SQL, NoSQL, Databricks, Power BI (DAX), Power Query, Tableau, Excel  
 
-**Cloud & DevOps**  
-AWS (S3, SageMaker), Azure, GCP, Jenkins, Docker, Git  
+**Data Platforms & Cloud**  
+Microsoft Fabric (Gen2 Dataflows, star schema modelling), AWS (S3, Athena, Redshift, SageMaker), Azure, GCP, Jenkins, Docker, Git  
+
+**Governance**  
+Pseudonymisation, row-level security, role-based access control, GDPR  
 
 ---

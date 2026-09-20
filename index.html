@@ -87,12 +87,21 @@
     .tl-headline strong { color: var(--text); font-weight: 400; }
     .tl-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.85rem; }
     .tl-tag { font-family: var(--mono); font-size: 0.68rem; color: var(--accent2); background: rgba(0,170,255,0.07); padding: 0.2rem 0.5rem; border-radius: 3px; }
+    .tl-context { font-size: 0.82rem; color: var(--muted); font-weight: 300; margin-bottom: 1.1rem; line-height: 1.7; }
+    .tl-sub { margin-top: 1.4rem; padding-left: 0.9rem; border-left: 1px solid var(--border); }
+    .tl-sub:first-of-type { margin-top: 0; }
+    .tl-sub-title { font-family: var(--mono); font-size: 0.74rem; color: var(--accent); letter-spacing: 0.04em; margin-bottom: 0.6rem; }
+    .tl-list { list-style: none; }
+    .tl-list li { font-size: 0.88rem; color: var(--muted); font-weight: 300; line-height: 1.7; padding: 0.3rem 0 0.3rem 0.95rem; position: relative; }
+    .tl-list li::before { content: '▸'; color: var(--accent2); position: absolute; left: 0; font-size: 0.7rem; top: 0.55rem; }
+    .tl-list strong { color: var(--text); font-weight: 400; }
 
     /* PROJECTS */
     .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
     .proj-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; transition: border-color 0.2s, transform 0.2s; }
     .proj-card:hover { border-color: var(--accent); transform: translateY(-3px); }
     .proj-img { width: 100%; height: 180px; object-fit: cover; display: block; border-bottom: 1px solid var(--border); }
+    .proj-img-diagram { width: 100%; height: 180px; object-fit: contain; display: block; background: var(--bg2); border-bottom: 1px solid var(--border); }
     .proj-body { padding: 1.5rem; }
     .proj-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem; }
     .proj-title { font-size: 1rem; font-weight: 500; }
@@ -168,13 +177,13 @@
 <div class="hero">
   <div class="hero-eyebrow">
     <span class="hero-eyebrow-dot"></span>
-    <span class="hero-eyebrow-text">open to interesting work &amp; collaboration</span>
+    <span class="hero-eyebrow-text">available immediately &middot; open to interesting work &amp; collaboration</span>
   </div>
   <h1>I help organisations<br>build analytics they can<br><em>actually act on.</em></h1>
   <p class="hero-desc">
-    Data scientist with <strong>6+ years</strong> across government policy, AI safety, and HR analytics.
-    I care about <strong>rigorous methodology</strong>, reproducible pipelines, and findings that don't
-    get lost in a slide deck.
+    Data scientist with <strong>6+ years</strong> across government policy, AI safety, occupational health
+    and HR analytics. I care about <strong>rigorous methodology</strong>, reproducible pipelines, and findings
+    that don't get lost in a slide deck.
   </p>
   <div class="hero-btns">
     <a href="#contact" class="btn-primary">Let's talk</a>
@@ -185,16 +194,18 @@
     <span class="pill-item">regulatory evaluation design</span>
     <span class="pill-item">AI risk analytics</span>
     <span class="pill-item">predictive systems</span>
+    <span class="pill-item">data platforms &amp; governance</span>
   </div>
   <div class="hero-code">analyst = {
   focus: "decisions that hold up",
   experience: "6+ years",
   location: "Manchester, UK",
   domains: ["HR analytics",
+            "data platforms",
             "AI policy",
             "biometrics",
             "evaluation"],
-  status: "open to interesting work"
+  status: "available immediately"
 }</div>
 </div>
 
@@ -210,7 +221,7 @@
       <div>
         <div class="about-text">
           <p>I specialise in turning complex, high-stakes data problems into analysis that decision-makers can trust. That means <strong>defensible methodology</strong>, not just impressive numbers — and findings communicated clearly enough that they actually change something.</p>
-          <p>I've worked across government policy evaluation, UKRI-backed research, and large-scale organisational analytics. The thread across all of it: someone needed to make a decision, and the data wasn't yet in a shape that made that possible.</p>
+          <p>I've worked across government policy evaluation, UKRI-backed research, occupational health data platforms, and large-scale organisational analytics. The thread across all of it: someone needed to make a decision, and the data wasn't yet in a shape that made that possible.</p>
         </div>
         <div class="stat-row">
           <div class="stat"><div class="stat-num">6+</div><div class="stat-lbl">years experience</div></div>
@@ -244,38 +255,53 @@
 
       <div class="tl-item">
         <div>
-          <div class="tl-date">Oct 2025<br>Present</div>
-          <div class="tl-current">↑ current</div>
+          <div class="tl-date">Oct 2025<br>Aug 2026</div>
+          <div class="tl-current">↑ most recent</div>
         </div>
         <div>
-          <div class="tl-company">Robertson Cooper</div>
+          <div class="tl-company">IPRS Group</div>
           <div class="tl-role">Data Scientist</div>
-          <div class="tl-headline">Built predictive models across <strong>56,000+ employee records</strong> that explained ~75% of variance in productivity and attrition — giving people teams a benchmark they could finally act on.</div>
-          <div class="tl-tags"><span class="tl-tag">Python</span><span class="tl-tag">Scikit-learn</span><span class="tl-tag">SQL</span><span class="tl-tag">Benchmarking</span></div>
+          <div class="tl-context">Occupational health and workforce wellbeing group. Concurrent workstreams across IPRS Health and Robertson Cooper.</div>
+
+          <div class="tl-sub">
+            <div class="tl-sub-title">IPRS Health: Reporting and Data Platform</div>
+            <ul class="tl-list">
+              <li>Saved <strong>40 hours of team effort per week</strong> by migrating 255 legacy Excel reports onto a single Power BI framework, redefining KPIs with 8 team leads</li>
+              <li>Delivered a reusable data product covering <strong>450,000+ patient records</strong> across eight teams, building a cloud data warehouse in Microsoft Fabric with Gen2 Dataflows and automated pipelines</li>
+              <li>Established a single source of truth across <strong>90+ tables</strong> through star schema design in SQL, Power Query and DAX</li>
+              <li>Standardised auditable patient data handling organisation-wide through a layered governance framework of pseudonymisation, row-level security and role-based access control</li>
+              <li>Trained <strong>6 analysts</strong> to a shared coding standard via SQL and Fabric bootcamps</li>
+            </ul>
+          </div>
+
+          <div class="tl-sub">
+            <div class="tl-sub-title">Robertson Cooper: Client Workforce Analytics</div>
+            <ul class="tl-list">
+              <li>Analysed <strong>56,000+</strong> records of employee wellbeing survey data with SQL and Python, benchmarking each client against Robertson Cooper's own benchmark dataset</li>
+              <li>Developed regression models that explained <strong>~75%</strong> of the variation in productivity, wellbeing and staff turnover, helping clients identify the drivers to prioritise</li>
+              <li>Deployed the models and risk hotspot analysis across <strong>12 health measures</strong> as a reusable Python pipeline that refreshed with each new client dataset, presenting to executives at eight client organisations</li>
+            </ul>
+          </div>
+
+          <div class="tl-tags"><span class="tl-tag">Power BI</span><span class="tl-tag">Microsoft Fabric</span><span class="tl-tag">SQL</span><span class="tl-tag">DAX</span><span class="tl-tag">Python</span><span class="tl-tag">Data Governance</span></div>
         </div>
       </div>
 
       <div class="tl-item">
         <div>
-          <div class="tl-date">Jan 2025<br>Sep 2025</div>
+          <div class="tl-date">Feb 2024<br>Sep 2025</div>
         </div>
         <div>
           <div class="tl-company">Age Check Certification Scheme</div>
-          <div class="tl-role">Applied Data Scientist</div>
-          <div class="tl-headline">Led the analytical design of a <strong>£3.2M Australian Government evaluation</strong> of 52 biometric systems — findings directly shaped national online safety legislation.</div>
-          <div class="tl-tags"><span class="tl-tag">Python</span><span class="tl-tag">OpenCV</span><span class="tl-tag">AWS</span><span class="tl-tag">Policy</span></div>
-        </div>
-      </div>
-
-      <div class="tl-item">
-        <div>
-          <div class="tl-date">Feb 2024<br>Dec 2024</div>
-        </div>
-        <div>
-          <div class="tl-company">Age Check Certification Scheme</div>
-          <div class="tl-role">Data Scientist</div>
-          <div class="tl-headline">Architected GDPR-compliant pipelines for <strong>UKRI-backed deepfake detection research</strong> across 200,000+ facial image records and two jurisdictions.</div>
-          <div class="tl-tags"><span class="tl-tag">PySpark</span><span class="tl-tag">TensorFlow</span><span class="tl-tag">AWS S3</span><span class="tl-tag">GDPR</span></div>
+          <div class="tl-role">Applied Data Scientist<br>(promoted from Data Scientist)</div>
+          <div class="tl-context">Independent certification body for age assurance and biometric technology. Worked with regulator, vendor and academic partners.</div>
+          <ul class="tl-list">
+            <li>Improved biometric computer vision model accuracy from <strong>61% to 81%</strong> by tracing errors to source data and fixing them through deduplication, labelling correction and validation rules in an AWS S3 pipeline</li>
+            <li>Led the data work on a <strong>£3.2M</strong> government-funded Australian evaluation of <strong>52 biometric systems</strong>, designing sampling, validation and A/B testing across <strong>2,500+ participants</strong> and analysing results with AWS Athena and Redshift</li>
+            <li>Contributed to scalable data science infrastructure (SQL and PySpark pipelines on AWS S3) for UKRI-funded deepfake detection research, curating <strong>200,000+ image records</strong> across two jurisdictions under GDPR</li>
+            <li>Co-authored the published evaluation proposal report setting out the trial methodology, and presented findings to <strong>50+</strong> technical and non-technical stakeholders</li>
+          </ul>
+          <div class="tl-tags"><span class="tl-tag">Python</span><span class="tl-tag">PySpark</span><span class="tl-tag">OpenCV</span><span class="tl-tag">AWS</span><span class="tl-tag">A/B Testing</span><span class="tl-tag">GDPR</span></div>
         </div>
       </div>
 
@@ -284,10 +310,13 @@
           <div class="tl-date">Jan 2023<br>Jun 2023</div>
         </div>
         <div>
-          <div class="tl-company">EarthChain</div>
-          <div class="tl-role">Data Science Consultant</div>
-          <div class="tl-headline">Designed a <strong>KPI-driven investment ranking model</strong> and 7 Power BI dashboards to prioritise high-impact African sustainability projects.</div>
-          <div class="tl-tags"><span class="tl-tag">Power BI</span><span class="tl-tag">Python</span><span class="tl-tag">Agile</span></div>
+          <div class="tl-company">Earthchain</div>
+          <div class="tl-role">Data Consultant (pro bono, alongside MSc)</div>
+          <ul class="tl-list">
+            <li>Designed a weighted scoring model for <strong>1,500+</strong> carbon credit projects, scraped and validated from 3 ESG registries into MongoDB, to support investment decisions</li>
+            <li>Led six people to deliver <strong>7 Power BI dashboards</strong>, the <strong>top-ranked outcome</strong> across all teams on the programme</li>
+          </ul>
+          <div class="tl-tags"><span class="tl-tag">Power BI</span><span class="tl-tag">Python</span><span class="tl-tag">MongoDB</span><span class="tl-tag">Web Scraping</span><span class="tl-tag">Agile</span></div>
         </div>
       </div>
 
@@ -297,9 +326,12 @@
         </div>
         <div>
           <div class="tl-company">Quinbay Technology</div>
-          <div class="tl-role">Software Development Engineer in Test</div>
-          <div class="tl-headline">Scaled automated test frameworks and a <strong>Jenkins CI pipeline</strong> that cut deployment time by 20+ hours per sprint and lifted automation coverage by 80%.</div>
-          <div class="tl-tags"><span class="tl-tag">JavaScript</span><span class="tl-tag">Jenkins</span><span class="tl-tag">CI/CD</span><span class="tl-tag">Appium</span></div>
+          <div class="tl-role">Senior Software Development Engineer in Test</div>
+          <ul class="tl-list">
+            <li>Created UI and API test frameworks (pytest, JavaScript, Appium) that increased automation coverage by <strong>80%</strong></li>
+            <li>Streamlined releases with a <strong>Jenkins CI</strong> pipeline, saving <strong>20+ hours per sprint</strong></li>
+          </ul>
+          <div class="tl-tags"><span class="tl-tag">Python</span><span class="tl-tag">pytest</span><span class="tl-tag">JavaScript</span><span class="tl-tag">Jenkins</span><span class="tl-tag">CI/CD</span><span class="tl-tag">Appium</span></div>
         </div>
       </div>
 
@@ -314,6 +346,30 @@
     <div class="section-label">projects</div>
     <h2>Selected work.</h2>
     <div class="projects-grid">
+
+      <div class="proj-card">
+        <img src="assets/iprs-data-platform.svg" alt="Reporting data platform: sources into a Microsoft Fabric warehouse, star schema modelling, Power BI reporting, governed at every layer" class="proj-img-diagram">
+        <div class="proj-body">
+          <div class="proj-top">
+            <div class="proj-title">Reporting Data Platform &amp; Governance</div>
+            <a href="project-iprs.html" target="_blank" class="proj-link">↗ read more</a>
+          </div>
+          <div class="proj-desc">Eight teams were running 255 separate Excel reports with no agreed definitions. I helped migrate them onto one Power BI framework built on a Microsoft Fabric warehouse, with star schema models across 90+ tables and governance applied at every layer, saving 40 hours of team effort a week.</div>
+          <div class="proj-tags"><span class="tag">Microsoft Fabric</span><span class="tag">Power BI</span><span class="tag">SQL</span><span class="tag">DAX</span><span class="tag">Data Governance</span></div>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <img src="assets/golden-dataset-pipeline.png" alt="Golden Dataset Pipeline: extract from a synthetic case management database, source checks with pandera, pseudonymisation, output checks and PII scan, deterministic train and eval split, versioned Parquet output with manifest" class="proj-img-diagram">
+        <div class="proj-body">
+          <div class="proj-top">
+            <div class="proj-title">Golden Dataset Pipeline</div>
+            <a href="project-golden-dataset.html" target="_blank" class="proj-link">↗ read more</a>
+          </div>
+          <div class="proj-desc">A demo pipeline turning a manual dataset of completed legal matters into a versioned, pseudonymised, quality-checked and repeatable dataset, with evaluation data for measuring whether an AI model improves. Synthetic data only.</div>
+          <div class="proj-tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">pandera</span><span class="tag">Parquet</span><span class="tag">GitHub Actions</span></div>
+        </div>
+      </div>
 
       <div class="proj-card">
         <img src="assets/wellbeing-dashboard.png" alt="Wellbeing Benchmark Dashboard" class="proj-img">
@@ -384,15 +440,15 @@
       <div class="skill-group">
         <h3>Data &amp; Cloud</h3>
         <div class="skill-item"><span class="skill-name">SQL &amp; NoSQL</span><div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Microsoft Fabric</span><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
         <div class="skill-item"><span class="skill-name">AWS (S3, SageMaker)</span><div class="skill-bar"><div class="skill-fill" style="width:83%"></div></div></div>
         <div class="skill-item"><span class="skill-name">Azure &amp; GCP</span><div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div></div>
-        <div class="skill-item"><span class="skill-name">Docker &amp; Jenkins</span><div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div></div>
       </div>
       <div class="skill-group">
         <h3>Analytics &amp; Viz</h3>
-        <div class="skill-item"><span class="skill-name">Power BI &amp; Tableau</span><div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Power BI &amp; DAX</span><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
         <div class="skill-item"><span class="skill-name">Experiment Design</span><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
-        <div class="skill-item"><span class="skill-name">Git &amp; CI/CD</span><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Data Governance</span><div class="skill-bar"><div class="skill-fill" style="width:86%"></div></div></div>
         <div class="skill-item"><span class="skill-name">Regulatory Eval.</span><div class="skill-bar"><div class="skill-fill" style="width:87%"></div></div></div>
       </div>
     </div>
@@ -461,4 +517,9 @@
   <span id="year"></span>
 </footer>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/c
+<script>
+  document.getElementById('year').textContent = '© ' + new Date().getFullYear();
+</script>
+
+</body>
+</html>

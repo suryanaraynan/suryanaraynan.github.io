@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Golden Dataset Pipeline — Surya Ramessh</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --accent: #00e5a0; --accent2: #0af; --bg: #0d0f14; --bg2: #13161e;
+      --bg3: #1a1e2a; --border: #ffffff14; --text: #e8eaf0; --muted: #7a7f94;
+      --mono: 'Space Mono', monospace; --sans: 'Sora', sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.6; }
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 2.5rem; border-bottom: 1px solid var(--border); background: var(--bg); position: sticky; top: 0; z-index: 100; }
+    .logo { font-family: var(--mono); font-size: 1rem; color: var(--accent); text-decoration: none; }
+    .back { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; transition: color 0.2s; }
+    .back:hover { color: var(--text); }
+    .hero { max-width: 860px; margin: 0 auto; padding: 4rem 2.5rem 2rem; }
+    .section-label { font-family: var(--mono); font-size: 0.72rem; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.75rem; }
+    h1 { font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 1.25rem; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 2rem; }
+    .meta-item { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
+    .meta-item span { color: var(--accent); display: block; margin-bottom: 0.2rem; }
+    .tag { font-family: var(--mono); font-size: 0.7rem; color: var(--accent2); background: rgba(0,170,255,0.07); padding: 0.22rem 0.55rem; border-radius: 3px; display: inline-block; margin: 0.2rem 0.2rem 0.2rem 0; }
+    .repo-btn { font-family: var(--mono); font-size: 0.8rem; color: var(--accent); text-decoration: none; border: 1px solid rgba(0,229,160,0.35); padding: 0.6rem 1.1rem; border-radius: 4px; display: inline-block; margin-top: 1.5rem; transition: background 0.2s, color 0.2s; }
+    .repo-btn:hover { background: var(--accent); color: #000; }
+    .divider { height: 1px; background: var(--border); margin: 0 2.5rem; }
+    section { max-width: 860px; margin: 0 auto; padding: 3rem 2.5rem; }
+    h2 { font-size: 1.4rem; font-weight: 500; margin-bottom: 1.25rem; letter-spacing: -0.01em; }
+    p { font-size: 0.97rem; color: var(--muted); line-height: 1.9; font-weight: 300; margin-bottom: 1rem; }
+    .hero-img { width: 100%; border-radius: 8px; border: 1px solid var(--border); display: block; margin-bottom: 0.75rem; background: var(--bg2); }
+    .caption { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); text-align: center; margin-bottom: 3rem; }
+    .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin: 2rem 0; }
+    .stat-box { background: var(--bg2); padding: 1.5rem; }
+    .stat-num { font-family: var(--mono); font-size: 1.35rem; font-weight: 700; color: var(--accent); }
+    .stat-lbl { font-size: 0.78rem; color: var(--muted); margin-top: 0.3rem; }
+    .highlight-box { background: var(--bg2); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 1.25rem 1.5rem; margin: 1.5rem 0; }
+    .highlight-box p { margin: 0; font-size: 0.92rem; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .detail-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; }
+    .detail-card h3 { font-size: 0.8rem; font-family: var(--mono); color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1rem; }
+    .detail-card ul { list-style: none; }
+    .detail-card li { font-size: 0.86rem; color: var(--muted); padding: 0.5rem 0; border-bottom: 1px solid var(--border); display: flex; gap: 0.6rem; font-weight: 300; }
+    .detail-card li:last-child { border-bottom: none; }
+    .detail-card li::before { content: '→'; color: var(--accent); flex-shrink: 0; }
+    .steps { list-style: none; margin: 1.5rem 0; counter-reset: step; }
+    .steps li { position: relative; padding: 0.85rem 0 0.85rem 3rem; border-bottom: 1px solid var(--border); font-size: 0.9rem; color: var(--muted); font-weight: 300; line-height: 1.8; }
+    .steps li:last-child { border-bottom: none; }
+    .steps li::before { counter-increment: step; content: counter(step, decimal-leading-zero); position: absolute; left: 0; top: 0.95rem; font-family: var(--mono); font-size: 0.72rem; color: var(--accent2); }
+    .steps strong { color: var(--text); font-weight: 500; display: block; margin-bottom: 0.15rem; }
+    .note { font-family: var(--mono); font-size: 0.74rem; color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 0.9rem 1.1rem; margin-top: 2rem; line-height: 1.8; }
+    .note strong { color: var(--accent); font-weight: 400; }
+    .cta-bar { background: var(--bg2); border-top: 1px solid var(--border); padding: 2rem 2.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .cta-text { font-size: 0.9rem; color: var(--muted); }
+    .cta-text strong { color: var(--text); font-weight: 500; }
+    .btn-accent { background: var(--accent); color: #000; padding: 0.65rem 1.5rem; border-radius: 4px; text-decoration: none; font-size: 0.85rem; font-weight: 600; font-family: var(--mono); transition: opacity 0.2s; }
+    .btn-accent:hover { opacity: 0.82; }
+    footer { padding: 1.5rem 2.5rem; display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); border-top: 1px solid var(--border); }
+    @media (max-width: 650px) { .two-col { grid-template-columns: 1fr; } nav { padding: 1rem 1.25rem; } .hero, section { padding-left: 1.25rem; padding-right: 1.25rem; } .divider { margin: 0 1.25rem; } .cta-bar { padding: 1.5rem 1.25rem; } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">surya.ramessh</a>
+  <a href="index.html#projects" class="back">← back to projects</a>
+</nav>
+
+<div class="hero">
+  <div class="section-label">personal demo · synthetic data</div>
+  <h1>Golden Dataset Pipeline</h1>
+  <div class="hero-meta">
+    <div class="meta-item"><span>type</span>Personal Demo Project</div>
+    <div class="meta-item"><span>data</span>Synthetic, Generated</div>
+    <div class="meta-item"><span>built</span>2026</div>
+    <div class="meta-item"><span>code</span>Public on GitHub</div>
+  </div>
+  <div>
+    <span class="tag">Python</span><span class="tag">SQL</span><span class="tag">pandera</span>
+    <span class="tag">Parquet</span><span class="tag">GitHub Actions</span><span class="tag">pytest</span><span class="tag">Pseudonymisation</span>
+  </div>
+  <a href="https://github.com/suryanaraynan/golden-dataset-pipeline" target="_blank" class="repo-btn">↗ view the repo</a>
+</div>
+
+<div class="divider"></div>
+
+<section>
+  <img src="assets/golden-dataset-pipeline.png" alt="Pipeline flowchart: extract from a synthetic case management database under a read-only login, source checks with pandera, pseudonymisation with HMAC tokens and date shifting, output checks and PII scan, deterministic train and eval split, versioned Parquet output with manifest. Re-identification keys are written to a restricted store and the salt comes from an environment variable or Key Vault." class="hero-img">
+  <div class="caption">the pipeline end to end · either check failing stops the run and publishes nothing</div>
+
+  <h2>The problem</h2>
+  <p>Plenty of organisations have a "golden dataset" that started as someone's careful manual exercise: a spreadsheet of completed cases, assembled by hand, correct at the time and never quite reproducible afterwards. It works right up until someone asks the two questions that matter. Can you rebuild it from source? And can you prove the AI you are building on it is getting better rather than worse?</p>
+  <p>Those questions are harder than they sound, because the honest answer usually involves personal data, a production system nobody wants queried heavily, and no record of which version of the data a given model was trained on.</p>
+
+  <p>So I built a small pipeline that takes a manual dataset of completed legal matters and turns it into something versioned, pseudonymised, quality-checked and repeatable, with the evaluation data needed to measure whether a model improves. Everything in it is synthetic.</p>
+
+  <div class="stat-grid">
+    <div class="stat-box"><div class="stat-num">1 command</div><div class="stat-lbl">rebuilds the dataset from source</div></div>
+    <div class="stat-box"><div class="stat-num">2 gates</div><div class="stat-lbl">source and output checks, fail loudly</div></div>
+    <div class="stat-box"><div class="stat-num">0 rows</div><div class="stat-lbl">published if either gate fails</div></div>
+    <div class="stat-box"><div class="stat-num">100%</div><div class="stat-lbl">synthetic data, generated not collected</div></div>
+  </div>
+
+  <h2>How it works</h2>
+  <ul class="steps">
+    <li><strong>Extract under least privilege</strong>A read-only login with SELECT on a single view, pulling incrementally by a completion-date watermark in small batches. The point is to put no meaningful load on the source system and to hold no more access than the job needs.</li>
+    <li><strong>Check the source before trusting it</strong>pandera schema checks on what came out: types, ranges, valid dates, nulls. If the source has drifted, the run stops here rather than quietly producing a subtly wrong dataset.</li>
+    <li><strong>Pseudonymise</strong>HMAC tokens for identifiers, postcodes truncated to district, dates shifted, and free-text notes scrubbed of personal detail. Re-identification keys are written to a separate restricted store, never into the output. The salt comes from an environment variable locally, and would come from Key Vault on Azure.</li>
+    <li><strong>Check the output before publishing it</strong>Schema validation plus a PII scan over the result. This is the gate that matters most: it is the one that catches a free-text field that slipped through the scrub. Failing here also stops the run.</li>
+    <li><strong>Split deterministically</strong>A reproducible train and evaluation split stratified by matter type, plus a small evaluation question-and-answer set built from the case notes. That set is the thing that lets someone say whether a model got better, instead of guessing.</li>
+    <li><strong>Version the result</strong>Each run writes a numbered snapshot: Parquet tables, the evaluation set, and a manifest recording row counts, schema, content hash and run time. A model trained last month can be traced back to the exact data it saw.</li>
+  </ul>
+
+  <div class="highlight-box">
+    <p>The design decision worth calling out is that both quality gates fail closed. A pipeline that degrades quietly is worse than one that stops, because a silently wrong golden dataset propagates into every model trained on it and nobody finds out until much later.</p>
+  </div>
+
+  <div class="two-col">
+    <div class="detail-card">
+      <h3>What it demonstrates</h3>
+      <ul>
+        <li>Least-privilege, low-impact extraction from a live source</li>
+        <li>Pseudonymisation with keys held separately from data</li>
+        <li>Quality gates that fail closed, at input and output</li>
+        <li>Versioned snapshots with a manifest for lineage</li>
+        <li>Evaluation data as a first-class output, not an afterthought</li>
+        <li>One command to rebuild, with tests running in CI</li>
+      </ul>
+    </div>
+    <div class="detail-card">
+      <h3>How it maps to a cloud platform</h3>
+      <ul>
+        <li>Orchestration into Data Factory or Fabric pipelines</li>
+        <li>Snapshots onto ADLS with RBAC per container</li>
+        <li>Salt and connection secrets into Key Vault</li>
+        <li>Managed Identity in place of stored credentials</li>
+        <li>Manifests feeding a catalogue for lineage</li>
+        <li>GitHub Actions promoting versions between environments</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>What it is not</h2>
+  <p>This is a demonstration of an approach, not a production system, and it is deliberately small enough to read in one sitting. The source is a generated conveyancing dataset standing in for a case management system; a real deployment would read from whatever the firm actually runs, over ODBC or a replica rather than the live database. The PII scrubbing is regex-based and would want a proper detection library behind it. There is no retention or deletion handling, which a real dataset built from client records would need from day one.</p>
+  <p>I built it with Claude Code, which is worth saying plainly rather than leaving someone to wonder.</p>
+
+  <div class="note"><strong>On the data:</strong> every record in this project is synthetic, generated with Faker for the purpose of the demo. No client, employer or case data of any kind was used, and the repository contains no real personal data.</div>
+</section>
+
+<div class="cta-bar">
+  <div class="cta-text"><strong>Interested in this kind of work?</strong> The code is public and I'm happy to walk through the design.</div>
+  <a href="index.html#contact" class="btn-accent">→ let's talk</a>
+</div>
+
+<footer>
+  <span>Surya Naraynan Ramessh</span>
+  <a href="index.html#projects" style="color:var(--muted);text-decoration:none;">← all projects</a>
+</footer>
+
+</body>
+</html>
