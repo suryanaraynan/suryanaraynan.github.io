@@ -95,6 +95,8 @@
     .tl-list li { font-size: 0.88rem; color: var(--muted); font-weight: 300; line-height: 1.7; padding: 0.3rem 0 0.3rem 0.95rem; position: relative; }
     .tl-list li::before { content: '▸'; color: var(--accent2); position: absolute; left: 0; font-size: 0.7rem; top: 0.55rem; }
     .tl-list strong { color: var(--text); font-weight: 400; }
+    .tl-list a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(0,229,160,0.35); transition: border-color 0.2s; }
+    .tl-list a:hover { border-bottom-color: var(--accent); }
 
     /* PROJECTS */
     .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
@@ -299,7 +301,7 @@
             <li>Improved biometric computer vision model accuracy from <strong>61% to 81%</strong> by tracing errors to source data and fixing them through deduplication, labelling correction and validation rules in an AWS S3 pipeline</li>
             <li>Led the data work on a <strong>£3.2M</strong> government-funded Australian evaluation of <strong>52 biometric systems</strong>, designing sampling, validation and A/B testing across <strong>2,500+ participants</strong> and analysing results with AWS Athena and Redshift</li>
             <li>Contributed to scalable data science infrastructure (SQL and PySpark pipelines on AWS S3) for UKRI-funded deepfake detection research, curating <strong>200,000+ image records</strong> across two jurisdictions under GDPR</li>
-            <li>Co-authored the published evaluation proposal report setting out the trial methodology, and presented findings to <strong>50+</strong> technical and non-technical stakeholders</li>
+            <li>Co-authored the published <a href="https://ageassurance.com.au/wp-content/uploads/2025/02/D-2.9-Evaluation-Proposal-Report.pdf" target="_blank">evaluation proposal report</a> setting out the trial methodology, and presented findings to <strong>50+</strong> technical and non-technical stakeholders</li>
           </ul>
           <div class="tl-tags"><span class="tl-tag">Python</span><span class="tl-tag">PySpark</span><span class="tl-tag">OpenCV</span><span class="tl-tag">AWS</span><span class="tl-tag">A/B Testing</span><span class="tl-tag">GDPR</span></div>
         </div>

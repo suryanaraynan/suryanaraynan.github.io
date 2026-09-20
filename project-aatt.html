@@ -46,6 +46,8 @@
     .detail-card li::before { content: '→'; color: var(--accent); flex-shrink: 0; }
     .pub-link { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--accent); font-family: var(--mono); font-size: 0.8rem; text-decoration: none; border: 1px solid var(--accent); padding: 0.5rem 1rem; border-radius: 4px; margin-top: 1rem; transition: background 0.2s, color 0.2s; }
     .pub-link:hover { background: var(--accent); color: #000; }
+    .pub-links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+    .pub-links .pub-link { margin-top: 0; }
     .cta-bar { background: var(--bg2); border-top: 1px solid var(--border); padding: 2rem 2.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
     .cta-text { font-size: 0.9rem; color: var(--muted); }
     .cta-text strong { color: var(--text); font-weight: 500; }
@@ -104,7 +106,10 @@
 
   <p>I designed and engineered a Python and SQL computer vision pipeline integrating cloud image sources across AWS, enabling automated age estimation at scale. The pipeline improved age-estimation performance by approximately 20% relative to baseline vendor models — a meaningful gain when applied across millions of users.</p>
 
-  <a href="https://ageassurance.com.au/report/" target="_blank" class="pub-link">↗ view public report</a>
+  <div class="pub-links">
+    <a href="https://ageassurance.com.au/wp-content/uploads/2025/02/D-2.9-Evaluation-Proposal-Report.pdf" target="_blank" class="pub-link">↗ evaluation proposal report (PDF)</a>
+    <a href="https://ageassurance.com.au/report/" target="_blank" class="pub-link">↗ trial findings &amp; published data</a>
+  </div>
 
   <div class="two-col" style="margin-top:2.5rem">
     <div class="detail-card">
