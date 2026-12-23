@@ -3,62 +3,71 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Predicting Dashboard Usability — Surya Ramessh</title>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <title>Interaction Patterns and Dashboard Usability — Surya Ramessh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --accent: #00e5a0; --accent2: #0af; --bg: #0d0f14; --bg2: #13161e;
-      --bg3: #1a1e2a; --border: #ffffff14; --text: #e8eaf0; --muted: #7a7f94;
-      --mono: 'Space Mono', monospace; --sans: 'Sora', sans-serif;
+      --accent: #00594C; --accent2: #7A2E4D; --bg: #FFFFFF; --bg2: #F5F6F3;
+      --bg3: #E9EBE5; --border: #D5D8D0; --text: #1D1F1C; --muted: #52564F;
+      --font: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
     }
     html { scroll-behavior: smooth; }
-    body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.6; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.6; }
     nav { display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 2.5rem; border-bottom: 1px solid var(--border); background: var(--bg); position: sticky; top: 0; z-index: 100; }
-    .logo { font-family: var(--mono); font-size: 1rem; color: var(--accent); text-decoration: none; }
-    .back { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; transition: color 0.2s; }
+    .logo { font-family: var(--font); font-size: 1rem; color: var(--accent); text-decoration: none; }
+    .back { font-family: var(--font); font-size: 0.88rem; color: var(--muted); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; transition: color 0.2s; }
     .back:hover { color: var(--text); }
     .hero { max-width: 860px; margin: 0 auto; padding: 4rem 2.5rem 2rem; }
-    .section-label { font-family: var(--mono); font-size: 0.72rem; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.75rem; }
-    h1 { font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 1.25rem; }
+    .section-label { font-family: var(--font); font-size: 0.84rem; color: var(--accent); margin-bottom: 0.75rem; }
+    h1 { font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 1.25rem; }
     .hero-meta { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 2rem; }
-    .meta-item { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
+    .meta-item { font-family: var(--font); font-size: 0.84rem; color: var(--muted); }
     .meta-item span { color: var(--accent); display: block; margin-bottom: 0.2rem; }
-    .tag { font-family: var(--mono); font-size: 0.7rem; color: var(--accent2); background: rgba(0,170,255,0.07); padding: 0.22rem 0.55rem; border-radius: 3px; display: inline-block; margin: 0.2rem 0.2rem 0.2rem 0; }
-    .tag-uni { font-family: var(--mono); font-size: 0.7rem; color: #34d399; background: rgba(52,211,153,0.07); border: 1px solid rgba(52,211,153,0.2); padding: 0.22rem 0.55rem; border-radius: 3px; display: inline-block; margin: 0.2rem 0.2rem 0.2rem 0; }
+    .tag { font-family: var(--font); font-size: 0.84rem; color: var(--accent2); background: rgba(122,46,77,0.09); padding: 0.22rem 0.55rem; border-radius: 3px; display: inline-block; margin: 0.2rem 0.2rem 0.2rem 0; }
+    .tag-uni { font-family: var(--font); font-size: 0.84rem; color: var(--accent); background: rgba(0,89,76,0.09); border: 1px solid rgba(0,89,76,0.25); padding: 0.22rem 0.55rem; border-radius: 3px; display: inline-block; margin: 0.2rem 0.2rem 0.2rem 0; }
     .divider { height: 1px; background: var(--border); margin: 0 2.5rem; }
     section { max-width: 860px; margin: 0 auto; padding: 3rem 2.5rem; }
-    h2 { font-size: 1.4rem; font-weight: 500; margin-bottom: 1.25rem; letter-spacing: -0.01em; }
-    p { font-size: 0.97rem; color: var(--muted); line-height: 1.9; font-weight: 300; margin-bottom: 1rem; }
+    h2 { font-size: 1.4rem; font-weight: 700; margin-bottom: 1.25rem; letter-spacing: -0.01em; }
+    p { font-size: 0.97rem; color: var(--muted); line-height: 1.9; font-weight: 400; margin-bottom: 1rem; }
     .hero-img { width: 100%; border-radius: 8px; border: 1px solid var(--border); display: block; margin-bottom: 3rem; }
     .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin: 2rem 0; }
     .stat-box { background: var(--bg2); padding: 1.5rem; }
-    .stat-num { font-family: var(--mono); font-size: 1.8rem; font-weight: 700; color: var(--accent); }
-    .stat-lbl { font-size: 0.78rem; color: var(--muted); margin-top: 0.3rem; }
+    .stat-num { font-family: var(--font); font-size: 1.8rem; font-weight: 700; color: var(--accent); }
+    .stat-lbl { font-size: 0.88rem; color: var(--muted); margin-top: 0.3rem; }
     .highlight-box { background: var(--bg2); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 1.25rem 1.5rem; margin: 1.5rem 0; }
-    .highlight-box p { margin: 0; font-size: 0.92rem; }
+    .highlight-box p { margin: 0; font-size: 0.95rem; }
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
     .detail-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; }
-    .detail-card h3 { font-size: 0.8rem; font-family: var(--mono); color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1rem; }
+    .detail-card h3 { font-size: 0.88rem; font-family: var(--font); color: var(--accent); margin-bottom: 1rem; }
     .detail-card ul { list-style: none; }
-    .detail-card li { font-size: 0.86rem; color: var(--muted); padding: 0.5rem 0; border-bottom: 1px solid var(--border); display: flex; gap: 0.6rem; font-weight: 300; }
+    .detail-card li { font-size: 0.95rem; color: var(--muted); padding: 0.5rem 0; border-bottom: 1px solid var(--border); display: flex; gap: 0.6rem; font-weight: 400; }
     .detail-card li:last-child { border-bottom: none; }
     .detail-card li::before { content: '→'; color: var(--accent); flex-shrink: 0; }
     .pipeline-row { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin: 1.5rem 0; }
-    .pipe-step { background: var(--bg2); border: 1px solid var(--border); border-radius: 6px; padding: 0.6rem 1rem; font-family: var(--mono); font-size: 0.75rem; color: var(--text); white-space: nowrap; }
-    .pipe-arrow { color: var(--accent); font-size: 0.9rem; flex-shrink: 0; }
+    .pipe-step { background: var(--bg2); border: 1px solid var(--border); border-radius: 6px; padding: 0.6rem 1rem; font-family: var(--font); font-size: 0.84rem; color: var(--text); white-space: nowrap; }
+    .pipe-arrow { color: var(--accent); font-size: 0.95rem; flex-shrink: 0; }
     .rq-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem 1.5rem; margin-bottom: 1rem; }
-    .rq-label { font-family: var(--mono); font-size: 0.7rem; color: var(--accent); margin-bottom: 0.5rem; }
-    .rq-text { font-size: 0.9rem; color: var(--text); font-weight: 400; }
-    .github-link { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--accent); font-family: var(--mono); font-size: 0.8rem; text-decoration: none; border: 1px solid var(--accent); padding: 0.5rem 1rem; border-radius: 4px; margin-top: 1rem; transition: background 0.2s, color 0.2s; }
-    .github-link:hover { background: var(--accent); color: #000; }
+    .rq-label { font-family: var(--font); font-size: 0.84rem; color: var(--accent); margin-bottom: 0.5rem; }
+    .rq-text { font-size: 0.95rem; color: var(--text); font-weight: 400; }
+    .github-link { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--accent); font-family: var(--font); font-size: 0.88rem; text-decoration: none; border: 1px solid var(--accent); padding: 0.5rem 1rem; border-radius: 4px; margin-top: 1rem; transition: background 0.2s, color 0.2s; }
+    .github-link:hover { background: var(--accent); color: #fff; }
     .cta-bar { background: var(--bg2); border-top: 1px solid var(--border); padding: 2rem 2.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
-    .cta-text { font-size: 0.9rem; color: var(--muted); }
-    .cta-text strong { color: var(--text); font-weight: 500; }
-    .btn-accent { background: var(--accent); color: #000; padding: 0.65rem 1.5rem; border-radius: 4px; text-decoration: none; font-size: 0.85rem; font-weight: 600; font-family: var(--mono); transition: opacity 0.2s; }
+    .cta-text { font-size: 0.95rem; color: var(--muted); }
+    .cta-text strong { color: var(--text); font-weight: 600; }
+    .btn-accent { background: var(--accent); color: #fff; padding: 0.65rem 1.5rem; border-radius: 4px; text-decoration: none; font-size: 0.95rem; font-weight: 600; font-family: var(--font); transition: opacity 0.2s; }
     .btn-accent:hover { opacity: 0.82; }
-    footer { padding: 1.5rem 2.5rem; display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); border-top: 1px solid var(--border); }
+    footer { padding: 1.5rem 2.5rem; display: flex; justify-content: space-between; font-size: 0.84rem; color: var(--muted); border-top: 1px solid var(--border); }
     @media (max-width: 650px) { .two-col { grid-template-columns: 1fr; } nav { padding: 1rem 1.25rem; } .hero, section { padding-left: 1.25rem; padding-right: 1.25rem; } .divider { margin: 0 1.25rem; } .cta-bar { padding: 1.5rem 1.25rem; } .pipeline-row { gap: 0.4rem; } }
+
+    /* readable sizes, sentence-case labels, visible keyboard focus */
+    :is(.section-label, .caption, .proj-flag, .edu-grade, .tl-sub-title, .svc-label)::first-letter, .meta-item span::first-letter { text-transform: uppercase; }
+    .nav-links a, .hero-eyebrow-text { display: inline-block; }
+    .nav-links a::first-letter, .hero-eyebrow-text::first-letter { text-transform: uppercase; }
+    :is(a, button):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
   </style>
 </head>
 <body>
@@ -70,50 +79,44 @@
 
 <div class="hero">
   <div class="section-label">HCI Research · University of Manchester · MSc Data Science</div>
-  <h1>Predicting Dashboard Usability from Interaction Patterns</h1>
+  <h1>Can Interaction Patterns Predict Dashboard Usability?</h1>
   <div class="hero-meta">
     <div class="meta-item"><span>institution</span>University of Manchester</div>
-    <div class="meta-item"><span>degree</span>MSc Data Science (Computer Science)</div>
+    <div class="meta-item"><span>degree</span>MSc Data Science (Merit)</div>
     <div class="meta-item"><span>year</span>2023</div>
     <div class="meta-item"><span>supervisor</span>Prof. Markel Vigo</div>
   </div>
   <div>
-    <span class="tag-uni">University of Manchester</span>
-    <span class="tag">Python</span><span class="tag">SVR</span><span class="tag">Sequential Pattern Mining</span>
-    <span class="tag">A/B Testing</span><span class="tag">Pandas</span><span class="tag">HCI</span><span class="tag">SPMF</span>
+    <span class="tag-uni">University of Manchester</span><span class="tag">Python</span><span class="tag">Sequential Pattern Mining</span><span class="tag">SPMF</span><span class="tag">SVR</span><span class="tag">pandas</span><span class="tag">HCI</span>
   </div>
 </div>
 
 <div class="divider"></div>
 
 <section>
-  <img src="assets/interaction-patterns.jpeg" alt="Frequency of interaction patterns — MSc Dissertation" class="hero-img">
+  <img src="assets/interaction-patterns.jpeg" alt="Bar chart: number of users against how many times a common interaction pattern was shown" class="hero-img">
 
   <h2>The research question</h2>
-  <p>Dashboards are everywhere — in healthcare, finance, operations, HR — but most organisations have no reliable way to know whether their dashboards are actually usable until users complain. Traditional usability testing is expensive, intrusive, and can't scale. Could passive interaction data — mouse movements, hovers, scrolls, clicks — be used to predict usability automatically?</p>
+  <p>Most organisations only learn a dashboard is hard to use when people complain. Usability testing is slow and expensive. Could the clicks, hovers and scrolls people already leave behind do the job instead?</p>
 
   <div class="rq-card">
     <div class="rq-label">RQ1</div>
-    <div class="rq-text">What are the most common patterns observed in user interactions on interactive dashboards?</div>
+    <div class="rq-text">What are the most common patterns in how people interact with dashboards?</div>
   </div>
   <div class="rq-card">
     <div class="rq-label">RQ2</div>
-    <div class="rq-text">Do common interaction patterns predict the usability characteristics of interactive dashboards?</div>
+    <div class="rq-text">Do those patterns predict how usable a dashboard is?</div>
   </div>
 
   <div class="stat-grid">
-    <div class="stat-box"><div class="stat-num">1.2M+</div><div class="stat-lbl">interaction events analysed</div></div>
-    <div class="stat-box"><div class="stat-num">63</div><div class="stat-lbl">participants across 8 dashboards</div></div>
-    <div class="stat-box"><div class="stat-num">7</div><div class="stat-lbl">common interaction patterns identified</div></div>
-    <div class="stat-box"><div class="stat-num">~62%</div><div class="stat-lbl">UX friction reduction</div></div>
+    <div class="stat-box"><div class="stat-num">1.1M</div><div class="stat-lbl">interaction events analysed</div></div>
+    <div class="stat-box"><div class="stat-num">50</div><div class="stat-lbl">participants, across 8 dashboards</div></div>
+    <div class="stat-box"><div class="stat-num">7</div><div class="stat-lbl">common interaction patterns found</div></div>
+    <div class="stat-box"><div class="stat-num">9</div><div class="stat-lbl">usability measures tested</div></div>
   </div>
 
   <h2>The methodology</h2>
-  <p>The study performed a secondary analysis on empirical data from 63 participants interacting with 8 dashboards — four with known usability problems, four with those problems corrected. This produced over 1.2 million low-level interaction events captured unobtrusively via a monitoring tool.</p>
-
-  <div class="highlight-box">
-    <p>The core innovation was a two-pipeline KDD (Knowledge Discovery in Databases) approach: the first extracted sequential interaction patterns using the VMSP algorithm; the second tested whether pattern frequency could predict 9 usability factors — including task efficiency, cognitive load, and user effectiveness.</p>
-  </div>
+  <p>This was a secondary analysis of data from an earlier University of Manchester study. In that study, 63 people used 8 dashboards: four with known usability problems and four with those problems corrected. Thirteen responses were discarded, which left 50 to analyse.</p>
 
   <div class="pipeline-row">
     <div class="pipe-step">JSON logs (50 users)</div>
@@ -124,48 +127,44 @@
     <div class="pipe-arrow">→</div>
     <div class="pipe-step">7 patterns</div>
     <div class="pipe-arrow">→</div>
-    <div class="pipe-step">SVR usability model</div>
+    <div class="pipe-step">SVR, 9 measures</div>
   </div>
 
-  <p>Pre-processing reduced 1,114,761 raw events to 16,907 meaningful interaction pairs by merging atomic events (mousedown + mouseup = click), broadening UI element categories, and removing training noise. The VMSP maximal sequential pattern mining algorithm was then applied, identifying 7 dominant patterns across 16 dashboard tasks.</p>
+  <p>Pre-processing reduced 1,114,761 raw events to 16,907 meaningful interaction pairs. It merged atomic events (mouse down plus mouse up becomes a click), grouped interface elements and removed training noise. Sequential pattern mining then ran across 16 dashboard tasks.</p>
 
   <h2>What I found</h2>
-  <p>The 7 most common patterns fell into three behavioural themes: inspection (hovering to examine elements), exploration (hovering and scrolling to navigate), and analysis (hovering, scrolling, and clicking to interrogate specific sections). These themes were consistent across different dashboards and tasks — suggesting generic user behaviour independent of dashboard content.</p>
-  <p>On usability prediction, Support Vector Regression was used to test whether pattern frequency could predict nine usability variables. Objective factors — task efficiency, effectiveness, and graph literacy — showed the lowest Mean Squared Error values, meaning the model was most predictive for these measurable outcomes. Subjective self-reported factors (cognitive load, frustration) were harder to predict from interaction data alone.</p>
+  <p><strong style="color:var(--text);font-weight:600">People behave in consistent ways.</strong> The 7 most common patterns fell into three themes: inspecting (hovering over elements), exploring (hovering and scrolling) and analysing (hovering, scrolling and clicking). They appeared across different dashboards and tasks.</p>
 
   <div class="highlight-box">
-    <p>A key practical finding: users who showed more interaction patterns (more exploration behaviour) were consistently less effective at answering dashboard tasks — even across different dashboards. This validated interaction patterns as a reliable signal of usability problems, not just individual user difficulty.</p>
+    <p>Counting patterns was not enough to predict usability. In the published notebook, Support Vector Regression on pattern frequency explained almost none of the variation in any of the nine measures.</p>
   </div>
 
-  <a href="https://github.com/ssuurryyaaa/UoM_Dissertation" target="_blank" class="github-link">↗ view source code on GitHub</a>
+  <p>That is a useful answer: usability cannot be read simply from how often a pattern occurs.</p>
 
-  <div class="two-col" style="margin-top:2.5rem">
+  <a href="https://github.com/suryanaraynan/UoM_Dissertation" target="_blank" rel="noopener" class="github-link">↗ view source code on GitHub</a>
+
+  <div class="two-col" style="margin-top:2.5rem;margin-bottom:2.5rem">
     <div class="detail-card">
       <h3>Technical approach</h3>
       <ul>
-        <li>1.2M+ JSON interaction events pre-processed in Python</li>
-        <li>VMSP maximal sequential pattern mining via SPMF</li>
+        <li>1.1M JSON events pre-processed in Python</li>
+        <li>VMSP sequential pattern mining in SPMF</li>
         <li>Thematic analysis of interaction sequences</li>
-        <li>Spearman correlation + SVR usability prediction</li>
-        <li>Cross-validation for model generalisation</li>
-        <li>Controlled A/B experiment design (4 problematic + 4 adapted dashboards)</li>
+        <li>Spearman correlation</li>
+        <li>Support Vector Regression with cross-validation</li>
       </ul>
     </div>
     <div class="detail-card">
-      <h3>Why it matters</h3>
+      <h3>What it showed</h3>
       <ul>
-        <li>Interaction logs can surface usability issues before user complaints</li>
-        <li>Consistent behavioural themes across different dashboards = generalisable method</li>
-        <li>Passive, unobtrusive data collection — no disruption to users</li>
-        <li>Objective usability metrics predictable from behavioural patterns</li>
-        <li>Framework applicable to any web-based dashboard or application</li>
+        <li>7 patterns shared across dashboards and tasks</li>
+        <li>Three behaviour themes: inspect, explore, analyse</li>
+        <li>Pattern frequency alone did not predict usability</li>
+        <li>Logs can be collected without interrupting users</li>
       </ul>
     </div>
   </div>
 
-  <h2>Why this matters for your organisation</h2>
-  <p>If you have a dashboard, portal, or analytics tool that users interact with, you likely have interaction logs sitting unused. This research shows that those logs are a direct window into where your users are struggling — without needing surveys, interviews, or usability labs.</p>
-  <p>The methodology is applicable to any product team, BI team, or analytics function that wants to move from anecdotal usability feedback to evidence-based design decisions. It's also directly relevant to any organisation evaluating third-party dashboards or data tools for procurement.</p>
 </section>
 
 <div class="cta-bar">

@@ -4,57 +4,66 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Deepfake Detection Research — Surya Ramessh</title>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --accent: #00e5a0; --accent2: #0af; --bg: #0d0f14; --bg2: #13161e;
-      --bg3: #1a1e2a; --border: #ffffff14; --text: #e8eaf0; --muted: #7a7f94;
-      --mono: 'Space Mono', monospace; --sans: 'Sora', sans-serif;
+      --accent: #00594C; --accent2: #7A2E4D; --bg: #FFFFFF; --bg2: #F5F6F3;
+      --bg3: #E9EBE5; --border: #D5D8D0; --text: #1D1F1C; --muted: #52564F;
+      --font: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
     }
     html { scroll-behavior: smooth; }
-    body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.6; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.6; }
     nav { display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 2.5rem; border-bottom: 1px solid var(--border); background: var(--bg); position: sticky; top: 0; z-index: 100; }
-    .logo { font-family: var(--mono); font-size: 1rem; color: var(--accent); text-decoration: none; }
-    .back { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; transition: color 0.2s; }
+    .logo { font-family: var(--font); font-size: 1rem; color: var(--accent); text-decoration: none; }
+    .back { font-family: var(--font); font-size: 0.88rem; color: var(--muted); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; transition: color 0.2s; }
     .back:hover { color: var(--text); }
     .hero { max-width: 860px; margin: 0 auto; padding: 4rem 2.5rem 2rem; }
-    .section-label { font-family: var(--mono); font-size: 0.72rem; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.75rem; }
-    h1 { font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 1.25rem; }
+    .section-label { font-family: var(--font); font-size: 0.84rem; color: var(--accent); margin-bottom: 0.75rem; }
+    h1 { font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 1.25rem; }
     .hero-meta { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 2rem; }
-    .meta-item { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
+    .meta-item { font-family: var(--font); font-size: 0.84rem; color: var(--muted); }
     .meta-item span { color: var(--accent); display: block; margin-bottom: 0.2rem; }
-    .tag { font-family: var(--mono); font-size: 0.7rem; color: var(--accent2); background: rgba(0,170,255,0.07); padding: 0.22rem 0.55rem; border-radius: 3px; display: inline-block; margin: 0.2rem 0.2rem 0.2rem 0; }
-    .tag-ukri { font-family: var(--mono); font-size: 0.7rem; color: #a78bfa; background: rgba(167,139,250,0.08); border: 1px solid rgba(167,139,250,0.2); padding: 0.22rem 0.55rem; border-radius: 3px; display: inline-block; margin: 0.2rem 0.2rem 0.2rem 0; }
+    .tag { font-family: var(--font); font-size: 0.84rem; color: var(--accent2); background: rgba(122,46,77,0.09); padding: 0.22rem 0.55rem; border-radius: 3px; display: inline-block; margin: 0.2rem 0.2rem 0.2rem 0; }
+    .tag-ukri { font-family: var(--font); font-size: 0.84rem; color: var(--accent); background: rgba(0,89,76,0.09); border: 1px solid rgba(0,89,76,0.25); padding: 0.22rem 0.55rem; border-radius: 3px; display: inline-block; margin: 0.2rem 0.2rem 0.2rem 0; }
     .divider { height: 1px; background: var(--border); margin: 0 2.5rem; }
     section { max-width: 860px; margin: 0 auto; padding: 3rem 2.5rem; }
-    h2 { font-size: 1.4rem; font-weight: 500; margin-bottom: 1.25rem; letter-spacing: -0.01em; }
-    p { font-size: 0.97rem; color: var(--muted); line-height: 1.9; font-weight: 300; margin-bottom: 1rem; }
+    h2 { font-size: 1.4rem; font-weight: 700; margin-bottom: 1.25rem; letter-spacing: -0.01em; }
+    p { font-size: 0.97rem; color: var(--muted); line-height: 1.9; font-weight: 400; margin-bottom: 1rem; }
     .hero-img { width: 100%; border-radius: 8px; border: 1px solid var(--border); display: block; margin-bottom: 3rem; }
     .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin: 2rem 0; }
     .stat-box { background: var(--bg2); padding: 1.5rem; }
-    .stat-num { font-family: var(--mono); font-size: 1.8rem; font-weight: 700; color: var(--accent); }
-    .stat-lbl { font-size: 0.78rem; color: var(--muted); margin-top: 0.3rem; }
+    .stat-num { font-family: var(--font); font-size: 1.8rem; font-weight: 700; color: var(--accent); }
+    .stat-lbl { font-size: 0.88rem; color: var(--muted); margin-top: 0.3rem; }
     .highlight-box { background: var(--bg2); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 1.25rem 1.5rem; margin: 1.5rem 0; }
-    .highlight-box p { margin: 0; font-size: 0.92rem; }
+    .highlight-box p { margin: 0; font-size: 0.95rem; }
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
     .detail-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; }
-    .detail-card h3 { font-size: 0.8rem; font-family: var(--mono); color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1rem; }
+    .detail-card h3 { font-size: 0.88rem; font-family: var(--font); color: var(--accent); margin-bottom: 1rem; }
     .detail-card ul { list-style: none; }
-    .detail-card li { font-size: 0.86rem; color: var(--muted); padding: 0.5rem 0; border-bottom: 1px solid var(--border); display: flex; gap: 0.6rem; font-weight: 300; }
+    .detail-card li { font-size: 0.95rem; color: var(--muted); padding: 0.5rem 0; border-bottom: 1px solid var(--border); display: flex; gap: 0.6rem; font-weight: 400; }
     .detail-card li:last-child { border-bottom: none; }
     .detail-card li::before { content: '→'; color: var(--accent); flex-shrink: 0; }
     .scoring-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
     .scoring-item { background: var(--bg2); border: 1px solid var(--border); border-radius: 6px; padding: 1rem; }
-    .scoring-item .s-label { font-family: var(--mono); font-size: 0.72rem; color: var(--accent); margin-bottom: 0.4rem; }
-    .scoring-item .s-desc { font-size: 0.8rem; color: var(--muted); font-weight: 300; }
+    .scoring-item .s-label { font-family: var(--font); font-size: 0.84rem; color: var(--accent); margin-bottom: 0.4rem; }
+    .scoring-item .s-desc { font-size: 0.88rem; color: var(--muted); font-weight: 400; }
     .cta-bar { background: var(--bg2); border-top: 1px solid var(--border); padding: 2rem 2.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
-    .cta-text { font-size: 0.9rem; color: var(--muted); }
-    .cta-text strong { color: var(--text); font-weight: 500; }
-    .btn-accent { background: var(--accent); color: #000; padding: 0.65rem 1.5rem; border-radius: 4px; text-decoration: none; font-size: 0.85rem; font-weight: 600; font-family: var(--mono); transition: opacity 0.2s; }
+    .cta-text { font-size: 0.95rem; color: var(--muted); }
+    .cta-text strong { color: var(--text); font-weight: 600; }
+    .btn-accent { background: var(--accent); color: #fff; padding: 0.65rem 1.5rem; border-radius: 4px; text-decoration: none; font-size: 0.95rem; font-weight: 600; font-family: var(--font); transition: opacity 0.2s; }
     .btn-accent:hover { opacity: 0.82; }
-    footer { padding: 1.5rem 2.5rem; display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); border-top: 1px solid var(--border); }
+    footer { padding: 1.5rem 2.5rem; display: flex; justify-content: space-between; font-size: 0.84rem; color: var(--muted); border-top: 1px solid var(--border); }
     @media (max-width: 650px) { .two-col { grid-template-columns: 1fr; } nav { padding: 1rem 1.25rem; } .hero, section { padding-left: 1.25rem; padding-right: 1.25rem; } .divider { margin: 0 1.25rem; } .cta-bar { padding: 1.5rem 1.25rem; } }
+
+    /* readable sizes, sentence-case labels, visible keyboard focus */
+    :is(.section-label, .caption, .proj-flag, .edu-grade, .tl-sub-title, .svc-label)::first-letter, .meta-item span::first-letter { text-transform: uppercase; }
+    .nav-links a, .hero-eyebrow-text { display: inline-block; }
+    .nav-links a::first-letter, .hero-eyebrow-text::first-letter { text-transform: uppercase; }
+    :is(a, button):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
   </style>
 </head>
 <body>
@@ -74,30 +83,36 @@
     <div class="meta-item"><span>jurisdictions</span>UK &amp; Switzerland</div>
   </div>
   <div>
-    <span class="tag-ukri">UKRI Funded</span>
-    <span class="tag">PySpark</span><span class="tag">AWS S3</span><span class="tag">TensorFlow</span>
-    <span class="tag">GDPR</span><span class="tag">Python</span><span class="tag">SQL</span>
+    <span class="tag-ukri">UKRI Funded</span><span class="tag">Python</span><span class="tag">PySpark</span><span class="tag">SQL</span><span class="tag">AWS S3</span><span class="tag">pytest</span><span class="tag">GDPR</span><span class="tag">Model Testing</span>
   </div>
 </div>
 
 <div class="divider"></div>
 
 <section>
-  <img src="assets/deepfake-detection-workshop.jpeg" alt="Deepfake Detection — Global Age Assurance Standards Summit Workshop" class="hero-img">
+  <img src="assets/deepfake-detection-workshop.jpeg" alt="Talk on scoring biometric attacks at the Global Age Assurance Standards Summit" class="hero-img">
 
   <h2>The problem</h2>
-  <p>Synthetic media — AI-generated images, video, and audio designed to impersonate real people — is advancing faster than the tools organisations use to detect it. For companies handling biometric identity data, this creates a direct and growing fraud risk: deepfakes can defeat face-matching systems, spoof liveness checks, and bypass age verification.</p>
-  <p>This UKRI-backed research project was designed to understand the real-world attack surface, build detection infrastructure at scale, and translate findings into practical guidance for organisations operating in regulated environments.</p>
+  <p>Deepfakes can defeat face matching, spoof liveness checks and get past age verification. Organisations that rely on biometric checks need to know which attacks get through and how often.</p>
+  <p>That takes a large, well-labelled and lawfully held set of faces, and a fair way to test detection models built by other people.</p>
 
   <div class="stat-grid">
-    <div class="stat-box"><div class="stat-num">200k+</div><div class="stat-lbl">facial image records processed</div></div>
+    <div class="stat-box"><div class="stat-num">200k+</div><div class="stat-lbl">facial images curated</div></div>
     <div class="stat-box"><div class="stat-num">2</div><div class="stat-lbl">jurisdictions (UK &amp; Switzerland)</div></div>
-    <div class="stat-box"><div class="stat-num">150+</div><div class="stat-lbl">professionals reached via workshops</div></div>
-    <div class="stat-box"><div class="stat-num">3</div><div class="stat-lbl">technical workshops delivered</div></div>
+    <div class="stat-box"><div class="stat-num">8</div><div class="stat-lbl">dimensions in the attack scoring framework</div></div>
+    <div class="stat-box"><div class="stat-num">2</div><div class="stat-lbl">error types measured: missed attacks, blocked genuine faces</div></div>
   </div>
 
-  <h2>The 8-dimension scoring framework</h2>
-  <p>A key output of this research was a rigorous attack-scoring methodology, presented at the Global Age Assurance Standards Summit. Each attack vector was evaluated across 8 dimensions to produce a standardised risk score — making it possible to compare and prioritise threats objectively.</p>
+  <h2>What I did</h2>
+  <p>I designed the SQL database and built PySpark pipelines across three AWS repositories. They labelled each image as a deepfake attack or a genuine face. I wrote pytest unit tests for the pipelines, and prepared the images with face detection, cropping and quality checks.</p>
+  <p>Face images are sensitive personal data. We handled them under GDPR in both countries, with pseudonymisation and explicit consent.</p>
+
+  <div class="highlight-box">
+    <p>I then tested other teams' detection models. I measured how often attacks were missed, how often genuine faces were blocked, and how results varied by type of attack. Developers used the findings to fix or improve their models.</p>
+  </div>
+
+  <h2>Scoring an attack</h2>
+  <p>Not every attack is equally realistic. This framework, presented at the Global Age Assurance Standards Summit, scores each one across 8 dimensions so threats can be compared.</p>
 
   <div class="scoring-grid">
     <div class="scoring-item"><div class="s-label">Time effort</div><div class="s-desc">From under 1 hour to over 25 days</div></div>
@@ -109,40 +124,28 @@
     <div class="scoring-item"><div class="s-label">Scrutiny level</div><div class="s-desc">None → Not practical</div></div>
     <div class="scoring-item"><div class="s-label">Technical feasibility</div><div class="s-desc">Bonus scoring dimension</div></div>
   </div>
-
-  <h2>What I did</h2>
-  <p>I led the data infrastructure for this project, designing and building a scalable PySpark architecture on AWS to process over 200,000 facial image records. Handling biometric data across UK and Swiss jurisdictions required strict GDPR-equivalent compliance procedures, which I designed and maintained throughout the project.</p>
-
-  <div class="highlight-box">
-    <p>Beyond the engineering work, I delivered three technical workshops to over 150 professionals — covering AI attack patterns, detection strategies, and practical risk mitigation for organisations operating biometric identity systems. Translating research into practitioner-facing guidance was a core part of the project's impact mandate.</p>
-  </div>
-
-  <div class="two-col" style="margin-top:1.5rem">
+  <div class="two-col" style="margin-top:2.5rem;margin-bottom:2.5rem">
     <div class="detail-card">
       <h3>Technical approach</h3>
       <ul>
-        <li>PySpark data architecture for 200k+ image record scale</li>
-        <li>AWS S3 storage with encrypted, access-controlled pipelines</li>
-        <li>TensorFlow-based detection model development</li>
-        <li>GDPR-compliant data handling across two jurisdictions</li>
-        <li>8-dimension attack scoring framework design</li>
+        <li>SQL and PySpark pipelines on AWS</li>
+        <li>Images labelled as attack or genuine</li>
+        <li>Face detection, cropping and quality checks</li>
+        <li>Unit tests in pytest</li>
+        <li>Error rates broken down by attack type</li>
       </ul>
     </div>
     <div class="detail-card">
-      <h3>Research impact</h3>
+      <h3>Outcomes</h3>
       <ul>
-        <li>Presented at the Global Age Assurance Standards Summit</li>
-        <li>Scoring methodology adopted as reference framework in industry</li>
-        <li>150+ practitioners trained on AI risk mitigation</li>
-        <li>UKRI-funded — research meets the highest public accountability standard</li>
-        <li>Cross-jurisdictional compliance model reusable by other projects</li>
+        <li>Model developers fixed or improved their models</li>
+        <li>Results fed into the project's research output</li>
+        <li>Talk given on generative AI attacks</li>
+        <li>Data held lawfully across two jurisdictions</li>
       </ul>
     </div>
   </div>
 
-  <h2>Why this matters for your organisation</h2>
-  <p>Any organisation that uses facial recognition, liveness detection, or biometric identity verification is exposed to deepfake risk. This research directly addresses that exposure — from building the detection infrastructure to understanding which attack vectors are most realistic for your threat model.</p>
-  <p>This work is particularly relevant to digital identity providers, financial services firms, age verification platforms, and government bodies dealing with AI safety and fraud prevention. If you need an analyst who understands both the technical and regulatory dimensions of biometric AI risk, this project is the clearest demonstration of that.</p>
 </section>
 
 <div class="cta-bar">

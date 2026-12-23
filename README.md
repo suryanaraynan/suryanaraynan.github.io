@@ -1,77 +1,33 @@
-# Surya Naraynan Ramessh – Data Scientist Portfolio
+# Surya Naraynan Ramessh: Data Scientist Portfolio
 
-This repository contains the source code for my personal portfolio website, hosted via GitHub Pages.
+Source code for my portfolio website, hosted on GitHub Pages.
 
-🔗 Live site: https://suryanaraynan.github.io  
-🔗 GitHub: https://github.com/suryanaraynan  
-🔗 LinkedIn: https://www.linkedin.com/in/surya-naraynan/
-
----
+- Live site: https://suryanaraynan.github.io
+- GitHub: https://github.com/suryanaraynan
+- LinkedIn: https://www.linkedin.com/in/surya-naraynan/
 
 ## About
 
-I am a Data Scientist based in Manchester, available immediately, specialising in:
+I am a Data Scientist based in Manchester, available immediately. I work on AI evaluation, statistical modelling, natural language processing and the data platforms behind them.
 
-- Evaluation framework design
-- Predictive modelling and driver analysis
-- Ethical AI and bias-aware analytics
-- Computer vision and scalable data pipelines
-- Industry benchmarking and decision intelligence
+Microsoft Certified: [Fabric Data Engineer Associate (DP-700)](https://learn.microsoft.com/en-us/users/suryanaraynan-0281/credentials/5fa7074a2891ee47), November 2026.
 
-My work spans government policy evaluation, occupational health data platforms, wellbeing analytics at scale, and AI risk research.
+## Projects
 
----
+| Project | What it shows |
+|---|---|
+| [Health Referrals Pipeline](https://github.com/suryanaraynan/health-referrals-pipeline) | Medallion pipeline in Python and SQL with reconciliation, quarantine, SCD type 2 and 18 tests in CI. Synthetic data. |
+| [Golden Dataset Pipeline](https://github.com/suryanaraynan/golden-dataset-pipeline) | Pseudonymised, versioned dataset with evaluation data for AI models. Synthetic data. |
+| Australian Age Assurance Technology Trial | Sole data scientist evaluating 52 systems on a £3.2M government trial. Co-authored the [Final Report](https://www.infrastructure.gov.au/department/media/publications/age-assurance-technology-trial-final-report). |
+| Wellbeing Driver Modelling | Regression models explaining ~75% of the variation in net wellbeing, for eight client organisations. |
+| Reporting Data Platform | Microsoft Fabric platform that reduced monthly reporting for eight teams from 8 days to 1. |
+| Deepfake Detection Research | 200,000+ facial images curated for UKRI-funded research, and detection models tested. |
+| [MSc Dissertation](https://github.com/suryanaraynan/UoM_Dissertation) | Sequential pattern mining on over a million dashboard interaction events. |
 
-## Most Recent Role
+## Tech stack
 
-**Data Scientist – IPRS Group (Oct 2025 – Aug 2026)**  
-Occupational health and workforce wellbeing group. Concurrent workstreams across IPRS Health and Robertson Cooper. Available immediately.
-
-**IPRS Health: Reporting and Data Platform**  
-- Saved 40 hours of team effort per week by migrating 255 legacy Excel reports onto a single Power BI framework, redefining KPIs with 8 team leads  
-- Delivered a reusable data product covering 450,000+ patient records across eight teams, building a cloud data warehouse in Microsoft Fabric with Gen2 Dataflows and automated pipelines  
-- Established a single source of truth across 90+ tables through star schema design in SQL, Power Query and DAX  
-- Standardised auditable patient data handling organisation-wide through a layered governance framework of pseudonymisation, row-level security and role-based access control  
-- Trained 6 analysts to a shared coding standard via SQL and Fabric bootcamps  
-
-**Robertson Cooper: Client Workforce Analytics**  
-- Integrated analyses across 12 validated wellbeing metrics to identify organisational risk hotspots and trend shifts  
-- Built benchmarking frameworks on 56,000+ survey records with Git-versioned CI/CD workflows  
-- Developed predictive driver models explaining up to ~75% variance in organisational outcomes  
-
----
-
-## Selected Impact Highlights
-
-### Government-Commissioned Age Assurance Evaluation
-- Evaluated 52 biometric age-assurance vendors  
-- Designed 2,500+ participant sampling framework across 12 demographic strata  
-- Improved model performance by ~20% via pipeline optimisation  
-
-### Deepfake Detection Research (UKRI-backed)
-- Built scalable SQL + PySpark architecture across AWS  
-- Managed GDPR-compliant handling of 200,000+ facial images  
-- Delivered workshops to 150+ professionals on AI risk mitigation  
-
-### ESG Investment Optimisation
-- Designed KPI-based ranking model for sustainability investments  
-- Built 7 Power BI dashboards  
-- Achieved top project score (77) in UoM–Earthchain collaboration  
-
----
-
-## Tech Stack
-
-**Programming**  
-Python (Pandas, NumPy, Scikit-learn, OpenCV, TensorFlow, Keras), R, Java, JavaScript  
-
-**Data & Visualisation**  
-SQL, NoSQL, Databricks, Power BI (DAX), Power Query, Tableau, Excel  
-
-**Data Platforms & Cloud**  
-Microsoft Fabric (Gen2 Dataflows, star schema modelling), AWS (S3, Athena, Redshift, SageMaker), Azure, GCP, Jenkins, Docker, Git  
-
-**Governance**  
-Pseudonymisation, row-level security, role-based access control, GDPR  
-
----
+- **Data science:** Python (pandas, scikit-learn, statsmodels), regression, classification, NLP (NLTK, spaCy, gensim), RAG pipelines, hypothesis testing, experimental design
+- **Data engineering:** SQL, PySpark, Microsoft Fabric, medallion architecture, star schema modelling, DuckDB, Databricks (personal project)
+- **Cloud and DevOps:** AWS (S3, Athena, Redshift, SageMaker notebooks), Azure DevOps, GitHub Actions, Jenkins, Docker, pytest
+- **Reporting:** Power BI (DAX, Power Query), Plotly Dash, Excel
+- **Governance:** pseudonymisation, row and column-level security, role-based access, GDPR

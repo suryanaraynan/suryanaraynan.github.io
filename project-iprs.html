@@ -4,53 +4,62 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Reporting Data Platform — Surya Ramessh</title>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --accent: #00e5a0; --accent2: #0af; --bg: #0d0f14; --bg2: #13161e;
-      --bg3: #1a1e2a; --border: #ffffff14; --text: #e8eaf0; --muted: #7a7f94;
-      --mono: 'Space Mono', monospace; --sans: 'Sora', sans-serif;
+      --accent: #00594C; --accent2: #7A2E4D; --bg: #FFFFFF; --bg2: #F5F6F3;
+      --bg3: #E9EBE5; --border: #D5D8D0; --text: #1D1F1C; --muted: #52564F;
+      --font: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
     }
     html { scroll-behavior: smooth; }
-    body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.6; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.6; }
     nav { display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 2.5rem; border-bottom: 1px solid var(--border); background: var(--bg); position: sticky; top: 0; z-index: 100; }
-    .logo { font-family: var(--mono); font-size: 1rem; color: var(--accent); text-decoration: none; }
-    .back { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; transition: color 0.2s; }
+    .logo { font-family: var(--font); font-size: 1rem; color: var(--accent); text-decoration: none; }
+    .back { font-family: var(--font); font-size: 0.88rem; color: var(--muted); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; transition: color 0.2s; }
     .back:hover { color: var(--text); }
     .hero { max-width: 860px; margin: 0 auto; padding: 4rem 2.5rem 2rem; }
-    .section-label { font-family: var(--mono); font-size: 0.72rem; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.75rem; }
-    h1 { font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 1.25rem; }
+    .section-label { font-family: var(--font); font-size: 0.84rem; color: var(--accent); margin-bottom: 0.75rem; }
+    h1 { font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 1.25rem; }
     .hero-meta { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 2rem; }
-    .meta-item { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
+    .meta-item { font-family: var(--font); font-size: 0.84rem; color: var(--muted); }
     .meta-item span { color: var(--accent); display: block; margin-bottom: 0.2rem; }
-    .tag { font-family: var(--mono); font-size: 0.7rem; color: var(--accent2); background: rgba(0,170,255,0.07); padding: 0.22rem 0.55rem; border-radius: 3px; display: inline-block; margin: 0.2rem 0.2rem 0.2rem 0; }
+    .tag { font-family: var(--font); font-size: 0.84rem; color: var(--accent2); background: rgba(122,46,77,0.09); padding: 0.22rem 0.55rem; border-radius: 3px; display: inline-block; margin: 0.2rem 0.2rem 0.2rem 0; }
     .divider { height: 1px; background: var(--border); margin: 0 2.5rem; }
     section { max-width: 860px; margin: 0 auto; padding: 3rem 2.5rem; }
-    h2 { font-size: 1.4rem; font-weight: 500; margin-bottom: 1.25rem; letter-spacing: -0.01em; }
-    p { font-size: 0.97rem; color: var(--muted); line-height: 1.9; font-weight: 300; margin-bottom: 1rem; }
+    h2 { font-size: 1.4rem; font-weight: 700; margin-bottom: 1.25rem; letter-spacing: -0.01em; }
+    p { font-size: 0.97rem; color: var(--muted); line-height: 1.9; font-weight: 400; margin-bottom: 1rem; }
     .hero-img { width: 100%; border-radius: 8px; border: 1px solid var(--border); display: block; margin-bottom: 3rem; }
     .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin: 2rem 0; }
     .stat-box { background: var(--bg2); padding: 1.5rem; }
-    .stat-num { font-family: var(--mono); font-size: 1.8rem; font-weight: 700; color: var(--accent); }
-    .stat-lbl { font-size: 0.78rem; color: var(--muted); margin-top: 0.3rem; }
+    .stat-num { font-family: var(--font); font-size: 1.8rem; font-weight: 700; color: var(--accent); }
+    .stat-lbl { font-size: 0.88rem; color: var(--muted); margin-top: 0.3rem; }
     .highlight-box { background: var(--bg2); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 1.25rem 1.5rem; margin: 1.5rem 0; }
-    .highlight-box p { margin: 0; font-size: 0.92rem; }
+    .highlight-box p { margin: 0; font-size: 0.95rem; }
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
     .detail-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; }
-    .detail-card h3 { font-size: 0.8rem; font-family: var(--mono); color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1rem; }
+    .detail-card h3 { font-size: 0.88rem; font-family: var(--font); color: var(--accent); margin-bottom: 1rem; }
     .detail-card ul { list-style: none; }
-    .detail-card li { font-size: 0.86rem; color: var(--muted); padding: 0.5rem 0; border-bottom: 1px solid var(--border); display: flex; gap: 0.6rem; font-weight: 300; }
+    .detail-card li { font-size: 0.95rem; color: var(--muted); padding: 0.5rem 0; border-bottom: 1px solid var(--border); display: flex; gap: 0.6rem; font-weight: 400; }
     .detail-card li:last-child { border-bottom: none; }
     .detail-card li::before { content: '→'; color: var(--accent); flex-shrink: 0; }
-    .note { font-family: var(--mono); font-size: 0.74rem; color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 0.9rem 1.1rem; margin-top: 2rem; line-height: 1.8; }
+    .note { font-family: var(--font); font-size: 0.84rem; color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 0.9rem 1.1rem; margin-top: 2rem; line-height: 1.8; }
     .cta-bar { background: var(--bg2); border-top: 1px solid var(--border); padding: 2rem 2.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
-    .cta-text { font-size: 0.9rem; color: var(--muted); }
-    .cta-text strong { color: var(--text); font-weight: 500; }
-    .btn-accent { background: var(--accent); color: #000; padding: 0.65rem 1.5rem; border-radius: 4px; text-decoration: none; font-size: 0.85rem; font-weight: 600; font-family: var(--mono); transition: opacity 0.2s; }
+    .cta-text { font-size: 0.95rem; color: var(--muted); }
+    .cta-text strong { color: var(--text); font-weight: 600; }
+    .btn-accent { background: var(--accent); color: #fff; padding: 0.65rem 1.5rem; border-radius: 4px; text-decoration: none; font-size: 0.95rem; font-weight: 600; font-family: var(--font); transition: opacity 0.2s; }
     .btn-accent:hover { opacity: 0.82; }
-    footer { padding: 1.5rem 2.5rem; display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); border-top: 1px solid var(--border); }
+    footer { padding: 1.5rem 2.5rem; display: flex; justify-content: space-between; font-size: 0.84rem; color: var(--muted); border-top: 1px solid var(--border); }
     @media (max-width: 650px) { .two-col { grid-template-columns: 1fr; } nav { padding: 1rem 1.25rem; } .hero, section { padding-left: 1.25rem; padding-right: 1.25rem; } .divider { margin: 0 1.25rem; } .cta-bar { padding: 1.5rem 1.25rem; } }
+
+    /* readable sizes, sentence-case labels, visible keyboard focus */
+    :is(.section-label, .caption, .proj-flag, .edu-grade, .tl-sub-title, .svc-label)::first-letter, .meta-item span::first-letter { text-transform: uppercase; }
+    .nav-links a, .hero-eyebrow-text { display: inline-block; }
+    .nav-links a::first-letter, .hero-eyebrow-text::first-letter { text-transform: uppercase; }
+    :is(a, button):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
   </style>
 </head>
 <body>
@@ -65,71 +74,72 @@
   <h1>Reporting Data Platform &amp; Governance</h1>
   <div class="hero-meta">
     <div class="meta-item"><span>role</span>Data Scientist</div>
-    <div class="meta-item"><span>sector</span>Occupational Health</div>
+    <div class="meta-item"><span>sector</span>Healthcare: musculoskeletal and wellbeing services</div>
     <div class="meta-item"><span>duration</span>Oct 2025 – Aug 2026</div>
     <div class="meta-item"><span>status</span>Delivered</div>
   </div>
   <div>
-    <span class="tag">Microsoft Fabric</span><span class="tag">Power BI</span><span class="tag">SQL</span>
-    <span class="tag">DAX</span><span class="tag">Power Query</span><span class="tag">Gen2 Dataflows</span><span class="tag">Data Governance</span>
+    <span class="tag">Microsoft Fabric</span><span class="tag">PySpark</span><span class="tag">SQL</span><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">pytest</span><span class="tag">Azure DevOps</span><span class="tag">Data Governance</span>
   </div>
 </div>
 
 <div class="divider"></div>
 
 <section>
-  <img src="assets/iprs-data-platform.svg" alt="Reporting data platform: sources into a Microsoft Fabric warehouse, star schema modelling, Power BI reporting, governed at every layer" class="hero-img">
+  <img src="assets/iprs-data-platform.png" alt="Data platform: SQL Server, an HR system API and files load into a bronze lakehouse, then silver and gold warehouse layers, then shared Power BI models for eight teams, with governance across every layer" class="hero-img">
 
   <h2>The problem</h2>
-  <p>Eight teams were producing 255 separate Excel reports. Each had grown up around one team's needs, so the same measure could be defined three different ways depending on who built the sheet. Refreshes were manual, lineage was undocumented, and the numbers in two reports rarely agreed. Most of the analytical effort went into rebuilding the reports rather than reading them.</p>
-  <p>Handling health data made the reporting problem a governance problem too. Access controls sat inside individual files rather than in the platform, so who could see what depended on which spreadsheet they had been sent.</p>
+  <p>Eight business teams relied on 255 legacy Excel reports, produced through SSRS and fed from data held in silos. Teams worked from their own extracts, so they had their own versions of the figures. They also defined the same measures differently. Some counted open cases carried forward from earlier months, and some did not.</p>
+  <p>This was regulated healthcare data, including NHS referrals. Any new platform had to control who could see what, and prove its figures matched the old ones.</p>
 
   <div class="stat-grid">
-    <div class="stat-box"><div class="stat-num">40 hrs</div><div class="stat-lbl">team effort saved per week</div></div>
-    <div class="stat-box"><div class="stat-num">255</div><div class="stat-lbl">legacy Excel reports migrated</div></div>
-    <div class="stat-box"><div class="stat-num">90+</div><div class="stat-lbl">source tables modelled</div></div>
-    <div class="stat-box"><div class="stat-num">450k+</div><div class="stat-lbl">records in scope</div></div>
+    <div class="stat-box"><div class="stat-num">8 → 1</div><div class="stat-lbl">days for monthly reporting, eight teams</div></div>
+    <div class="stat-box"><div class="stat-num">6 → 2</div><div class="stat-lbl">hours for overnight ingestion, approx.</div></div>
+    <div class="stat-box"><div class="stat-num">450k+</div><div class="stat-lbl">patient records</div></div>
+    <div class="stat-box"><div class="stat-num">~5%</div><div class="stat-lbl">records quarantined for correction</div></div>
   </div>
 
   <h2>What I did</h2>
-  <p>I was a core member of the team that migrated those 255 reports onto a single Power BI framework, built on a cloud data warehouse in Microsoft Fabric. Before any of it could be modelled, the definitions had to be agreed, so I worked with 8 team leads to redefine the KPIs and settle on one version of each measure.</p>
-  <p>The warehouse took data in through Gen2 Dataflows and automated pipelines, with quality checks at each layer. On top of that I designed star schema models across 90+ tables in SQL, Power Query and DAX, which gave the organisation a single source of truth the reports could all read from.</p>
+  <p>I started with usage, because rebuilding reports nobody reads wastes months. I profiled all 255: more than 190 were in use and more than 50 were retired. I ordered the work into phases by business priority.</p>
+  <p>I proposed a medallion architecture, which the team adopted, and built the gold star schema myself. I profiled 90+ source tables and we needed 28. One parameterised pipeline pattern loads them all, moving only new or changed rows each night.</p>
 
   <div class="highlight-box">
-    <p>The saving was not just the hours. Once every report read from the same model, a number meant the same thing in every meeting, and an analyst could answer a new question by writing a measure rather than rebuilding a spreadsheet.</p>
+    <p>Before building measures, I organised a meeting to settle the conflicting definitions. Each agreed definition went into a data dictionary, so a number means the same thing in every report.</p>
   </div>
 
-  <p>Governance was built into the platform rather than bolted on afterwards: a layered framework of pseudonymisation, row-level security and role-based access control, applied consistently from source through to report, so patient data handling was auditable organisation-wide.</p>
-  <p>The last part was making it outlive me. I ran SQL and Fabric bootcamps for 6 analysts, training them to a shared coding standard and reviewing their build work, so the framework had people who could extend it.</p>
+  <p>Quality checks run on every pipeline run. They compare row counts with the source, test for unique IDs after joins and apply business rules. Records that fail go to quarantine, the data owners are alerted, and they correct the errors at source. Uncertain patient matches are quarantined too, because a wrong match would corrupt someone's history.</p>
+  <p>To prove the new figures, I compared 30 to 40 old and new reports figure by figure. Then old and new ran in parallel for two months. No team asked for an old report back.</p>
+  <p>I also trained six analysts in SQL and Fabric and reviewed their pull requests. I mentored a data administrator, who moved into a Data Analyst role.</p>
 
-  <div class="two-col">
+  <div class="two-col" style="margin-top:2.5rem;margin-bottom:2.5rem">
     <div class="detail-card">
       <h3>Technical approach</h3>
       <ul>
-        <li>Cloud data warehouse in Microsoft Fabric with Gen2 Dataflows</li>
-        <li>Automated pipelines with quality checks at each layer</li>
-        <li>Star schema modelling across 90+ tables in SQL, Power Query and DAX</li>
-        <li>One Power BI framework replacing 255 Excel reports</li>
-        <li>Pseudonymisation, row-level security and role-based access control</li>
+        <li>Bronze lakehouse, silver and gold warehouse in Microsoft Fabric</li>
+        <li>Metadata-driven pipelines with a watermark per table</li>
+        <li>PySpark and T-SQL transformations, Kimball star schema</li>
+        <li>Shared Power BI semantic models in DAX</li>
+        <li>Reconciliation and pytest checks on every run</li>
+        <li>Azure DevOps, pull requests, and dev, test and production stages</li>
       </ul>
     </div>
     <div class="detail-card">
       <h3>Outcomes</h3>
       <ul>
-        <li>40 hours of team effort saved per week across eight teams</li>
-        <li>KPIs redefined once with 8 team leads and applied consistently</li>
-        <li>Single source of truth covering 450,000+ records across eight teams</li>
-        <li>Auditable, standardised data handling organisation-wide</li>
-        <li>6 analysts trained to a shared coding standard</li>
+        <li>Monthly reporting reduced from 8 days to 1</li>
+        <li>Overnight ingestion reduced from about 6 hours to 2</li>
+        <li>Eight teams on one set of figures</li>
+        <li>One agreed definition per measure</li>
+        <li>Pseudonymised data with row and column-level security</li>
+        <li>Six analysts building to a shared coding standard</li>
       </ul>
     </div>
   </div>
 
-  <h2>Why this matters for your organisation</h2>
-  <p>Most reporting problems look like a dashboard problem and turn out to be a definitions problem. If your teams disagree about what a number means, no amount of tooling fixes it, which is why the KPI work with team leads came before the modelling.</p>
-  <p>This kind of work suits organisations moving off spreadsheet reporting, teams consolidating onto a cloud platform, and anyone handling sensitive data who needs access control to be a property of the platform rather than a property of who was emailed which file.</p>
+  <h2>Try the pattern yourself</h2>
+  <p>The work code is confidential. I rebuilt the main patterns from scratch on synthetic data, and that code is public: <a href="project-health-referrals.html" style="color:var(--accent)">health-referrals-pipeline</a>.</p>
 
-  <div class="note">Note on detail: this write-up deliberately describes the architecture and outcomes only. No client names, internal system names or patient data are included. All figures are aggregate.</div>
+  <div class="note">Note on detail: this write-up describes the architecture and outcomes only. It contains no client names or patient data. All figures are aggregate.</div>
 </section>
 
 <div class="cta-bar">

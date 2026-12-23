@@ -4,98 +4,99 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Surya Naraynan Ramessh | Data Scientist</title>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <meta name="description" content="Data scientist in Manchester. Sole data scientist on a £3.2M Australian Government AI evaluation, workforce wellbeing modelling for eight organisations, and Microsoft Fabric data platforms.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --accent: #00e5a0;
-      --accent2: #0af;
-      --bg: #0d0f14;
-      --bg2: #13161e;
-      --bg3: #1a1e2a;
-      --border: #ffffff14;
-      --text: #e8eaf0;
-      --muted: #7a7f94;
-      --mono: 'Space Mono', monospace;
-      --sans: 'Sora', sans-serif;
+      --accent: #00594C;
+      --accent2: #7A2E4D;
+      --bg: #FFFFFF;
+      --bg2: #F5F6F3;
+      --bg3: #E9EBE5;
+      --border: #D5D8D0;
+      --text: #1D1F1C;
+      --muted: #52564F;
+      --font: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
     }
     html { scroll-behavior: smooth; }
-    body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.6; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.6; }
 
     nav {
       display: flex; align-items: center; justify-content: space-between;
       padding: 1.2rem 2.5rem; border-bottom: 1px solid var(--border);
       background: var(--bg); position: sticky; top: 0; z-index: 100;
     }
-    .logo { font-family: var(--mono); font-size: 1rem; color: var(--accent); }
+    .logo { font-family: var(--font); font-size: 1rem; color: var(--accent); }
     .nav-links { display: flex; gap: 2rem; list-style: none; }
-    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.2s; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
     .nav-links a:hover { color: var(--text); }
 
     .hero {
       min-height: 92vh; display: flex; flex-direction: column; justify-content: center;
       max-width: 900px; margin: 0 auto; padding: 5rem 2.5rem; position: relative;
     }
-    .hero-eyebrow { font-family: var(--mono); font-size: 0.78rem; margin-bottom: 1.75rem; display: flex; align-items: center; gap: 0.75rem; }
+    .hero-eyebrow { font-family: var(--font); font-size: 0.88rem; margin-bottom: 1.75rem; display: flex; align-items: center; gap: 0.75rem; }
     .hero-eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: blink 2.4s ease-in-out infinite; flex-shrink: 0; }
     @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
     .hero-eyebrow-text { color: var(--accent); }
 
-    h1 { font-size: clamp(2.4rem, 5.5vw, 4.2rem); font-weight: 600; line-height: 1.08; letter-spacing: -0.03em; margin-bottom: 1.75rem; }
-    h1 em { font-style: normal; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,0.25); }
-    .hero-desc { font-size: 1.05rem; color: var(--muted); line-height: 1.85; max-width: 540px; margin-bottom: 2.75rem; font-weight: 300; }
-    .hero-desc strong { color: var(--text); font-weight: 400; }
+    h1 { font-size: clamp(2.4rem, 5.5vw, 4.2rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.03em; margin-bottom: 1.75rem; }
+    h1 em { font-style: normal; }
+    .hero-desc { font-size: 1.05rem; color: var(--muted); line-height: 1.85; max-width: 540px; margin-bottom: 2.75rem; font-weight: 400; }
+    .hero-desc strong { color: var(--text); font-weight: 600; }
     .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
-    .btn-primary { background: var(--accent); color: #000; padding: 0.75rem 1.75rem; border-radius: 4px; text-decoration: none; font-size: 0.88rem; font-weight: 600; letter-spacing: 0.02em; transition: opacity 0.2s; }
+    .btn-primary { background: var(--accent); color: #fff; padding: 0.75rem 1.75rem; border-radius: 4px; text-decoration: none; font-size: 0.95rem; font-weight: 600; transition: opacity 0.2s; }
     .btn-primary:hover { opacity: 0.82; }
-    .btn-ghost { background: transparent; color: var(--text); padding: 0.75rem 1.75rem; border-radius: 4px; text-decoration: none; font-size: 0.88rem; border: 1px solid var(--border); transition: border-color 0.2s; }
+    .btn-ghost { background: transparent; color: var(--text); padding: 0.75rem 1.75rem; border-radius: 4px; text-decoration: none; font-size: 0.95rem; border: 1px solid var(--border); transition: border-color 0.2s; }
     .btn-ghost:hover { border-color: var(--muted); }
     .pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .pill-item { font-family: var(--mono); font-size: 0.72rem; color: var(--accent2); background: rgba(0,170,255,0.08); padding: 0.28rem 0.65rem; border-radius: 3px; border: 1px solid rgba(0,170,255,0.15); }
-    .hero-code { position: absolute; right: 2rem; top: 50%; transform: translateY(-50%); opacity: 0.06; font-family: var(--mono); font-size: 0.72rem; line-height: 2; text-align: right; pointer-events: none; white-space: pre; }
+    .pill-item { font-family: var(--font); font-size: 0.84rem; color: var(--accent2); background: rgba(122,46,77,0.09); padding: 0.28rem 0.65rem; border-radius: 3px; border: 1px solid rgba(122,46,77,0.15); }
 
     .divider { height: 1px; background: var(--border); margin: 0 2.5rem; }
     section { padding: 5rem 2.5rem; }
     .inner { max-width: 900px; margin: 0 auto; }
-    .section-label { font-family: var(--mono); font-size: 0.72rem; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.6rem; }
-    h2 { font-size: 2rem; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 3rem; }
+    .section-label { font-family: var(--font); font-size: 0.84rem; color: var(--accent); margin-bottom: 0.6rem; }
+    h2 { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 3rem; }
 
     /* ABOUT */
     .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
-    .about-text { font-size: 0.97rem; color: var(--muted); line-height: 1.9; font-weight: 300; }
+    .about-text { font-size: 0.97rem; color: var(--muted); line-height: 1.9; font-weight: 400; }
     .about-text p + p { margin-top: 1rem; }
-    .about-text strong { color: var(--text); font-weight: 400; }
+    .about-text strong { color: var(--text); font-weight: 600; }
     .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2.5rem; }
     .stat { border-top: 1px solid var(--border); padding-top: 1.25rem; }
-    .stat-num { font-size: 1.9rem; font-weight: 600; font-family: var(--mono); color: var(--text); }
-    .stat-lbl { font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; }
+    .stat-num { font-size: 1.9rem; font-weight: 600; font-family: var(--font); color: var(--text); }
+    .stat-lbl { font-size: 0.88rem; color: var(--muted); margin-top: 0.2rem; }
     .edu-row { display: flex; gap: 1.25rem; margin-top: 2.5rem; flex-wrap: wrap; }
     .edu-item { flex: 1; min-width: 200px; background: var(--bg2); border: 1px solid var(--border); border-radius: 6px; padding: 1rem 1.25rem; }
-    .edu-deg { font-size: 0.86rem; font-weight: 500; color: var(--text); margin-bottom: 0.2rem; }
-    .edu-grade { font-size: 0.75rem; color: var(--accent); font-family: var(--mono); }
-    .edu-school { font-size: 0.78rem; color: var(--muted); margin-top: 0.15rem; }
+    .edu-deg { font-size: 0.95rem; font-weight: 600; color: var(--text); margin-bottom: 0.2rem; }
+    .edu-grade { font-size: 0.84rem; color: var(--accent); font-family: var(--font); }
+    .edu-school { font-size: 0.88rem; color: var(--muted); margin-top: 0.15rem; }
 
     /* EXPERIENCE */
     .timeline { position: relative; }
     .tl-item { display: grid; grid-template-columns: 140px 1fr; gap: 2rem; padding: 1.75rem 0; border-bottom: 1px solid var(--border); align-items: start; }
     .tl-item:last-child { border-bottom: none; }
-    .tl-date { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); line-height: 1.6; }
-    .tl-current { font-family: var(--mono); font-size: 0.68rem; color: var(--accent); margin-top: 0.3rem; }
-    .tl-company { font-size: 0.88rem; font-weight: 500; color: var(--text); margin-bottom: 0.15rem; }
-    .tl-role { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.75rem; font-family: var(--mono); }
-    .tl-headline { font-size: 0.93rem; color: var(--muted); line-height: 1.8; font-weight: 300; }
-    .tl-headline strong { color: var(--text); font-weight: 400; }
+    .tl-date { font-family: var(--font); font-size: 0.84rem; color: var(--muted); line-height: 1.6; }
+    .tl-current { font-family: var(--font); font-size: 0.84rem; color: var(--accent); margin-top: 0.3rem; }
+    .tl-company { font-size: 0.95rem; font-weight: 600; color: var(--text); margin-bottom: 0.15rem; }
+    .tl-role { font-size: 0.88rem; color: var(--muted); margin-bottom: 0.75rem; font-family: var(--font); }
+    .tl-headline { font-size: 0.95rem; color: var(--muted); line-height: 1.8; font-weight: 400; }
+    .tl-headline strong { color: var(--text); font-weight: 600; }
     .tl-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.85rem; }
-    .tl-tag { font-family: var(--mono); font-size: 0.68rem; color: var(--accent2); background: rgba(0,170,255,0.07); padding: 0.2rem 0.5rem; border-radius: 3px; }
-    .tl-context { font-size: 0.82rem; color: var(--muted); font-weight: 300; margin-bottom: 1.1rem; line-height: 1.7; }
+    .tl-tag { font-family: var(--font); font-size: 0.84rem; color: var(--accent2); background: rgba(122,46,77,0.09); padding: 0.2rem 0.5rem; border-radius: 3px; }
+    .tl-context { font-size: 0.88rem; color: var(--muted); font-weight: 400; margin-bottom: 1.1rem; line-height: 1.7; }
     .tl-sub { margin-top: 1.4rem; padding-left: 0.9rem; border-left: 1px solid var(--border); }
     .tl-sub:first-of-type { margin-top: 0; }
-    .tl-sub-title { font-family: var(--mono); font-size: 0.74rem; color: var(--accent); letter-spacing: 0.04em; margin-bottom: 0.6rem; }
+    .tl-sub-title { font-family: var(--font); font-size: 0.84rem; color: var(--accent); margin-bottom: 0.6rem; }
     .tl-list { list-style: none; }
-    .tl-list li { font-size: 0.88rem; color: var(--muted); font-weight: 300; line-height: 1.7; padding: 0.3rem 0 0.3rem 0.95rem; position: relative; }
-    .tl-list li::before { content: '▸'; color: var(--accent2); position: absolute; left: 0; font-size: 0.7rem; top: 0.55rem; }
-    .tl-list strong { color: var(--text); font-weight: 400; }
-    .tl-list a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(0,229,160,0.35); transition: border-color 0.2s; }
+    .tl-list li { font-size: 0.95rem; color: var(--muted); font-weight: 400; line-height: 1.7; padding: 0.3rem 0 0.3rem 0.95rem; position: relative; }
+    .tl-list li::before { content: '▸'; color: var(--accent2); position: absolute; left: 0; font-size: 0.84rem; top: 0.55rem; }
+    .tl-list strong { color: var(--text); font-weight: 600; }
+    .tl-list a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(0,89,76,0.45); transition: border-color 0.2s; }
     .tl-list a:hover { border-bottom-color: var(--accent); }
 
     /* PROJECTS */
@@ -105,62 +106,76 @@
     .proj-img { width: 100%; height: 180px; object-fit: cover; display: block; border-bottom: 1px solid var(--border); }
     .proj-img-diagram { width: 100%; height: 180px; object-fit: contain; display: block; background: var(--bg2); border-bottom: 1px solid var(--border); }
     .proj-body { padding: 1.5rem; }
-    .proj-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem; }
-    .proj-title { font-size: 1rem; font-weight: 500; }
-    .proj-link { color: var(--muted); font-size: 0.78rem; text-decoration: none; border: 1px solid var(--border); padding: 0.25rem 0.6rem; border-radius: 4px; transition: color 0.2s, border-color 0.2s; white-space: nowrap; }
+    .proj-top { display: flex; gap: 0.75rem; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem; }
+    .proj-title { font-size: 1rem; font-weight: 600; }
+    .proj-link { color: var(--muted); font-size: 0.88rem; text-decoration: none; border: 1px solid var(--border); padding: 0.25rem 0.6rem; border-radius: 4px; transition: color 0.2s, border-color 0.2s; white-space: nowrap; }
     .proj-link:hover { color: var(--text); border-color: var(--muted); }
-    .proj-desc { font-size: 0.86rem; color: var(--muted); line-height: 1.75; margin-bottom: 1.25rem; font-weight: 300; }
+    .proj-desc { font-size: 0.95rem; color: var(--muted); line-height: 1.75; margin-bottom: 1.25rem; font-weight: 400; }
     .proj-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-    .tag { font-family: var(--mono); font-size: 0.7rem; color: var(--accent2); background: rgba(0,170,255,0.07); padding: 0.22rem 0.55rem; border-radius: 3px; }
+    .tag { font-family: var(--font); font-size: 0.84rem; color: var(--accent2); background: rgba(122,46,77,0.09); padding: 0.22rem 0.55rem; border-radius: 3px; }
+
+    .proj-wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1.35fr 1fr; align-items: center; }
+    .proj-wide .proj-img-diagram { height: 100%; min-height: 240px; border-bottom: none; border-right: 1px solid var(--border); padding: 0.5rem; }
+    .proj-flag { font-family: var(--font); font-size: 0.84rem; color: var(--accent); margin-bottom: 0.6rem; }
+    .edu-item a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(0,89,76,0.45); }
 
     /* SKILLS */
     .skills-bg { background: var(--bg2); }
     .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2.5rem; }
-    .skill-group h3 { font-size: 0.75rem; color: var(--accent); font-family: var(--mono); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1.25rem; }
+    .skill-group h3 { font-size: 0.84rem; color: var(--accent); font-family: var(--font); margin-bottom: 1.25rem; }
     .skill-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.9rem; }
-    .skill-name { font-size: 0.86rem; color: var(--text); }
-    .skill-bar { flex: 1; height: 2px; background: var(--bg3); margin: 0 1rem; border-radius: 1px; overflow: hidden; }
-    .skill-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 1px; }
+    .skill-name { font-size: 0.95rem; color: var(--text); }
 
     /* SERVICES */
-    .services-intro { font-size: 0.95rem; color: var(--muted); font-weight: 300; max-width: 540px; margin-bottom: 2.5rem; line-height: 1.85; }
+    .services-intro { font-size: 0.95rem; color: var(--muted); font-weight: 400; max-width: 540px; margin-bottom: 2.5rem; line-height: 1.85; }
     .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
     .svc-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; padding: 1.75rem; transition: border-color 0.2s; display: flex; flex-direction: column; }
-    .svc-card:hover { border-color: rgba(0,170,255,0.4); }
-    .svc-label { font-family: var(--mono); font-size: 0.68rem; color: var(--accent2); border: 1px solid rgba(0,170,255,0.2); padding: 0.2rem 0.6rem; border-radius: 3px; display: inline-block; margin-bottom: 1.25rem; }
-    .svc-title { font-size: 1.05rem; font-weight: 500; margin-bottom: 0.6rem; }
-    .svc-desc { font-size: 0.86rem; color: var(--muted); line-height: 1.75; font-weight: 300; flex: 1; margin-bottom: 1.5rem; }
+    .svc-card:hover { border-color: rgba(122,46,77,0.4); }
+    .svc-label { font-family: var(--font); font-size: 0.84rem; color: var(--accent2); border: 1px solid rgba(122,46,77,0.2); padding: 0.2rem 0.6rem; border-radius: 3px; display: inline-block; margin-bottom: 1.25rem; }
+    .svc-title { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.6rem; }
+    .svc-desc { font-size: 0.95rem; color: var(--muted); line-height: 1.75; font-weight: 400; flex: 1; margin-bottom: 1.5rem; }
     .svc-list { list-style: none; margin-bottom: 1.5rem; }
-    .svc-list li { font-size: 0.82rem; color: var(--muted); padding: 0.4rem 0; border-bottom: 1px solid var(--border); display: flex; gap: 0.5rem; }
+    .svc-list li { font-size: 0.88rem; color: var(--muted); padding: 0.4rem 0; border-bottom: 1px solid var(--border); display: flex; gap: 0.5rem; }
     .svc-list li::before { content: '→'; color: var(--accent2); flex-shrink: 0; }
     .svc-list li:last-child { border-bottom: none; }
-    .svc-cta { font-family: var(--mono); font-size: 0.78rem; color: var(--accent2); text-decoration: none; border: 1px solid rgba(0,170,255,0.3); padding: 0.55rem 1rem; border-radius: 4px; text-align: center; transition: background 0.2s, color 0.2s; }
-    .svc-cta:hover { background: var(--accent2); color: #000; }
+    .svc-cta { font-family: var(--font); font-size: 0.88rem; color: var(--accent2); text-decoration: none; border: 1px solid rgba(122,46,77,0.3); padding: 0.55rem 1rem; border-radius: 4px; text-align: center; transition: background 0.2s, color 0.2s; }
+    .svc-cta:hover { background: var(--accent2); color: #fff; }
 
     /* CONTACT */
     .contact-inner { max-width: 580px; margin: 0 auto; text-align: center; }
     .contact-inner h2 { margin-bottom: 1rem; }
-    .contact-desc { color: var(--muted); line-height: 1.85; font-weight: 300; margin-bottom: 2.75rem; font-size: 0.97rem; }
-    .contact-desc strong { color: var(--text); font-weight: 400; }
+    .contact-desc { color: var(--muted); line-height: 1.85; font-weight: 400; margin-bottom: 2.75rem; font-size: 0.97rem; }
+    .contact-desc strong { color: var(--text); font-weight: 600; }
     .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
-    .contact-link { display: flex; align-items: center; gap: 0.5rem; color: var(--muted); text-decoration: none; font-size: 0.88rem; padding: 0.65rem 1.2rem; border: 1px solid var(--border); border-radius: 4px; transition: all 0.2s; }
+    .contact-link { display: flex; align-items: center; gap: 0.5rem; color: var(--muted); text-decoration: none; font-size: 0.95rem; padding: 0.65rem 1.2rem; border: 1px solid var(--border); border-radius: 4px; transition: all 0.2s; }
     .contact-link:hover { color: var(--text); border-color: var(--muted); }
-    .contact-link.primary { background: var(--accent); color: #000; border-color: var(--accent); font-weight: 600; }
-    .contact-link.primary:hover { opacity: 0.85; color: #000; }
+    .contact-link.primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+    .contact-link.primary:hover { opacity: 0.85; color: #fff; }
 
-    footer { padding: 2rem 2.5rem; display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--muted); border-top: 1px solid var(--border); }
+    footer { padding: 2rem 2.5rem; display: flex; justify-content: space-between; font-size: 0.88rem; color: var(--muted); border-top: 1px solid var(--border); }
 
     @media (max-width: 700px) {
-      nav { padding: 1rem 1.25rem; }
-      .nav-links { gap: 1.25rem; }
+      nav { padding: 0.9rem 1.25rem; flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+      .nav-links { gap: 0.4rem 1rem; flex-wrap: wrap; }
+      .nav-links a { font-size: 0.84rem; }
+      html { scroll-padding-top: 5.5rem; }
+      h1 br { display: none; }
+      .proj-wide { grid-template-columns: 1fr; }
+      .proj-wide .proj-img-diagram { height: auto; min-height: 0; border-right: none; border-bottom: 1px solid var(--border); }
       .hero { padding: 4rem 1.25rem; }
-      .hero-code { display: none; }
       .about-grid { grid-template-columns: 1fr; gap: 2rem; }
       .tl-item { grid-template-columns: 1fr; gap: 0.4rem; }
       section { padding: 3.5rem 1.25rem; }
       .divider { margin: 0 1.25rem; }
       footer { padding: 1.5rem 1.25rem; flex-direction: column; gap: 0.5rem; }
     }
+
+    /* readable sizes, sentence-case labels, visible keyboard focus */
+    :is(.section-label, .caption, .proj-flag, .edu-grade, .tl-sub-title, .svc-label)::first-letter, .meta-item span::first-letter { text-transform: uppercase; }
+    .nav-links a, .hero-eyebrow-text { display: inline-block; }
+    .nav-links a::first-letter, .hero-eyebrow-text::first-letter { text-transform: uppercase; }
+    :is(a, button):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
   </style>
 </head>
 <body>
@@ -181,10 +196,10 @@
     <span class="hero-eyebrow-dot"></span>
     <span class="hero-eyebrow-text">available immediately &middot; open to interesting work &amp; collaboration</span>
   </div>
-  <h1>I help organisations<br>build analytics they can<br><em>actually act on.</em></h1>
+  <h1>I help organisations <br>build analytics they can <br><em>actually act on.</em></h1>
   <p class="hero-desc">
-    Data scientist with <strong>6+ years</strong> across government policy, AI safety, occupational health
-    and HR analytics. I care about <strong>rigorous methodology</strong>, reproducible pipelines, and findings
+    Data scientist with <strong>6+ years</strong> across government AI evaluation, workforce wellbeing, healthcare data
+    and software engineering. I care about <strong>rigorous methodology</strong>, reproducible pipelines, and findings
     that don't get lost in a slide deck.
   </p>
   <div class="hero-btns">
@@ -192,23 +207,11 @@
     <a href="#projects" class="btn-ghost">See the work</a>
   </div>
   <div class="pills">
-    <span class="pill-item">benchmarking &amp; driver modelling</span>
-    <span class="pill-item">regulatory evaluation design</span>
-    <span class="pill-item">AI risk analytics</span>
-    <span class="pill-item">predictive systems</span>
+    <span class="pill-item">driver modelling &amp; benchmarking</span>
+    <span class="pill-item">AI evaluation</span>
+    <span class="pill-item">NLP &amp; RAG pipelines</span>
     <span class="pill-item">data platforms &amp; governance</span>
   </div>
-  <div class="hero-code">analyst = {
-  focus: "decisions that hold up",
-  experience: "6+ years",
-  location: "Manchester, UK",
-  domains: ["HR analytics",
-            "data platforms",
-            "AI policy",
-            "biometrics",
-            "evaluation"],
-  status: "available immediately"
-}</div>
 </div>
 
 <div class="divider"></div>
@@ -222,24 +225,29 @@
       </div>
       <div>
         <div class="about-text">
-          <p>I specialise in turning complex, high-stakes data problems into analysis that decision-makers can trust. That means <strong>defensible methodology</strong>, not just impressive numbers — and findings communicated clearly enough that they actually change something.</p>
-          <p>I've worked across government policy evaluation, UKRI-backed research, occupational health data platforms, and large-scale organisational analytics. The thread across all of it: someone needed to make a decision, and the data wasn't yet in a shape that made that possible.</p>
+          <p>I specialise in turning complex, high-stakes data problems into analysis that decision-makers can trust. That means <strong>defensible methodology</strong>, not just impressive numbers, and findings communicated clearly enough that they actually change something.</p>
+          <p>I've worked across a government AI evaluation, UKRI-funded research, healthcare data platforms and workforce wellbeing analytics. The thread across all of it: someone needed to make a decision, and the data wasn't yet in a shape that made that possible.</p>
         </div>
         <div class="stat-row">
           <div class="stat"><div class="stat-num">6+</div><div class="stat-lbl">years experience</div></div>
-          <div class="stat"><div class="stat-num">£3.2M</div><div class="stat-lbl">govt. project scoped</div></div>
+          <div class="stat"><div class="stat-num">£3.2M</div><div class="stat-lbl">government trial, as sole data scientist</div></div>
           <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">industries worked across</div></div>
         </div>
         <div class="edu-row">
           <div class="edu-item">
             <div class="edu-deg">MSc Data Science</div>
-            <div class="edu-grade">Merit · 67%</div>
+            <div class="edu-grade">Merit</div>
             <div class="edu-school">University of Manchester, 2023</div>
           </div>
           <div class="edu-item">
             <div class="edu-deg">BTech Information Technology</div>
-            <div class="edu-grade">Distinction · 92%</div>
-            <div class="edu-school">Anna University, 2019</div>
+            <div class="edu-grade">First Class with Distinction · CGPA 9.22/10</div>
+            <div class="edu-school">Sri Krishna College of Engineering and Technology (Anna University), 2019</div>
+          </div>
+          <div class="edu-item">
+            <div class="edu-deg">Microsoft Certified: Fabric Data Engineer Associate</div>
+            <div class="edu-grade">DP-700 · November 2026</div>
+            <div class="edu-school"><a href="https://learn.microsoft.com/en-us/users/suryanaraynan-0281/credentials/5fa7074a2891ee47" target="_blank" rel="noopener">verify on Microsoft Learn</a></div>
           </div>
         </div>
       </div>
@@ -263,29 +271,31 @@
         <div>
           <div class="tl-company">IPRS Group</div>
           <div class="tl-role">Data Scientist</div>
-          <div class="tl-context">Occupational health and workforce wellbeing group. Concurrent workstreams across IPRS Health and Robertson Cooper.</div>
+          <div class="tl-context">Healthcare and workforce wellbeing group. Concurrent workstreams across IPRS Health (physiotherapy, health and wellbeing services) and Robertson Cooper (workplace wellbeing).</div>
 
           <div class="tl-sub">
             <div class="tl-sub-title">IPRS Health: Reporting and Data Platform</div>
             <ul class="tl-list">
-              <li>Saved <strong>40 hours of team effort per week</strong> by migrating 255 legacy Excel reports onto a single Power BI framework, redefining KPIs with 8 team leads</li>
-              <li>Delivered a reusable data product covering <strong>450,000+ patient records</strong> across eight teams, building a cloud data warehouse in Microsoft Fabric with Gen2 Dataflows and automated pipelines</li>
-              <li>Established a single source of truth across <strong>90+ tables</strong> through star schema design in SQL, Power Query and DAX</li>
-              <li>Standardised auditable patient data handling organisation-wide through a layered governance framework of pseudonymisation, row-level security and role-based access control</li>
-              <li>Trained <strong>6 analysts</strong> to a shared coding standard via SQL and Fabric bootcamps</li>
+              <li>Reduced monthly reporting for eight business teams from <strong>8 days to 1</strong> by moving 255 legacy reports onto shared Power BI semantic models</li>
+              <li>Proposed the medallion architecture and built the gold star schema for a Microsoft Fabric platform holding <strong>450,000+ patient records</strong>, reducing overnight ingestion from about <strong>6 hours to 2</strong></li>
+              <li>Quarantined <strong>~5% of records</strong> through automated checks on every run, so data owners corrected errors at source before they reached reports</li>
+              <li>Protected regulated healthcare data with pseudonymisation, row and column-level security, and role-based access</li>
+              <li>Trained <strong>six analysts</strong> in SQL and Fabric with peer review, and mentored a data administrator into a Data Analyst role</li>
             </ul>
           </div>
 
           <div class="tl-sub">
             <div class="tl-sub-title">Robertson Cooper: Client Workforce Analytics</div>
             <ul class="tl-list">
-              <li>Analysed <strong>56,000+</strong> records of employee wellbeing survey data with SQL and Python, benchmarking each client against Robertson Cooper's own benchmark dataset</li>
-              <li>Developed regression models that explained <strong>~75%</strong> of the variation in productivity, wellbeing and staff turnover, helping clients identify the drivers to prioritise</li>
-              <li>Deployed the models and risk hotspot analysis across <strong>12 health measures</strong> as a reusable Python pipeline that refreshed with each new client dataset, presenting to executives at eight client organisations</li>
+              <li>Explained <strong>~75%</strong> of the variation in net wellbeing on unseen data, using regression models trained on <strong>56,000+</strong> wellbeing survey records</li>
+              <li>Translated client concerns from senior occupational psychologists into measurable questions as sole data owner for <strong>eight client organisations</strong>, who used the answers to target interventions</li>
+              <li>Deployed the models as an automated Python batch scoring pipeline across <strong>12 health measures</strong></li>
+              <li>Engineered a <strong>RAG pipeline</strong> that answered three in four test questions correctly, so psychologists could query client comments themselves</li>
+              <li>Designed an industry benchmark from ONS and WHO open data, which the company later offered to clients as a <strong>paid service</strong></li>
             </ul>
           </div>
 
-          <div class="tl-tags"><span class="tl-tag">Power BI</span><span class="tl-tag">Microsoft Fabric</span><span class="tl-tag">SQL</span><span class="tl-tag">DAX</span><span class="tl-tag">Python</span><span class="tl-tag">Data Governance</span></div>
+          <div class="tl-tags"><span class="tl-tag">Python</span><span class="tl-tag">scikit-learn</span><span class="tl-tag">NLP</span><span class="tl-tag">RAG</span><span class="tl-tag">SQL</span><span class="tl-tag">Microsoft Fabric</span><span class="tl-tag">PySpark</span><span class="tl-tag">Power BI</span></div>
         </div>
       </div>
 
@@ -295,15 +305,16 @@
         </div>
         <div>
           <div class="tl-company">Age Check Certification Scheme</div>
-          <div class="tl-role">Applied Data Scientist<br>(promoted from Data Scientist)</div>
+          <div class="tl-role">Applied Data Scientist, Jan 2025 – Sep 2025<br>Data Scientist, Feb 2024 – Dec 2024</div>
           <div class="tl-context">Independent certification body for age assurance and biometric technology. Worked with regulator, vendor and academic partners.</div>
           <ul class="tl-list">
-            <li>Improved biometric computer vision model accuracy from <strong>61% to 81%</strong> by tracing errors to source data and fixing them through deduplication, labelling correction and validation rules in an AWS S3 pipeline</li>
-            <li>Led the data work on a <strong>£3.2M</strong> government-funded Australian evaluation of <strong>52 biometric systems</strong>, designing sampling, validation and A/B testing across <strong>2,500+ participants</strong> and analysing results with AWS Athena and Redshift</li>
-            <li>Contributed to scalable data science infrastructure (SQL and PySpark pipelines on AWS S3) for UKRI-funded deepfake detection research, curating <strong>200,000+ image records</strong> across two jurisdictions under GDPR</li>
-            <li>Co-authored the published <a href="https://ageassurance.com.au/wp-content/uploads/2025/02/D-2.9-Evaluation-Proposal-Report.pdf" target="_blank">evaluation proposal report</a> setting out the trial methodology, and presented findings to <strong>50+</strong> technical and non-technical stakeholders</li>
+            <li>Evaluated <strong>52 age assurance systems</strong> as sole data scientist on a <strong>£3.2M</strong> Australian Government trial, leading six data and QA analysts</li>
+            <li>Co-authored the published <a href="https://www.infrastructure.gov.au/department/media/publications/age-assurance-technology-trial-final-report" target="_blank" rel="noopener">Final Report</a>, whose evidence informed eSafety's guidance on how platforms comply with Australia's under-16 social media law</li>
+            <li>Improved a vendor's biometric model from <strong>61% to 81%</strong> accuracy by correcting duplicate and mislabelled images and our own pipeline, without changing the model</li>
+            <li>Curated <strong>200,000+ facial images</strong> across UK and Swiss jurisdictions for UKRI-funded deepfake research, and tested detection models that developers then improved</li>
+            <li>Presented findings to <strong>50+ stakeholders</strong> and represented the trial's data work in person in Australia, Switzerland, the Netherlands and Spain</li>
           </ul>
-          <div class="tl-tags"><span class="tl-tag">Python</span><span class="tl-tag">PySpark</span><span class="tl-tag">OpenCV</span><span class="tl-tag">AWS</span><span class="tl-tag">A/B Testing</span><span class="tl-tag">GDPR</span></div>
+          <div class="tl-tags"><span class="tl-tag">Python</span><span class="tl-tag">Statistics</span><span class="tl-tag">PySpark</span><span class="tl-tag">AWS</span><span class="tl-tag">OpenCV</span><span class="tl-tag">Power BI</span><span class="tl-tag">GDPR</span></div>
         </div>
       </div>
 
@@ -315,8 +326,8 @@
           <div class="tl-company">Earthchain</div>
           <div class="tl-role">Data Consultant (pro bono, alongside MSc)</div>
           <ul class="tl-list">
-            <li>Designed a weighted scoring model for <strong>1,500+</strong> carbon credit projects, scraped and validated from 3 ESG registries into MongoDB, to support investment decisions</li>
-            <li>Led six people to deliver <strong>7 Power BI dashboards</strong>, the <strong>top-ranked outcome</strong> across all teams on the programme</li>
+            <li>Calibrated a weighted scoring model for <strong>1,500+</strong> carbon credit projects from 3 ESG registries, so investors could compare value for money</li>
+            <li>Guided a team of six to deliver <strong>7 Power BI dashboards</strong>, the <strong>top-ranked outcome</strong> across all teams on the programme</li>
           </ul>
           <div class="tl-tags"><span class="tl-tag">Power BI</span><span class="tl-tag">Python</span><span class="tl-tag">MongoDB</span><span class="tl-tag">Web Scraping</span><span class="tl-tag">Agile</span></div>
         </div>
@@ -324,14 +335,15 @@
 
       <div class="tl-item">
         <div>
-          <div class="tl-date">Jun 2019<br>Aug 2022</div>
+          <div class="tl-date">Aug 2018<br>Aug 2022</div>
         </div>
         <div>
           <div class="tl-company">Quinbay Technology</div>
-          <div class="tl-role">Senior Software Development Engineer in Test</div>
+          <div class="tl-role">Senior Software Development Engineer in Test, Jan 2022 – Aug 2022<br>Software Development Engineer in Test, Jun 2019 – Dec 2021<br>Intern, Aug 2018 – May 2019</div>
+          <div class="tl-context">Technology arm of Blibli, a large Indonesian online retail platform.</div>
           <ul class="tl-list">
-            <li>Created UI and API test frameworks (pytest, JavaScript, Appium) that increased automation coverage by <strong>80%</strong></li>
-            <li>Streamlined releases with a <strong>Jenkins CI</strong> pipeline, saving <strong>20+ hours per sprint</strong></li>
+            <li>Increased automated test coverage from <strong>0 to 80%</strong> with UI and API frameworks in pytest, JavaScript and Appium</li>
+            <li>Automated releases through parallel <strong>Jenkins CI/CD</strong> pipelines, recovering <strong>20+ hours per sprint</strong></li>
           </ul>
           <div class="tl-tags"><span class="tl-tag">Python</span><span class="tl-tag">pytest</span><span class="tl-tag">JavaScript</span><span class="tl-tag">Jenkins</span><span class="tl-tag">CI/CD</span><span class="tl-tag">Appium</span></div>
         </div>
@@ -349,75 +361,88 @@
     <h2>Selected work.</h2>
     <div class="projects-grid">
 
-      <div class="proj-card">
-        <img src="assets/iprs-data-platform.svg" alt="Reporting data platform: sources into a Microsoft Fabric warehouse, star schema modelling, Power BI reporting, governed at every layer" class="proj-img-diagram">
+      <div class="proj-card proj-wide">
+        <img src="assets/health-referrals-pipeline.png" alt="Pipeline from three source systems through bronze, silver and gold layers to a single view of performance against target" class="proj-img-diagram">
         <div class="proj-body">
+          <div class="proj-flag">Latest · December 2026</div>
           <div class="proj-top">
-            <div class="proj-title">Reporting Data Platform &amp; Governance</div>
-            <a href="project-iprs.html" target="_blank" class="proj-link">↗ read more</a>
+            <div class="proj-title">Health Referrals Pipeline</div>
+            <a href="project-health-referrals.html" class="proj-link">↗ read more</a>
           </div>
-          <div class="proj-desc">Eight teams were running 255 separate Excel reports with no agreed definitions. I helped migrate them onto one Power BI framework built on a Microsoft Fabric warehouse, with star schema models across 90+ tables and governance applied at every layer, saving 40 hours of team effort a week.</div>
-          <div class="proj-tags"><span class="tag">Microsoft Fabric</span><span class="tag">Power BI</span><span class="tag">SQL</span><span class="tag">DAX</span><span class="tag">Data Governance</span></div>
+          <div class="proj-desc">Referrals, appointments and targets sit in three systems that disagree. This pipeline turns them into one tested answer: how long people waited, and how many were seen on time. Public code, synthetic data.</div>
+          <div class="proj-tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">DuckDB</span><span class="tag">Star Schema</span><span class="tag">pytest</span><span class="tag">CI</span></div>
         </div>
       </div>
 
       <div class="proj-card">
-        <img src="assets/golden-dataset-pipeline.png" alt="Golden Dataset Pipeline: extract from a synthetic case management database, source checks with pandera, pseudonymisation, output checks and PII scan, deterministic train and eval split, versioned Parquet output with manifest" class="proj-img-diagram">
-        <div class="proj-body">
-          <div class="proj-top">
-            <div class="proj-title">Golden Dataset Pipeline</div>
-            <a href="project-golden-dataset.html" target="_blank" class="proj-link">↗ read more</a>
-          </div>
-          <div class="proj-desc">A demo pipeline turning a manual dataset of completed legal matters into a versioned, pseudonymised, quality-checked and repeatable dataset, with evaluation data for measuring whether an AI model improves. Synthetic data only.</div>
-          <div class="proj-tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">pandera</span><span class="tag">Parquet</span><span class="tag">GitHub Actions</span></div>
-        </div>
-      </div>
-
-      <div class="proj-card">
-        <img src="assets/wellbeing-dashboard.png" alt="Wellbeing Benchmark Dashboard" class="proj-img">
-        <div class="proj-body">
-          <div class="proj-top">
-            <div class="proj-title">Wellbeing Benchmarking — Robertson Cooper</div>
-            <a href="project-wellbeing.html" target="_blank" class="proj-link">↗ read more</a>
-          </div>
-          <div class="proj-desc">A people team needed to know which employee groups were at risk — and why. I built a benchmarking pipeline across 56,000+ survey responses, then developed predictive models explaining ~75% of variance in productivity and attrition.</div>
-          <div class="proj-tags"><span class="tag">Python</span><span class="tag">Scikit-learn</span><span class="tag">Git CI/CD</span><span class="tag">Benchmarking</span></div>
-        </div>
-      </div>
-
-      <div class="proj-card">
-        <img src="assets/aatt-report.jpeg" alt="Australian Age Assurance Technology Trial" class="proj-img">
+        <img src="assets/aatt-report.jpeg" alt="Cover of the Age Assurance Technology Trial evaluation proposal" class="proj-img">
         <div class="proj-body">
           <div class="proj-top">
             <div class="proj-title">Australian Age Assurance Technology Trial</div>
-            <a href="project-aatt.html" target="_blank" class="proj-link">↗ read more</a>
+            <a href="project-aatt.html" class="proj-link">↗ read more</a>
           </div>
-          <div class="proj-desc">The Australian Government needed a defensible framework to evaluate 52 biometric vendors for Social Media age-restriction law. I designed the sampling methodology, built the CV pipeline, and co-authored the 88-page public evaluation proposal.</div>
-          <div class="proj-tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">OpenCV</span><span class="tag">AWS</span><span class="tag">Policy</span></div>
+          <div class="proj-desc">Could age checks be trusted to support an under-16 social media law? As sole data scientist I evaluated 52 systems and co-authored the public reports. The evidence informed eSafety's guidance to platforms.</div>
+          <div class="proj-tags"><span class="tag">Python</span><span class="tag">Statistics</span><span class="tag">AWS</span><span class="tag">AI Evaluation</span></div>
         </div>
       </div>
 
       <div class="proj-card">
-        <img src="assets/deepfake-detection-workshop.jpeg" alt="Deepfake Detection Research" class="proj-img">
+        <img src="assets/wellbeing-driver-example.png" alt="Illustrative chart: one team with an average wellbeing score has the highest predicted turnover risk" class="proj-img">
         <div class="proj-body">
           <div class="proj-top">
-            <div class="proj-title">Deepfake Detection — UKRI Research</div>
-            <a href="project-deepfake.html" target="_blank" class="proj-link">↗ read more</a>
+            <div class="proj-title">Wellbeing Driver Modelling</div>
+            <a href="project-wellbeing.html" class="proj-link">↗ read more</a>
           </div>
-          <div class="proj-desc">I built the data architecture, managed GDPR-compliant pipelines across two jurisdictions, and translated findings into practical risk mitigation — presenting to 150+ professionals across three workshops.</div>
-          <div class="proj-tags"><span class="tag">PySpark</span><span class="tag">AWS S3</span><span class="tag">GDPR</span><span class="tag">TensorFlow</span></div>
+          <div class="proj-desc">An average can hide the team most at risk. I modelled 56,000+ survey records to explain ~75% of the variation in net wellbeing, so eight organisations knew where to act first.</div>
+          <div class="proj-tags"><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">NLP</span><span class="tag">RAG</span></div>
         </div>
       </div>
 
       <div class="proj-card">
-        <img src="assets/interaction-patterns.jpeg" alt="MSc Dissertation" class="proj-img">
+        <img src="assets/iprs-data-platform.png" alt="Data platform from source systems through bronze, silver and gold layers to shared Power BI models" class="proj-img-diagram">
         <div class="proj-body">
           <div class="proj-top">
-            <div class="proj-title">Predicting Dashboard Usability — MSc Research</div>
-            <a href="project-dissertation.html" target="_blank" class="proj-link">↗ read more</a>
+            <div class="proj-title">Reporting Data Platform &amp; Governance</div>
+            <a href="project-iprs.html" class="proj-link">↗ read more</a>
           </div>
-          <div class="proj-desc">I ran controlled A/B experiments across 1.2M+ interaction logs and built a model to predict engagement quality before deployment — cutting UX friction by ~62% and giving teams a repeatable evaluation method.</div>
-          <div class="proj-tags"><span class="tag">SVR</span><span class="tag">A/B Testing</span><span class="tag">Pandas</span><span class="tag">UX Research</span></div>
+          <div class="proj-desc">Eight teams relied on 255 legacy reports that disagreed. A Microsoft Fabric platform put them on one set of figures and reduced monthly reporting from 8 days to 1.</div>
+          <div class="proj-tags"><span class="tag">Microsoft Fabric</span><span class="tag">PySpark</span><span class="tag">SQL</span><span class="tag">Power BI</span></div>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <img src="assets/deepfake-detection-workshop.jpeg" alt="Talk on scoring biometric attacks at the Global Age Assurance Standards Summit" class="proj-img">
+        <div class="proj-body">
+          <div class="proj-top">
+            <div class="proj-title">Deepfake Detection: UKRI Research</div>
+            <a href="project-deepfake.html" class="proj-link">↗ read more</a>
+          </div>
+          <div class="proj-desc">Which deepfakes get past detection, and how often? I curated 200,000+ facial images across two countries and tested other teams' models, which their developers then improved.</div>
+          <div class="proj-tags"><span class="tag">PySpark</span><span class="tag">SQL</span><span class="tag">AWS S3</span><span class="tag">GDPR</span></div>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <img src="assets/golden-dataset-pipeline.png" alt="Golden dataset pipeline with source checks, pseudonymisation, output checks and versioned output" class="proj-img-diagram">
+        <div class="proj-body">
+          <div class="proj-top">
+            <div class="proj-title">Golden Dataset Pipeline</div>
+            <a href="project-golden-dataset.html" class="proj-link">↗ read more</a>
+          </div>
+          <div class="proj-desc">A demo pipeline that turns a manual dataset into a versioned, pseudonymised and quality-checked one, with evaluation data for measuring whether an AI model improves. Synthetic data only.</div>
+          <div class="proj-tags"><span class="tag">Python</span><span class="tag">pandera</span><span class="tag">Parquet</span><span class="tag">GitHub Actions</span></div>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <img src="assets/interaction-patterns.jpeg" alt="Chart of how often common interaction patterns were shown" class="proj-img">
+        <div class="proj-body">
+          <div class="proj-top">
+            <div class="proj-title">Dashboard Usability: MSc Research</div>
+            <a href="project-dissertation.html" class="proj-link">↗ read more</a>
+          </div>
+          <div class="proj-desc">Can clicks and hovers reveal a hard-to-use dashboard? I mined over a million interaction events, found 7 common behaviour patterns, and tested them against 9 usability measures.</div>
+          <div class="proj-tags"><span class="tag">Pattern Mining</span><span class="tag">SVR</span><span class="tag">pandas</span><span class="tag">UX Research</span></div>
         </div>
       </div>
 
@@ -434,24 +459,24 @@
     <div class="skills-grid">
       <div class="skill-group">
         <h3>Python &amp; ML</h3>
-        <div class="skill-item"><span class="skill-name">Pandas / NumPy</span><div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div></div>
-        <div class="skill-item"><span class="skill-name">Scikit-learn</span><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
-        <div class="skill-item"><span class="skill-name">TensorFlow / OpenCV</span><div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
-        <div class="skill-item"><span class="skill-name">PySpark</span><div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">pandas / NumPy</span></div>
+        <div class="skill-item"><span class="skill-name">scikit-learn</span></div>
+        <div class="skill-item"><span class="skill-name">NLP &amp; RAG</span></div>
+        <div class="skill-item"><span class="skill-name">PySpark</span></div>
       </div>
       <div class="skill-group">
         <h3>Data &amp; Cloud</h3>
-        <div class="skill-item"><span class="skill-name">SQL &amp; NoSQL</span><div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div></div>
-        <div class="skill-item"><span class="skill-name">Microsoft Fabric</span><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
-        <div class="skill-item"><span class="skill-name">AWS (S3, SageMaker)</span><div class="skill-bar"><div class="skill-fill" style="width:83%"></div></div></div>
-        <div class="skill-item"><span class="skill-name">Azure &amp; GCP</span><div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">SQL &amp; NoSQL</span></div>
+        <div class="skill-item"><span class="skill-name">Microsoft Fabric</span></div>
+        <div class="skill-item"><span class="skill-name">AWS (S3, Athena)</span></div>
+        <div class="skill-item"><span class="skill-name">Azure DevOps</span></div>
       </div>
       <div class="skill-group">
         <h3>Analytics &amp; Viz</h3>
-        <div class="skill-item"><span class="skill-name">Power BI &amp; DAX</span><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
-        <div class="skill-item"><span class="skill-name">Experiment Design</span><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
-        <div class="skill-item"><span class="skill-name">Data Governance</span><div class="skill-bar"><div class="skill-fill" style="width:86%"></div></div></div>
-        <div class="skill-item"><span class="skill-name">Regulatory Eval.</span><div class="skill-bar"><div class="skill-fill" style="width:87%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Power BI &amp; DAX</span></div>
+        <div class="skill-item"><span class="skill-name">Experiment Design</span></div>
+        <div class="skill-item"><span class="skill-name">Data Governance</span></div>
+        <div class="skill-item"><span class="skill-name">AI Evaluation</span></div>
       </div>
     </div>
   </div>
@@ -463,7 +488,7 @@
   <div class="inner">
     <div class="section-label">project work</div>
     <h2>Focused engagements.</h2>
-    <p class="services-intro">I occasionally take on scoped project work — particularly where there's a clear analytical problem and a team that wants something they can own and build on.</p>
+    <p class="services-intro">I occasionally take on scoped project work, particularly where there's a clear analytical problem and a team that wants something they can own and build on.</p>
     <div class="services-grid">
 
       <div class="svc-card">
@@ -503,12 +528,12 @@
     <div class="section-label">contact</div>
     <h2>Let's build something.</h2>
     <p class="contact-desc">
-      I'm always happy to talk about <strong>interesting problems</strong> — whether that's a potential collaboration, a project, or just swapping notes on something you're working on. Drop me a message and I'll come back within 24 hours.
+      I'm always happy to talk about <strong>interesting problems</strong>, whether that's a potential collaboration, a project, or just swapping notes on something you're working on. Drop me a message and I'll come back within 24 hours.
     </p>
     <div class="contact-links">
       <a href="mailto:suryanaraynanr1@gmail.com" class="contact-link primary">✉ Say hello</a>
-      <a href="https://www.linkedin.com/in/surya-naraynan/" target="_blank" class="contact-link">◈ LinkedIn</a>
-      <a href="https://github.com/suryanaraynan" target="_blank" class="contact-link">⌥ GitHub</a>
+      <a href="https://www.linkedin.com/in/surya-naraynan/" target="_blank" rel="noopener" class="contact-link">◈ LinkedIn</a>
+      <a href="https://github.com/suryanaraynan" target="_blank" rel="noopener" class="contact-link">⌥ GitHub</a>
       <a href="Surya_CV.pdf" class="contact-link">↓ Download CV</a>
     </div>
   </div>

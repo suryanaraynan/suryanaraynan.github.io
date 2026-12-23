@@ -4,57 +4,66 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Age Assurance Technology Trial — Surya Ramessh</title>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --accent: #00e5a0; --accent2: #0af; --bg: #0d0f14; --bg2: #13161e;
-      --bg3: #1a1e2a; --border: #ffffff14; --text: #e8eaf0; --muted: #7a7f94;
-      --mono: 'Space Mono', monospace; --sans: 'Sora', sans-serif;
+      --accent: #00594C; --accent2: #7A2E4D; --bg: #FFFFFF; --bg2: #F5F6F3;
+      --bg3: #E9EBE5; --border: #D5D8D0; --text: #1D1F1C; --muted: #52564F;
+      --font: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
     }
     html { scroll-behavior: smooth; }
-    body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.6; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.6; }
     nav { display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 2.5rem; border-bottom: 1px solid var(--border); background: var(--bg); position: sticky; top: 0; z-index: 100; }
-    .logo { font-family: var(--mono); font-size: 1rem; color: var(--accent); text-decoration: none; }
-    .back { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; transition: color 0.2s; }
+    .logo { font-family: var(--font); font-size: 1rem; color: var(--accent); text-decoration: none; }
+    .back { font-family: var(--font); font-size: 0.88rem; color: var(--muted); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; transition: color 0.2s; }
     .back:hover { color: var(--text); }
     .hero { max-width: 860px; margin: 0 auto; padding: 4rem 2.5rem 2rem; }
-    .section-label { font-family: var(--mono); font-size: 0.72rem; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.75rem; }
-    h1 { font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 1.25rem; }
+    .section-label { font-family: var(--font); font-size: 0.84rem; color: var(--accent); margin-bottom: 0.75rem; }
+    h1 { font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 1.25rem; }
     .hero-meta { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 2rem; }
-    .meta-item { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
+    .meta-item { font-family: var(--font); font-size: 0.84rem; color: var(--muted); }
     .meta-item span { color: var(--accent); display: block; margin-bottom: 0.2rem; }
-    .tag { font-family: var(--mono); font-size: 0.7rem; color: var(--accent2); background: rgba(0,170,255,0.07); padding: 0.22rem 0.55rem; border-radius: 3px; display: inline-block; margin: 0.2rem 0.2rem 0.2rem 0; }
-    .tag-gov { font-family: var(--mono); font-size: 0.7rem; color: #ffcc00; background: rgba(255,204,0,0.07); border: 1px solid rgba(255,204,0,0.2); padding: 0.22rem 0.55rem; border-radius: 3px; display: inline-block; margin: 0.2rem 0.2rem 0.2rem 0; }
+    .tag { font-family: var(--font); font-size: 0.84rem; color: var(--accent2); background: rgba(122,46,77,0.09); padding: 0.22rem 0.55rem; border-radius: 3px; display: inline-block; margin: 0.2rem 0.2rem 0.2rem 0; }
+    .tag-gov { font-family: var(--font); font-size: 0.84rem; color: var(--accent); background: rgba(0,89,76,0.09); border: 1px solid rgba(0,89,76,0.25); padding: 0.22rem 0.55rem; border-radius: 3px; display: inline-block; margin: 0.2rem 0.2rem 0.2rem 0; }
     .divider { height: 1px; background: var(--border); margin: 0 2.5rem; }
     section { max-width: 860px; margin: 0 auto; padding: 3rem 2.5rem; }
-    h2 { font-size: 1.4rem; font-weight: 500; margin-bottom: 1.25rem; letter-spacing: -0.01em; }
-    p { font-size: 0.97rem; color: var(--muted); line-height: 1.9; font-weight: 300; margin-bottom: 1rem; }
+    h2 { font-size: 1.4rem; font-weight: 700; margin-bottom: 1.25rem; letter-spacing: -0.01em; }
+    p { font-size: 0.97rem; color: var(--muted); line-height: 1.9; font-weight: 400; margin-bottom: 1rem; }
     .hero-img { width: 100%; border-radius: 8px; border: 1px solid var(--border); display: block; margin-bottom: 3rem; }
     .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin: 2rem 0; }
     .stat-box { background: var(--bg2); padding: 1.5rem; }
-    .stat-num { font-family: var(--mono); font-size: 1.8rem; font-weight: 700; color: var(--accent); }
-    .stat-lbl { font-size: 0.78rem; color: var(--muted); margin-top: 0.3rem; }
+    .stat-num { font-family: var(--font); font-size: 1.8rem; font-weight: 700; color: var(--accent); }
+    .stat-lbl { font-size: 0.88rem; color: var(--muted); margin-top: 0.3rem; }
     .highlight-box { background: var(--bg2); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 1.25rem 1.5rem; margin: 1.5rem 0; }
-    .highlight-box p { margin: 0; font-size: 0.92rem; }
+    .highlight-box p { margin: 0; font-size: 0.95rem; }
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
     .detail-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; }
-    .detail-card h3 { font-size: 0.8rem; font-family: var(--mono); color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1rem; }
+    .detail-card h3 { font-size: 0.88rem; font-family: var(--font); color: var(--accent); margin-bottom: 1rem; }
     .detail-card ul { list-style: none; }
-    .detail-card li { font-size: 0.86rem; color: var(--muted); padding: 0.5rem 0; border-bottom: 1px solid var(--border); display: flex; gap: 0.6rem; font-weight: 300; }
+    .detail-card li { font-size: 0.95rem; color: var(--muted); padding: 0.5rem 0; border-bottom: 1px solid var(--border); display: flex; gap: 0.6rem; font-weight: 400; }
     .detail-card li:last-child { border-bottom: none; }
     .detail-card li::before { content: '→'; color: var(--accent); flex-shrink: 0; }
-    .pub-link { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--accent); font-family: var(--mono); font-size: 0.8rem; text-decoration: none; border: 1px solid var(--accent); padding: 0.5rem 1rem; border-radius: 4px; margin-top: 1rem; transition: background 0.2s, color 0.2s; }
-    .pub-link:hover { background: var(--accent); color: #000; }
+    .pub-link { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--accent); font-family: var(--font); font-size: 0.88rem; text-decoration: none; border: 1px solid var(--accent); padding: 0.5rem 1rem; border-radius: 4px; margin-top: 1rem; transition: background 0.2s, color 0.2s; }
+    .pub-link:hover { background: var(--accent); color: #fff; }
     .pub-links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
     .pub-links .pub-link { margin-top: 0; }
     .cta-bar { background: var(--bg2); border-top: 1px solid var(--border); padding: 2rem 2.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
-    .cta-text { font-size: 0.9rem; color: var(--muted); }
-    .cta-text strong { color: var(--text); font-weight: 500; }
-    .btn-accent { background: var(--accent); color: #000; padding: 0.65rem 1.5rem; border-radius: 4px; text-decoration: none; font-size: 0.85rem; font-weight: 600; font-family: var(--mono); transition: opacity 0.2s; }
+    .cta-text { font-size: 0.95rem; color: var(--muted); }
+    .cta-text strong { color: var(--text); font-weight: 600; }
+    .btn-accent { background: var(--accent); color: #fff; padding: 0.65rem 1.5rem; border-radius: 4px; text-decoration: none; font-size: 0.95rem; font-weight: 600; font-family: var(--font); transition: opacity 0.2s; }
     .btn-accent:hover { opacity: 0.82; }
-    footer { padding: 1.5rem 2.5rem; display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); border-top: 1px solid var(--border); }
+    footer { padding: 1.5rem 2.5rem; display: flex; justify-content: space-between; font-size: 0.84rem; color: var(--muted); border-top: 1px solid var(--border); }
     @media (max-width: 650px) { .two-col { grid-template-columns: 1fr; } nav { padding: 1rem 1.25rem; } .hero, section { padding-left: 1.25rem; padding-right: 1.25rem; } .divider { margin: 0 1.25rem; } .cta-bar { padding: 1.5rem 1.25rem; } }
+
+    /* readable sizes, sentence-case labels, visible keyboard focus */
+    :is(.section-label, .caption, .proj-flag, .edu-grade, .tl-sub-title, .svc-label)::first-letter, .meta-item span::first-letter { text-transform: uppercase; }
+    .nav-links a, .hero-eyebrow-text { display: inline-block; }
+    .nav-links a::first-letter, .hero-eyebrow-text::first-letter { text-transform: uppercase; }
+    :is(a, button):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
   </style>
 </head>
 <body>
@@ -65,78 +74,79 @@
 </nav>
 
 <div class="hero">
-  <div class="section-label">Government · Regulatory Evaluation · AI Policy</div>
+  <div class="section-label">Government · AI Evaluation · Online Safety</div>
   <h1>Australian Age Assurance Technology Trial</h1>
   <div class="hero-meta">
-    <div class="meta-item"><span>client</span>Commonwealth of Australia</div>
-    <div class="meta-item"><span>role</span>Applied Data Scientist</div>
+    <div class="meta-item"><span>funder</span>Australian Government</div>
+    <div class="meta-item"><span>role</span>Applied Data Scientist, sole data scientist</div>
     <div class="meta-item"><span>duration</span>Jan 2025 – Sep 2025</div>
     <div class="meta-item"><span>visibility</span>Public report</div>
   </div>
   <div>
-    <span class="tag-gov">Government</span>
-    <span class="tag-gov">Public Report</span>
-    <span class="tag">Python</span><span class="tag">SQL</span><span class="tag">OpenCV</span>
-    <span class="tag">AWS</span><span class="tag">Biometrics</span><span class="tag">Evaluation Design</span>
+    <span class="tag-gov">Government</span><span class="tag-gov">Public Report</span><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">AWS</span><span class="tag">PySpark</span><span class="tag">Power BI</span><span class="tag">Statistics</span><span class="tag">Evaluation Design</span>
   </div>
 </div>
 
 <div class="divider"></div>
 
 <section>
-  <img src="assets/aatt-report.jpeg" alt="Australian Age Assurance Technology Trial — D-2.9 Evaluation Proposal" class="hero-img">
+  <img src="assets/aatt-report.jpeg" alt="Cover of the D-2.9 Evaluation Proposal for the Age Assurance Technology Trial, listing Surya Ramessh among the authors" class="hero-img">
 
   <h2>The problem</h2>
-  <p>Australia's Online Safety Amendment (Social Media Minimum Age) Act 2024 requires platforms to prevent children under 16 from accessing social media. To enforce this, the government needed to identify which age assurance technologies actually work — and which don't — before recommending them to industry.</p>
-  <p>With 52 vendors in the market and no established evaluation standard, the government required a statistically rigorous, defensible framework for comparing biometric age-estimation systems across diverse demographic groups. The stakes were high: a flawed evaluation could either expose children to harm or create disproportionate barriers for legitimate users.</p>
+  <p>Australia passed its under-16 social media law in November 2024. Platforms would need a way to check age, and the government needed independent evidence on whether the technology worked.</p>
+  <p>Vendors publish their own accuracy figures, but those cannot simply be trusted. When I checked one vendor's white paper, an error figure for one subgroup did not add up. The vendor withdrew it and submitted new evidence.</p>
 
   <div class="stat-grid">
-    <div class="stat-box"><div class="stat-num">52</div><div class="stat-lbl">biometric vendors evaluated</div></div>
-    <div class="stat-box"><div class="stat-num">2,500+</div><div class="stat-lbl">participant sampling framework</div></div>
-    <div class="stat-box"><div class="stat-num">12</div><div class="stat-lbl">demographic strata</div></div>
-    <div class="stat-box"><div class="stat-num">~20%</div><div class="stat-lbl">accuracy improvement vs baseline</div></div>
+    <div class="stat-box"><div class="stat-num">£3.2M</div><div class="stat-lbl">government-funded trial</div></div>
+    <div class="stat-box"><div class="stat-num">52</div><div class="stat-lbl">age assurance systems evaluated</div></div>
+    <div class="stat-box"><div class="stat-num">88</div><div class="stat-lbl">page evaluation proposal, co-authored</div></div>
+    <div class="stat-box"><div class="stat-num">+20 pts</div><div class="stat-lbl">one vendor's accuracy after data fixes, 61% to 81%</div></div>
   </div>
 
   <h2>What I did</h2>
-  <p>I was part of the core analytical team that spearheaded the evaluation framework for this nationally significant trial. My contributions spanned statistical design, pipeline engineering, and vendor benchmarking across a 2,500+ participant study.</p>
+  <p>I owned the statistics, sampling and evaluation design. I led six data and QA analysts, split the systems between them and reviewed QA results before analysis.</p>
+  <p>Every system was tested against one framework. The sample was sized for 95% confidence and a 5% margin of error, which needs about 385 people per subgroup. I scored systems on how often they let an underage person through and how often they wrongly blocked an adult. I calculated the confidence intervals in Python.</p>
 
   <div class="highlight-box">
-    <p>The evaluation proposal I co-authored — the D-2.9 Evaluation Proposal — is an 88-page public document published by the Commonwealth of Australia. It defines the methodology, sampling strategy, and scoring criteria used to assess age assurance vendors for compliance with Australia's Social Media Minimum Age legislation.</p>
+    <p>One biometric model was stuck at 61% accuracy. The errors came from the data, not the model: duplicates, mislabelled images and a fault in our own pipeline. Once those were corrected, the same model reached 81% and could be compared fairly.</p>
   </div>
 
-  <p>I designed and engineered a Python and SQL computer vision pipeline integrating cloud image sources across AWS, enabling automated age estimation at scale. The pipeline improved age-estimation performance by approximately 20% relative to baseline vendor models — a meaningful gain when applied across millions of users.</p>
+  <p>The government also asked whether remote testing was as good as in-person testing. A two-proportion z-test found no significant difference, so remote testing stayed valid.</p>
+  <p>I tested fairness by skin tone, gender and age. Age estimation errors were about half a year larger for the darkest skin types (a mean error of 3.01 years, against 2.55). That was published as a limitation.</p>
 
   <div class="pub-links">
-    <a href="https://ageassurance.com.au/wp-content/uploads/2025/02/D-2.9-Evaluation-Proposal-Report.pdf" target="_blank" class="pub-link">↗ evaluation proposal report (PDF)</a>
-    <a href="https://ageassurance.com.au/report/" target="_blank" class="pub-link">↗ trial findings &amp; published data</a>
+    <a href="https://www.infrastructure.gov.au/department/media/publications/age-assurance-technology-trial-final-report" target="_blank" rel="noopener" class="pub-link">↗ final report (Australian Government)</a>
+    <a href="https://ageassurance.com.au/report/" target="_blank" rel="noopener" class="pub-link">↗ trial findings &amp; report parts</a>
+    <a href="https://esafety.gov.au/newsroom/media-releases/new-regulatory-guidance-released-to-support-social-media-industry-ahead-of-minimum-age-law" target="_blank" rel="noopener" class="pub-link">↗ eSafety guidance announcement</a>
   </div>
 
-  <div class="two-col" style="margin-top:2.5rem">
+  <div class="two-col" style="margin-top:2.5rem;margin-bottom:2.5rem">
     <div class="detail-card">
       <h3>Technical approach</h3>
       <ul>
-        <li>Stratified 2,500+ participant sampling across 12 demographic groups</li>
-        <li>Python + SQL computer vision pipeline on AWS</li>
-        <li>Benchmarking of 52 biometric age-assurance vendors</li>
-        <li>Statistical scoring framework across 8 evaluation dimensions</li>
-        <li>GDPR-equivalent data handling for biometric records</li>
+        <li>Stratified sampling at 95% confidence</li>
+        <li>False accept and false reject rates at each age threshold</li>
+        <li>Mean absolute error, precision and ROC-AUC</li>
+        <li>Vendor results centralised in AWS Athena and Redshift</li>
+        <li>AWS Textract to read dates of birth on test documents</li>
+        <li>Per-vendor Power BI dashboards</li>
       </ul>
     </div>
     <div class="detail-card">
-      <h3>Policy impact</h3>
+      <h3>Impact</h3>
       <ul>
-        <li>Directly informed legislative recommendations under Australian federal law</li>
-        <li>Established reusable evaluation methodology for future vendor assessments</li>
-        <li>~20% improvement in age estimation accuracy vs vendor baselines</li>
-        <li>Public 88-page evaluation proposal — citable, scrutiny-tested</li>
-        <li>Demonstrated ethical AI evaluation at national scale</li>
+        <li>Final Report concluded age checks can be private and effective</li>
+        <li>Its evidence informed eSafety's guidance to platforms</li>
+        <li>Cited in a European Commission study</li>
+        <li>Findings presented to 50+ stakeholders</li>
+        <li>Pseudonymised dataset published on the Open Science Framework</li>
       </ul>
     </div>
   </div>
 
-  <h2>Why this matters for your organisation</h2>
-  <p>If your organisation needs to evaluate AI vendors, design sampling frameworks, or produce methodology documents that can withstand regulatory or legal scrutiny, this project demonstrates exactly that capability. The combination of statistical rigour, computer vision pipeline engineering, and policy documentation is rare in a single analyst.</p>
-  <p>This work is particularly relevant to public sector bodies, digital identity providers, age verification platforms, and any organisation navigating AI procurement in regulated industries.</p>
+  <h2>Protecting the people in the data</h2>
+  <p>Most participants were under 18. Five years was proposed for keeping their images. I proposed six months after publication instead, and that is when they were deleted. Vendors never saw participants' images, because people had consented to the trial, not to the vendors.</p>
+
 </section>
 
 <div class="cta-bar">

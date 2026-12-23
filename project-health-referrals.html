@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Health Referrals Pipeline — Surya Ramessh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --accent: #00594C; --accent2: #7A2E4D; --bg: #FFFFFF; --bg2: #F5F6F3;
+      --bg3: #E9EBE5; --border: #D5D8D0; --text: #1D1F1C; --muted: #52564F;
+      --font: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.6; }
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 2.5rem; border-bottom: 1px solid var(--border); background: var(--bg); position: sticky; top: 0; z-index: 100; }
+    .logo { font-family: var(--font); font-size: 1rem; color: var(--accent); text-decoration: none; }
+    .back { font-family: var(--font); font-size: 0.88rem; color: var(--muted); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; transition: color 0.2s; }
+    .back:hover { color: var(--text); }
+    .hero { max-width: 860px; margin: 0 auto; padding: 4rem 2.5rem 2rem; }
+    .section-label { font-family: var(--font); font-size: 0.84rem; color: var(--accent); margin-bottom: 0.75rem; }
+    h1 { font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 1.25rem; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 2rem; }
+    .meta-item { font-family: var(--font); font-size: 0.84rem; color: var(--muted); }
+    .meta-item span { color: var(--accent); display: block; margin-bottom: 0.2rem; }
+    .tag { font-family: var(--font); font-size: 0.84rem; color: var(--accent2); background: rgba(122,46,77,0.09); padding: 0.22rem 0.55rem; border-radius: 3px; display: inline-block; margin: 0.2rem 0.2rem 0.2rem 0; }
+    .repo-btn { font-family: var(--font); font-size: 0.88rem; color: var(--accent); text-decoration: none; border: 1px solid rgba(0,89,76,0.45); padding: 0.6rem 1.1rem; border-radius: 4px; display: inline-block; margin-top: 1.5rem; transition: background 0.2s, color 0.2s; }
+    .repo-btn:hover { background: var(--accent); color: #fff; }
+    .divider { height: 1px; background: var(--border); margin: 0 2.5rem; }
+    section { max-width: 860px; margin: 0 auto; padding: 3rem 2.5rem; }
+    h2 { font-size: 1.4rem; font-weight: 700; margin-bottom: 1.25rem; letter-spacing: -0.01em; }
+    p { font-size: 0.97rem; color: var(--muted); line-height: 1.9; font-weight: 400; margin-bottom: 1rem; }
+    .hero-img { width: 100%; border-radius: 8px; border: 1px solid var(--border); display: block; margin-bottom: 0.75rem; background: var(--bg2); }
+    .caption { font-family: var(--font); font-size: 0.84rem; color: var(--muted); text-align: center; margin-bottom: 3rem; }
+    .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin: 2rem 0; }
+    .stat-box { background: var(--bg2); padding: 1.5rem; }
+    .stat-num { font-family: var(--font); font-size: 1.35rem; font-weight: 700; color: var(--accent); }
+    .stat-lbl { font-size: 0.88rem; color: var(--muted); margin-top: 0.3rem; }
+    .highlight-box { background: var(--bg2); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 1.25rem 1.5rem; margin: 1.5rem 0; }
+    .highlight-box p { margin: 0; font-size: 0.95rem; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .detail-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; }
+    .detail-card h3 { font-size: 0.88rem; font-family: var(--font); color: var(--accent); margin-bottom: 1rem; }
+    .detail-card ul { list-style: none; }
+    .detail-card li { font-size: 0.95rem; color: var(--muted); padding: 0.5rem 0; border-bottom: 1px solid var(--border); display: flex; gap: 0.6rem; font-weight: 400; }
+    .detail-card li:last-child { border-bottom: none; }
+    .detail-card li::before { content: '→'; color: var(--accent); flex-shrink: 0; }
+    .steps { list-style: none; margin: 1.5rem 0; counter-reset: step; }
+    .steps li { position: relative; padding: 0.85rem 0 0.85rem 3rem; border-bottom: 1px solid var(--border); font-size: 0.95rem; color: var(--muted); font-weight: 400; line-height: 1.8; }
+    .steps li:last-child { border-bottom: none; }
+    .steps li::before { counter-increment: step; content: counter(step, decimal-leading-zero); position: absolute; left: 0; top: 0.95rem; font-family: var(--font); font-size: 0.84rem; color: var(--accent2); }
+    .steps strong { color: var(--text); font-weight: 600; display: block; margin-bottom: 0.15rem; }
+    .note { font-family: var(--font); font-size: 0.84rem; color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 0.9rem 1.1rem; margin-top: 2rem; line-height: 1.8; }
+    .note strong { color: var(--accent); font-weight: 400; }
+    .cta-bar { background: var(--bg2); border-top: 1px solid var(--border); padding: 2rem 2.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .cta-text { font-size: 0.95rem; color: var(--muted); }
+    .cta-text strong { color: var(--text); font-weight: 600; }
+    .btn-accent { background: var(--accent); color: #fff; padding: 0.65rem 1.5rem; border-radius: 4px; text-decoration: none; font-size: 0.95rem; font-weight: 600; font-family: var(--font); transition: opacity 0.2s; }
+    .btn-accent:hover { opacity: 0.82; }
+    footer { padding: 1.5rem 2.5rem; display: flex; justify-content: space-between; font-size: 0.84rem; color: var(--muted); border-top: 1px solid var(--border); }
+    @media (max-width: 650px) { .two-col { grid-template-columns: 1fr; } nav { padding: 1rem 1.25rem; } .hero, section { padding-left: 1.25rem; padding-right: 1.25rem; } .divider { margin: 0 1.25rem; } .cta-bar { padding: 1.5rem 1.25rem; } }
+
+    /* readable sizes, sentence-case labels, visible keyboard focus */
+    :is(.section-label, .caption, .proj-flag, .edu-grade, .tl-sub-title, .svc-label)::first-letter, .meta-item span::first-letter { text-transform: uppercase; }
+    .nav-links a, .hero-eyebrow-text { display: inline-block; }
+    .nav-links a::first-letter, .hero-eyebrow-text::first-letter { text-transform: uppercase; }
+    :is(a, button):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">surya.ramessh</a>
+  <a href="index.html#projects" class="back">← back to projects</a>
+</nav>
+
+<div class="hero">
+  <div class="section-label">personal project · synthetic data</div>
+  <h1>Health Referrals Pipeline</h1>
+  <div class="hero-meta">
+    <div class="meta-item"><span>type</span>Personal Project</div>
+    <div class="meta-item"><span>data</span>Synthetic, Generated</div>
+    <div class="meta-item"><span>built</span>December 2026</div>
+    <div class="meta-item"><span>code</span>Public on GitHub</div>
+  </div>
+  <div>
+    <span class="tag">Python</span><span class="tag">SQL</span><span class="tag">DuckDB</span><span class="tag">Medallion</span><span class="tag">Star Schema</span><span class="tag">SCD Type 2</span><span class="tag">pytest</span><span class="tag">GitHub Actions</span>
+  </div>
+  <a href="https://github.com/suryanaraynan/health-referrals-pipeline" target="_blank" rel="noopener" class="repo-btn">↗ view the repo</a>
+</div>
+
+<div class="divider"></div>
+
+<section>
+  <img src="assets/health-referrals-pipeline.png" alt="Pipeline: a case system, a scheduling system and a contracts CSV load into bronze, then silver, then a gold star schema, then an SLA view. Every run is reconciled, logged and stopped if a check fails." class="hero-img">
+  <div class="caption">one command, three sources, one agreed definition</div>
+
+  <h2>The problem</h2>
+  <p>An occupational health provider promises each client that people get a first appointment within a set number of days. It cannot see which clients are being let down. Referrals sit in one system, appointments in another and targets in a spreadsheet. Joining them by hand is slow, and the reports disagree.</p>
+  <p>So the question is simple to ask: for each client and month, how long did people wait, and how many were seen within target?</p>
+
+  <div class="highlight-box">
+    <p>The definition came before the code. "First appointment" means the earliest appointment the person <strong style="color:var(--text);font-weight:600">attended</strong>. Counting booked appointments instead would make the service look better than it is.</p>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat-box"><div class="stat-num">2,040</div><div class="stat-lbl">referrals on the first run</div></div>
+    <div class="stat-box"><div class="stat-num">105</div><div class="stat-lbl">bad rows quarantined, with reasons</div></div>
+    <div class="stat-box"><div class="stat-num">0</div><div class="stat-lbl">rows reloaded on an unchanged rerun</div></div>
+    <div class="stat-box"><div class="stat-num">18</div><div class="stat-lbl">tests, run in CI on every push</div></div>
+  </div>
+
+  <h2>How it works</h2>
+  <ul class="steps">
+    <li><strong>Land the raw data</strong>Each source is read through a read-only connection. Only rows changed since the last successful load are moved. The load and its watermark commit in one transaction, so a failed run changes nothing and a rerun never duplicates rows.</li>
+    <li><strong>Hold the source to a contract</strong>Every table has an agreed list of columns. If one is missing or renamed, the run stops. A new column is ignored and reported, so someone can decide what to do with it.</li>
+    <li><strong>Clean, and explain every rejection</strong>Silver fixes types and dates and removes duplicates. Bad rows go to quarantine with a reason, so an owner can correct them at source. Nothing is dropped silently.</li>
+    <li><strong>Remove personal data</strong>Names and dates of birth are used once, to spot duplicates, then dropped. Clinician names are masked. Nothing downstream of silver sees a patient's name.</li>
+    <li><strong>Model for the question</strong>Gold is a star schema with one row per referral, holding days to first appointment and whether it met the target. When a client rebrands, its history is kept, so past reports do not change.</li>
+    <li><strong>Prove it adds up</strong>Every bronze row must be in silver, in quarantine or deleted at source. If the counts do not reconcile, or more than 5% of a table is quarantined, the run stops.</li>
+  </ul>
+
+  <div class="two-col" style="margin-top:2.5rem;margin-bottom:2.5rem">
+    <div class="detail-card">
+      <h3>What it demonstrates</h3>
+      <ul>
+        <li>Incremental, repeatable loads</li>
+        <li>Schema contracts and data quality gates</li>
+        <li>Reconciliation from source to report</li>
+        <li>Personal data removed by design</li>
+        <li>Client history with SCD type 2</li>
+        <li>Tests, linting and a full pipeline run in CI</li>
+      </ul>
+    </div>
+    <div class="detail-card">
+      <h3>What I would add at scale</h3>
+      <ul>
+        <li>Fuzzy matching, with uncertain matches held for review</li>
+        <li>An API source with paging and retries</li>
+        <li>Incremental silver and gold, with facts partitioned by month</li>
+        <li>Alerts to a team channel</li>
+        <li>A retention rule for raw personal data</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Why I built it</h2>
+  <p>My work code is confidential, so I rebuilt the main patterns from scratch on synthetic data. I defined the problem, the design and the decisions, and built it with Claude Code as a pair programmer. I have reviewed and run every line. The README records each design decision, what I considered instead and why.</p>
+
+  <div class="note"><strong>On the data:</strong> every record is generated with Faker from a fixed seed. The project contains no code, names, schemas or business rules from any employer.</div>
+</section>
+
+<div class="cta-bar">
+  <div class="cta-text"><strong>Interested in this kind of work?</strong> The code is public and I'm happy to walk through the design.</div>
+  <a href="index.html#contact" class="btn-accent">→ let's talk</a>
+</div>
+
+<footer>
+  <span>Surya Naraynan Ramessh</span>
+  <a href="index.html#projects" style="color:var(--muted);text-decoration:none;">← all projects</a>
+</footer>
+
+</body>
+</html>
