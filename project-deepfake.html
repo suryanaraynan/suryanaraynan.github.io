@@ -3,7 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Deepfake Detection Research — Surya Ramessh</title>
+  <title>Deepfake Detection Research | Surya Ramessh</title>
+  <meta name="description" content="UKRI-funded research: 200,000+ facial images curated across two countries, and detection models tested.">
+  <link rel="canonical" href="https://suryanaraynan.github.io/project-deepfake.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#00594C">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Deepfake Detection Research | Surya Ramessh">
+  <meta property="og:description" content="UKRI-funded research: 200,000+ facial images curated across two countries, and detection models tested.">
+  <meta property="og:url" content="https://suryanaraynan.github.io/project-deepfake.html">
+  <meta property="og:image" content="https://suryanaraynan.github.io/assets/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -65,22 +75,33 @@
     :is(a, button):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
   </style>
+  <link href="assets/interactive.css" rel="stylesheet">
+  <link href="assets/site.css" rel="stylesheet">
 </head>
 <body>
 
-<nav>
-  <a href="index.html" class="logo">surya.ramessh</a>
-  <a href="index.html#projects" class="back">← back to projects</a>
+<nav class="site" aria-label="Main">
+  <a href="index.html" class="logo">Surya Ramessh</a>
+  <ul class="nav-links">
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#experience">Experience</a></li>
+    <li><a href="index.html#projects">Projects</a></li>
+    <li><a href="index.html#skills">Skills</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+    <li><a href="Surya_CV.pdf" class="nav-cv">Download CV</a></li>
+  </ul>
+  <span class="progress" aria-hidden="true"></span>
 </nav>
 
 <div class="hero">
+  <a href="index.html#projects" class="crumb">Back to all projects</a>
   <div class="section-label">AI Safety · UKRI Research · Biometrics</div>
   <h1>Deepfake Detection Research</h1>
   <div class="hero-meta">
-    <div class="meta-item"><span>funder</span>UKRI (UK Research &amp; Innovation)</div>
-    <div class="meta-item"><span>role</span>Data Scientist</div>
-    <div class="meta-item"><span>duration</span>Feb 2024 – Dec 2024</div>
-    <div class="meta-item"><span>jurisdictions</span>UK &amp; Switzerland</div>
+    <div class="meta-item"><span>Funder</span>UKRI (UK Research &amp; Innovation)</div>
+    <div class="meta-item"><span>Role</span>Data Scientist</div>
+    <div class="meta-item"><span>Duration</span>Feb 2024 – Dec 2024</div>
+    <div class="meta-item"><span>Jurisdictions</span>UK &amp; Switzerland</div>
   </div>
   <div>
     <span class="tag-ukri">UKRI Funded</span><span class="tag">Python</span><span class="tag">PySpark</span><span class="tag">SQL</span><span class="tag">AWS S3</span><span class="tag">pytest</span><span class="tag">GDPR</span><span class="tag">Model Testing</span>
@@ -110,6 +131,11 @@
   <div class="highlight-box">
     <p>I then tested other teams' detection models. I measured how often attacks were missed, how often genuine faces were blocked, and how results varied by type of attack. Developers used the findings to fix or improve their models.</p>
   </div>
+
+  <figure class="viz" data-viz="faces">
+    <canvas tabindex="0" role="img" aria-label="Interactive: a grid of drawn faces. Inspect them to find five swapped faces and flag them. Use a mouse, touch or the arrow keys."></canvas>
+    <figcaption><strong>Try it:</strong> five of these faces have been swapped. Move over them to inspect, then click to block. Miss one and an attacker gets in. Block the wrong one and a genuine person is locked out. Drawings only, not research images.</figcaption>
+  </figure>
 
   <h2>Scoring an attack</h2>
   <p>Not every attack is equally realistic. This framework, presented at the Global Age Assurance Standards Summit, scores each one across 8 dimensions so threats can be compared.</p>
@@ -148,15 +174,23 @@
 
 </section>
 
+<div class="next-wrap">
+  <a class="next-card" href="project-health-referrals.html"><small>Previous project</small><strong>Health Referrals Pipeline</strong></a>
+  <a class="next-card" href="project-golden-dataset.html"><small>Next project</small><strong>Golden Dataset Pipeline</strong></a>
+</div>
+
 <div class="cta-bar">
   <div class="cta-text"><strong>Interested in this kind of work?</strong> I'm always happy to talk about interesting problems.</div>
-  <a href="index.html#contact" class="btn-accent">→ let's talk</a>
+  <a href="index.html#contact" class="btn-accent">Get in touch</a>
 </div>
 
 <footer>
-  <span>Surya Naraynan Ramessh</span>
-  <a href="index.html#projects" style="color:var(--muted);text-decoration:none;">← all projects</a>
+  <span>&copy; <span class="year">2026</span> Surya Naraynan Ramessh</span>
+  <span class="foot-links"><a href="mailto:suryanaraynanr1@gmail.com">Email</a><a href="https://www.linkedin.com/in/surya-naraynan/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/suryanaraynan" target="_blank" rel="noopener">GitHub</a><a href="Surya_CV.pdf">CV</a></span>
 </footer>
 
+<script>document.querySelectorAll(".year").forEach(function (y) { y.textContent = new Date().getFullYear(); });</script>
+<script src="assets/site.js" defer></script>
+<script src="assets/interactive.js" defer></script>
 </body>
 </html>

@@ -3,8 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Surya Naraynan Ramessh | Data Scientist</title>
+  <title>Surya Naraynan Ramessh | Data Scientist, Manchester</title>
   <meta name="description" content="Data scientist in Manchester. Sole data scientist on a £3.2M Australian Government AI evaluation, workforce wellbeing modelling for eight organisations, and Microsoft Fabric data platforms.">
+  <link rel="canonical" href="https://suryanaraynan.github.io/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#00594C">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Surya Naraynan Ramessh | Data Scientist, Manchester">
+  <meta property="og:description" content="Data scientist in Manchester. Sole data scientist on a £3.2M Australian Government AI evaluation, workforce wellbeing modelling for eight organisations, and Microsoft Fabric data platforms.">
+  <meta property="og:url" content="https://suryanaraynan.github.io/">
+  <meta property="og:image" content="https://suryanaraynan.github.io/assets/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -176,27 +185,37 @@
     .nav-links a::first-letter, .hero-eyebrow-text::first-letter { text-transform: uppercase; }
     :is(a, button):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+  
+    /* hero with interactive figure */
+    .hero.has-viz { max-width: 1240px; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); column-gap: 3.5rem; align-items: center; padding-top: 3.5rem; padding-bottom: 3.5rem; }
+    .has-viz h1 { font-size: clamp(2.2rem, 4.1vw, 3.4rem); text-wrap: balance; } .has-viz h1 br { display: none; }
+    .has-viz .hero-desc, .has-viz .hero-btns { margin-bottom: 2rem; }
+    @media (max-width: 900px) { .hero.has-viz { grid-template-columns: minmax(0, 1fr); row-gap: 2.5rem; padding-top: 3rem; } }
   </style>
+  <link href="assets/interactive.css" rel="stylesheet">
+  <link href="assets/site.css" rel="stylesheet">
 </head>
-<body>
+<body id="top">
 
-<nav>
-  <div class="logo">surya.ramessh</div>
+<nav class="site" aria-label="Main">
+  <a href="#top" class="logo">Surya Ramessh</a>
   <ul class="nav-links">
-    <li><a href="#about">about</a></li>
-    <li><a href="#experience">experience</a></li>
-    <li><a href="#projects">projects</a></li>
-    <li><a href="#skills">skills</a></li>
-    <li><a href="#contact">contact</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="Surya_CV.pdf" class="nav-cv">Download CV</a></li>
   </ul>
 </nav>
 
-<div class="hero">
+<div class="hero has-viz">
+<div>
   <div class="hero-eyebrow">
     <span class="hero-eyebrow-dot"></span>
-    <span class="hero-eyebrow-text">available immediately &middot; open to interesting work &amp; collaboration</span>
+    <span class="hero-eyebrow-text">Manchester, UK &middot; Available immediately &middot; No sponsorship required</span>
   </div>
-  <h1>I help organisations <br>build analytics they can <br><em>actually act on.</em></h1>
+  <h1>I turn data and AI into decisions people can trust.</h1>
   <p class="hero-desc">
     Data scientist with <strong>6+ years</strong> across government AI evaluation, workforce wellbeing, healthcare data
     and software engineering. I care about <strong>rigorous methodology</strong>, reproducible pipelines, and findings
@@ -207,32 +226,39 @@
     <a href="#projects" class="btn-ghost">See the work</a>
   </div>
   <div class="pills">
-    <span class="pill-item">driver modelling &amp; benchmarking</span>
+    <span class="pill-item">Driver modelling &amp; benchmarking</span>
     <span class="pill-item">AI evaluation</span>
     <span class="pill-item">NLP &amp; RAG pipelines</span>
-    <span class="pill-item">data platforms &amp; governance</span>
+    <span class="pill-item">Data platforms &amp; governance</span>
   </div>
+</div>
+  <figure class="viz" data-viz="regression">
+    <canvas tabindex="0" role="img" aria-label="Interactive: a scatter chart with a regression line that refits as your cursor adds a data point. Use a mouse, touch or the arrow keys."></canvas>
+    <figcaption>Move your cursor: you are a data point, and the line refits around you. Click to leave a point behind.</figcaption>
+  </figure>
 </div>
 
 <div class="divider"></div>
 
 <section id="about">
   <div class="inner">
-    <div class="section-label">about</div>
     <div class="about-grid">
       <div>
-        <h2>Rigour first.<br>Clarity always.</h2>
+        <img src="assets/surya-ramessh.jpg" width="880" height="1100" alt="Surya Ramessh, smiling, in a navy shirt and patterned tie" class="portrait">
       </div>
       <div>
+        <h2>Rigour first.<br>Clarity always.</h2>
         <div class="about-text">
-          <p>I specialise in turning complex, high-stakes data problems into analysis that decision-makers can trust. That means <strong>defensible methodology</strong>, not just impressive numbers, and findings communicated clearly enough that they actually change something.</p>
+          <p>I specialise in complex, high-stakes problems, from modelling what drives an outcome to testing whether an AI system works. That means <strong>defensible methodology</strong>, not just impressive numbers, and findings communicated clearly enough that they actually change something.</p>
           <p>I've worked across a government AI evaluation, UKRI-funded research, healthcare data platforms and workforce wellbeing analytics. The thread across all of it: someone needed to make a decision, and the data wasn't yet in a shape that made that possible.</p>
         </div>
         <div class="stat-row">
           <div class="stat"><div class="stat-num">6+</div><div class="stat-lbl">years experience</div></div>
           <div class="stat"><div class="stat-num">£3.2M</div><div class="stat-lbl">government trial, as sole data scientist</div></div>
-          <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">industries worked across</div></div>
+          <div class="stat"><div class="stat-num">8 to 1</div><div class="stat-lbl">days for monthly reporting, across eight teams</div></div>
         </div>
+      </div>
+    </div>
         <div class="edu-row">
           <div class="edu-item">
             <div class="edu-deg">MSc Data Science</div>
@@ -247,11 +273,9 @@
           <div class="edu-item">
             <div class="edu-deg">Microsoft Certified: Fabric Data Engineer Associate</div>
             <div class="edu-grade">DP-700 · November 2026</div>
-            <div class="edu-school"><a href="https://learn.microsoft.com/en-us/users/suryanaraynan-0281/credentials/5fa7074a2891ee47" target="_blank" rel="noopener">verify on Microsoft Learn</a></div>
+            <div class="edu-school"><a href="https://learn.microsoft.com/en-us/users/suryanaraynan-0281/credentials/5fa7074a2891ee47" target="_blank" rel="noopener">Verify on Microsoft Learn</a></div>
           </div>
         </div>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -259,14 +283,13 @@
 
 <section id="experience">
   <div class="inner">
-    <div class="section-label">experience</div>
     <h2>Where I've worked.</h2>
     <div class="timeline">
 
       <div class="tl-item">
         <div>
           <div class="tl-date">Oct 2025<br>Aug 2026</div>
-          <div class="tl-current">↑ most recent</div>
+          <div class="tl-current">Most recent</div>
         </div>
         <div>
           <div class="tl-company">IPRS Group</div>
@@ -357,92 +380,102 @@
 
 <section id="projects">
   <div class="inner">
-    <div class="section-label">projects</div>
     <h2>Selected work.</h2>
     <div class="projects-grid">
 
       <div class="proj-card proj-wide">
-        <img src="assets/health-referrals-pipeline.png" alt="Pipeline from three source systems through bronze, silver and gold layers to a single view of performance against target" class="proj-img-diagram">
-        <div class="proj-body">
-          <div class="proj-flag">Latest · December 2026</div>
-          <div class="proj-top">
-            <div class="proj-title">Health Referrals Pipeline</div>
-            <a href="project-health-referrals.html" class="proj-link">↗ read more</a>
-          </div>
-          <div class="proj-desc">Referrals, appointments and targets sit in three systems that disagree. This pipeline turns them into one tested answer: how long people waited, and how many were seen on time. Public code, synthetic data.</div>
-          <div class="proj-tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">DuckDB</span><span class="tag">Star Schema</span><span class="tag">pytest</span><span class="tag">CI</span></div>
-        </div>
-      </div>
-
-      <div class="proj-card">
-        <img src="assets/aatt-report.jpeg" alt="Cover of the Age Assurance Technology Trial evaluation proposal" class="proj-img">
+        <div class="proj-media"><img src="assets/aatt-report.jpeg" alt="Cover of the Age Assurance Technology Trial evaluation proposal" class="proj-img"></div>
         <div class="proj-body">
           <div class="proj-top">
             <div class="proj-title">Australian Age Assurance Technology Trial</div>
-            <a href="project-aatt.html" class="proj-link">↗ read more</a>
           </div>
           <div class="proj-desc">Could age checks be trusted to support an under-16 social media law? As sole data scientist I evaluated 52 systems and co-authored the public reports. The evidence informed eSafety's guidance to platforms.</div>
           <div class="proj-tags"><span class="tag">Python</span><span class="tag">Statistics</span><span class="tag">AWS</span><span class="tag">AI Evaluation</span></div>
+          <a href="project-aatt.html" class="proj-link" aria-label="View project: Australian Age Assurance Technology Trial"><span>View project</span></a>
         </div>
       </div>
 
-      <div class="proj-card">
-        <img src="assets/wellbeing-driver-example.png" alt="Illustrative chart: one team with an average wellbeing score has the highest predicted turnover risk" class="proj-img">
+      <div class="proj-card proj-half">
+        <div class="proj-media"><img src="assets/rag-pipeline.png" alt="RAG pipeline: question, retrieval, answer, support check, human review" class="proj-img-diagram"></div>
+        <div class="proj-body">
+          <div class="proj-top">
+            <div class="proj-title">RAG Assistant for Survey Comments</div>
+          </div>
+          <div class="proj-desc">A general chatbot answers from general knowledge. This one had to answer from what staff wrote. I scored it on questions with known answers, then had a second model check its evidence.</div>
+          <div class="proj-tags"><span class="tag">Python</span><span class="tag">RAG</span><span class="tag">Hugging Face</span><span class="tag">LLM Evaluation</span></div>
+          <a href="project-rag.html" class="proj-link" aria-label="View project: RAG Assistant for Survey Comments"><span>View project</span></a>
+        </div>
+      </div>
+
+      <div class="proj-card proj-half">
+        <div class="proj-media"><img src="assets/wellbeing-driver-example.png" alt="Illustrative chart: one team with an average wellbeing score has the highest predicted turnover risk" class="proj-img"></div>
         <div class="proj-body">
           <div class="proj-top">
             <div class="proj-title">Wellbeing Driver Modelling</div>
-            <a href="project-wellbeing.html" class="proj-link">↗ read more</a>
           </div>
           <div class="proj-desc">An average can hide the team most at risk. I modelled 56,000+ survey records to explain ~75% of the variation in net wellbeing, so eight organisations knew where to act first.</div>
-          <div class="proj-tags"><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">NLP</span><span class="tag">RAG</span></div>
+          <div class="proj-tags"><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">NLP</span><span class="tag">Regression</span></div>
+          <a href="project-wellbeing.html" class="proj-link" aria-label="View project: Wellbeing Driver Modelling"><span>View project</span></a>
         </div>
       </div>
 
       <div class="proj-card">
-        <img src="assets/iprs-data-platform.png" alt="Data platform from source systems through bronze, silver and gold layers to shared Power BI models" class="proj-img-diagram">
+        <div class="proj-media"><img src="assets/reporting-data-platform.png" alt="Data platform from source systems through bronze, silver and gold layers to shared Power BI models" class="proj-img-diagram"></div>
         <div class="proj-body">
           <div class="proj-top">
             <div class="proj-title">Reporting Data Platform &amp; Governance</div>
-            <a href="project-iprs.html" class="proj-link">↗ read more</a>
           </div>
           <div class="proj-desc">Eight teams relied on 255 legacy reports that disagreed. A Microsoft Fabric platform put them on one set of figures and reduced monthly reporting from 8 days to 1.</div>
           <div class="proj-tags"><span class="tag">Microsoft Fabric</span><span class="tag">PySpark</span><span class="tag">SQL</span><span class="tag">Power BI</span></div>
+          <a href="project-reporting-platform.html" class="proj-link" aria-label="View project: Reporting Data Platform &amp; Governance"><span>View project</span></a>
         </div>
       </div>
 
       <div class="proj-card">
-        <img src="assets/deepfake-detection-workshop.jpeg" alt="Talk on scoring biometric attacks at the Global Age Assurance Standards Summit" class="proj-img">
+        <div class="proj-media"><img src="assets/health-referrals-pipeline.png" alt="Pipeline from three source systems through bronze, silver and gold layers to a single view of performance against target" class="proj-img-diagram"></div>
         <div class="proj-body">
           <div class="proj-top">
-            <div class="proj-title">Deepfake Detection: UKRI Research</div>
-            <a href="project-deepfake.html" class="proj-link">↗ read more</a>
+            <div class="proj-title">Health Referrals Pipeline</div>
+          </div>
+          <div class="proj-desc">Referrals, appointments and targets sit in three systems that disagree. This pipeline turns them into one tested answer: how long people waited, and how many were seen on time. Public code, synthetic data.</div>
+          <div class="proj-tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">DuckDB</span><span class="tag">Star Schema</span><span class="tag">pytest</span><span class="tag">CI</span></div>
+          <a href="project-health-referrals.html" class="proj-link" aria-label="View project: Health Referrals Pipeline"><span>View project</span></a>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-media"><img src="assets/deepfake-detection-workshop.jpeg" alt="Talk on scoring biometric attacks at the Global Age Assurance Standards Summit" class="proj-img"></div>
+        <div class="proj-body">
+          <div class="proj-top">
+            <div class="proj-title">Deepfake Detection Research</div>
           </div>
           <div class="proj-desc">Which deepfakes get past detection, and how often? I curated 200,000+ facial images across two countries and tested other teams' models, which their developers then improved.</div>
           <div class="proj-tags"><span class="tag">PySpark</span><span class="tag">SQL</span><span class="tag">AWS S3</span><span class="tag">GDPR</span></div>
+          <a href="project-deepfake.html" class="proj-link" aria-label="View project: Deepfake Detection Research"><span>View project</span></a>
         </div>
       </div>
 
-      <div class="proj-card">
-        <img src="assets/golden-dataset-pipeline.png" alt="Golden dataset pipeline with source checks, pseudonymisation, output checks and versioned output" class="proj-img-diagram">
+      <div class="proj-card proj-half">
+        <div class="proj-media"><img src="assets/golden-dataset-pipeline.png" alt="Golden dataset pipeline with source checks, pseudonymisation, output checks and versioned output" class="proj-img-diagram"></div>
         <div class="proj-body">
           <div class="proj-top">
             <div class="proj-title">Golden Dataset Pipeline</div>
-            <a href="project-golden-dataset.html" class="proj-link">↗ read more</a>
           </div>
           <div class="proj-desc">A demo pipeline that turns a manual dataset into a versioned, pseudonymised and quality-checked one, with evaluation data for measuring whether an AI model improves. Synthetic data only.</div>
           <div class="proj-tags"><span class="tag">Python</span><span class="tag">pandera</span><span class="tag">Parquet</span><span class="tag">GitHub Actions</span></div>
+          <a href="project-golden-dataset.html" class="proj-link" aria-label="View project: Golden Dataset Pipeline"><span>View project</span></a>
         </div>
       </div>
 
-      <div class="proj-card">
-        <img src="assets/interaction-patterns.jpeg" alt="Chart of how often common interaction patterns were shown" class="proj-img">
+      <div class="proj-card proj-half">
+        <div class="proj-media"><img src="assets/interaction-patterns.jpeg" alt="Chart of how often common interaction patterns were shown" class="proj-img"></div>
         <div class="proj-body">
           <div class="proj-top">
-            <div class="proj-title">Dashboard Usability: MSc Research</div>
-            <a href="project-dissertation.html" class="proj-link">↗ read more</a>
+            <div class="proj-title">Dashboard Usability Research</div>
           </div>
           <div class="proj-desc">Can clicks and hovers reveal a hard-to-use dashboard? I mined over a million interaction events, found 7 common behaviour patterns, and tested them against 9 usability measures.</div>
           <div class="proj-tags"><span class="tag">Pattern Mining</span><span class="tag">SVR</span><span class="tag">pandas</span><span class="tag">UX Research</span></div>
+          <a href="project-dissertation.html" class="proj-link" aria-label="View project: Dashboard Usability Research"><span>View project</span></a>
         </div>
       </div>
 
@@ -454,70 +487,14 @@
 
 <section id="skills" class="skills-bg">
   <div class="inner">
-    <div class="section-label">skills</div>
     <h2>My toolbox.</h2>
-    <div class="skills-grid">
-      <div class="skill-group">
-        <h3>Python &amp; ML</h3>
-        <div class="skill-item"><span class="skill-name">pandas / NumPy</span></div>
-        <div class="skill-item"><span class="skill-name">scikit-learn</span></div>
-        <div class="skill-item"><span class="skill-name">NLP &amp; RAG</span></div>
-        <div class="skill-item"><span class="skill-name">PySpark</span></div>
-      </div>
-      <div class="skill-group">
-        <h3>Data &amp; Cloud</h3>
-        <div class="skill-item"><span class="skill-name">SQL &amp; NoSQL</span></div>
-        <div class="skill-item"><span class="skill-name">Microsoft Fabric</span></div>
-        <div class="skill-item"><span class="skill-name">AWS (S3, Athena)</span></div>
-        <div class="skill-item"><span class="skill-name">Azure DevOps</span></div>
-      </div>
-      <div class="skill-group">
-        <h3>Analytics &amp; Viz</h3>
-        <div class="skill-item"><span class="skill-name">Power BI &amp; DAX</span></div>
-        <div class="skill-item"><span class="skill-name">Experiment Design</span></div>
-        <div class="skill-item"><span class="skill-name">Data Governance</span></div>
-        <div class="skill-item"><span class="skill-name">AI Evaluation</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<section id="services">
-  <div class="inner">
-    <div class="section-label">project work</div>
-    <h2>Focused engagements.</h2>
-    <p class="services-intro">I occasionally take on scoped project work, particularly where there's a clear analytical problem and a team that wants something they can own and build on.</p>
-    <div class="services-grid">
-
-      <div class="svc-card">
-        <span class="svc-label">analysis</span>
-        <div class="svc-title">Analysis &amp; Reporting</div>
-        <div class="svc-desc">Turn your existing data into a structured report your team can use. Useful for survey results, performance data, or anything sitting in a spreadsheet waiting to mean something.</div>
-        <ul class="svc-list">
-          <li>Structured analysis tailored to your question</li>
-          <li>Charts and visualisations included</li>
-          <li>Written report with key takeaways</li>
-          <li>One round of revisions</li>
-        </ul>
-        <a href="#contact" class="svc-cta">→ get in touch</a>
-      </div>
-
-      <div class="svc-card">
-        <span class="svc-label">build</span>
-        <div class="svc-title">Dashboard &amp; Pipeline Setup</div>
-        <div class="svc-desc">A dashboard your team checks weekly, or a pipeline that keeps reporting up to date. I'll build it, document it, and hand it over ready to use.</div>
-        <ul class="svc-list">
-          <li>Power BI or Tableau dashboard</li>
-          <li>Automated data pipeline (Python / SQL)</li>
-          <li>Documentation &amp; handover</li>
-          <li>Short-term support after delivery</li>
-        </ul>
-        <a href="#contact" class="svc-cta">→ get in touch</a>
-      </div>
-
-    </div>
+    <dl class="skills-list">
+      <div><dt>Data science</dt><dd>Python, pandas, scikit-learn, statsmodels, regression, classification, hypothesis testing, experimental design, AI evaluation</dd></div>
+      <div><dt>NLP and generative AI</dt><dd>NLTK, spaCy, gensim, text classification, RAG pipelines, large language models</dd></div>
+      <div><dt>Data engineering</dt><dd>SQL, PySpark, Microsoft Fabric, medallion architecture, star schema modelling, data quality checks, MongoDB, DuckDB</dd></div>
+      <div><dt>Cloud and DevOps</dt><dd>AWS (S3, Athena, Redshift, SageMaker notebooks), Azure DevOps, GitHub Actions, Jenkins, Docker, pytest</dd></div>
+      <div><dt>Reporting and governance</dt><dd>Power BI (DAX, Power Query), Plotly Dash, Excel, pseudonymisation, row-level security, GDPR</dd></div>
+    </dl>
   </div>
 </section>
 
@@ -525,28 +502,26 @@
 
 <section id="contact">
   <div class="contact-inner">
-    <div class="section-label">contact</div>
-    <h2>Let's build something.</h2>
+    <h2>Let's talk.</h2>
     <p class="contact-desc">
-      I'm always happy to talk about <strong>interesting problems</strong>, whether that's a potential collaboration, a project, or just swapping notes on something you're working on. Drop me a message and I'll come back within 24 hours.
+      I'm looking for my next <strong>data science or analytics role</strong>, and I'm available immediately. If you have a problem that needs a careful answer, or just want to compare notes, send me a message. I'll reply within 24 hours.
     </p>
     <div class="contact-links">
-      <a href="mailto:suryanaraynanr1@gmail.com" class="contact-link primary">✉ Say hello</a>
-      <a href="https://www.linkedin.com/in/surya-naraynan/" target="_blank" rel="noopener" class="contact-link">◈ LinkedIn</a>
-      <a href="https://github.com/suryanaraynan" target="_blank" rel="noopener" class="contact-link">⌥ GitHub</a>
-      <a href="Surya_CV.pdf" class="contact-link">↓ Download CV</a>
+      <a href="mailto:suryanaraynanr1@gmail.com" class="contact-link primary">Email me</a>
+      <a href="https://www.linkedin.com/in/surya-naraynan/" target="_blank" rel="noopener" class="contact-link">LinkedIn</a>
+      <a href="https://github.com/suryanaraynan" target="_blank" rel="noopener" class="contact-link">GitHub</a>
+      <a href="Surya_CV.pdf" class="contact-link">Download CV</a>
     </div>
   </div>
 </section>
 
 <footer>
-  <span>Surya Naraynan Ramessh</span>
-  <span id="year"></span>
+  <span>&copy; <span class="year">2026</span> Surya Naraynan Ramessh</span>
+  <span class="foot-links"><a href="mailto:suryanaraynanr1@gmail.com">Email</a><a href="https://www.linkedin.com/in/surya-naraynan/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/suryanaraynan" target="_blank" rel="noopener">GitHub</a><a href="Surya_CV.pdf">CV</a></span>
 </footer>
 
-<script>
-  document.getElementById('year').textContent = '© ' + new Date().getFullYear();
-</script>
-
+<script>document.querySelectorAll(".year").forEach(function (y) { y.textContent = new Date().getFullYear(); });</script>
+<script src="assets/site.js" defer></script>
+<script src="assets/interactive.js" defer></script>
 </body>
 </html>

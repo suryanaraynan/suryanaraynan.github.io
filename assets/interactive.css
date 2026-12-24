@@ -1,0 +1,28 @@
+/* Interactive figures. Used with assets/interactive.js */
+.viz { margin: 2rem 0; padding: 1.25rem 1.25rem 1rem; background: #fff; border: 1px solid var(--border); border-radius: 8px; }
+.viz canvas { display: block; width: 100%; height: 360px; touch-action: pan-y; cursor: crosshair; }
+.viz figcaption { margin-top: 0.9rem; padding-top: 0.8rem; border-top: 1px solid var(--border); font-size: 0.93rem; line-height: 1.6; color: var(--muted); }
+.viz canvas:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+.hero .viz { margin: 0; padding: 0; border: 0; border-radius: 0; }
+.hero .viz canvas { height: 400px; }
+.hero .viz figcaption { border-top: 0; padding-top: 0; min-height: 3.2em; }
+@media (max-width: 650px) { .viz { padding: 0.9rem 0.8rem; } .viz canvas { height: 330px; } .viz[data-viz="log"] canvas { height: 380px; } }
+@media (max-width: 900px) { .hero .viz canvas { height: 300px; } }
+
+/* RAG demo */
+.rag { margin: 2rem 0; padding: 1.5rem; background: #fff; border: 1px solid var(--border); border-radius: 8px; }
+.rag figcaption { margin-top: 1.25rem; padding-top: 0.9rem; border-top: 1px solid var(--border); font-size: 0.93rem; line-height: 1.6; color: var(--muted); }
+.rag-ask label { display: block; margin-bottom: 0.5rem; font-weight: 600; }
+.rag-line { display: flex; gap: 0.6rem; } .rag-line input { flex: 1; min-width: 0; padding: 0.7rem 0.9rem; border: 1px solid var(--muted); border-radius: 4px; background: #fff; color: var(--text); font: 400 1rem var(--font); } .rag-line input:focus { outline: 3px solid var(--accent); outline-offset: 1px; }
+.rag-go { padding: 0.7rem 1.5rem; border: 0; border-radius: 4px; background: var(--accent); color: #fff; font: 600 1rem var(--font); cursor: pointer; } .rag-go:hover { background: #003F36; }
+.rag-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.8rem; } .rag-chips button { padding: 0.35rem 0.75rem; border: 1px solid var(--border); border-radius: 4px; background: #fff; color: var(--muted); font: 400 0.9rem var(--font); cursor: pointer; transition: border-color 0.2s, color 0.2s; } .rag-chips button:hover { border-color: var(--accent); color: var(--accent); }
+.rag-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+.rag-left { display: flex; flex-direction: column; gap: 1.5rem; }
+.rag p.rag-tag { display: inline-block; margin: 0 0 0.9rem; padding: 0.2rem 0.7rem; border-radius: 4px; background: var(--accent); color: #fff; font-size: 0.9rem; font-weight: 600; line-height: 1.6; } .rag p.rag-tag.no { background: var(--accent2); }
+.rag p.rag-h { margin: 0 0 0.6rem; color: var(--text); font-size: 1rem; line-height: 1.6; font-weight: 600; }
+.rag-out ul { list-style: none; } .rag-out li { padding: 0.5rem 0.7rem; border-left: 3px solid var(--accent); margin-bottom: 0.5rem; background: var(--bg2); font-size: 0.95rem; line-height: 1.55; transition: background 0.2s; } .rag-out li.hot { background: rgba(0, 89, 76, 0.13); } .rag-out sup { color: var(--accent); font-weight: 600; }
+.rag-k label { display: block; margin-bottom: 0.4rem; font-size: 0.93rem; color: var(--muted); } .rag-k input { width: 100%; accent-color: var(--accent); }
+.rag-docs { list-style: none; } .rag-docs li { position: relative; display: grid; grid-template-columns: 1.6rem 1fr; padding: 0.42rem 0.5rem 0.5rem; font-size: 0.9rem; line-height: 1.45; color: var(--muted); border-radius: 4px; transition: background 0.2s, color 0.2s; }
+.rag-docs b { font-weight: 600; color: var(--muted); } .rag-docs li.on { color: var(--text); background: rgba(0, 89, 76, 0.07); } .rag-docs li.on b { color: var(--accent); } .rag-docs li.hot { background: rgba(0, 89, 76, 0.16); }
+.rag-docs i { position: absolute; left: 0.5rem; right: 0.5rem; bottom: 0; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 0.45s ease-out; }
+@media (max-width: 760px) { .rag { padding: 1rem; } .rag-cols { grid-template-columns: 1fr; } }

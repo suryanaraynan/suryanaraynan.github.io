@@ -3,7 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Interaction Patterns and Dashboard Usability — Surya Ramessh</title>
+  <title>Dashboard Usability Research | Surya Ramessh</title>
+  <meta name="description" content="MSc research on whether interaction patterns can reveal a hard-to-use dashboard.">
+  <link rel="canonical" href="https://suryanaraynan.github.io/project-dissertation.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#00594C">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dashboard Usability Research | Surya Ramessh">
+  <meta property="og:description" content="MSc research on whether interaction patterns can reveal a hard-to-use dashboard.">
+  <meta property="og:url" content="https://suryanaraynan.github.io/project-dissertation.html">
+  <meta property="og:image" content="https://suryanaraynan.github.io/assets/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -69,22 +79,33 @@
     :is(a, button):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
   </style>
+  <link href="assets/interactive.css" rel="stylesheet">
+  <link href="assets/site.css" rel="stylesheet">
 </head>
 <body>
 
-<nav>
-  <a href="index.html" class="logo">surya.ramessh</a>
-  <a href="index.html#projects" class="back">← back to projects</a>
+<nav class="site" aria-label="Main">
+  <a href="index.html" class="logo">Surya Ramessh</a>
+  <ul class="nav-links">
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#experience">Experience</a></li>
+    <li><a href="index.html#projects">Projects</a></li>
+    <li><a href="index.html#skills">Skills</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+    <li><a href="Surya_CV.pdf" class="nav-cv">Download CV</a></li>
+  </ul>
+  <span class="progress" aria-hidden="true"></span>
 </nav>
 
 <div class="hero">
+  <a href="index.html#projects" class="crumb">Back to all projects</a>
   <div class="section-label">HCI Research · University of Manchester · MSc Data Science</div>
   <h1>Can Interaction Patterns Predict Dashboard Usability?</h1>
   <div class="hero-meta">
-    <div class="meta-item"><span>institution</span>University of Manchester</div>
-    <div class="meta-item"><span>degree</span>MSc Data Science (Merit)</div>
-    <div class="meta-item"><span>year</span>2023</div>
-    <div class="meta-item"><span>supervisor</span>Prof. Markel Vigo</div>
+    <div class="meta-item"><span>Institution</span>University of Manchester</div>
+    <div class="meta-item"><span>Degree</span>MSc Data Science (Merit)</div>
+    <div class="meta-item"><span>Year</span>2023</div>
+    <div class="meta-item"><span>Supervisor</span>Prof. Markel Vigo</div>
   </div>
   <div>
     <span class="tag-uni">University of Manchester</span><span class="tag">Python</span><span class="tag">Sequential Pattern Mining</span><span class="tag">SPMF</span><span class="tag">SVR</span><span class="tag">pandas</span><span class="tag">HCI</span>
@@ -118,6 +139,11 @@
   <h2>The methodology</h2>
   <p>This was a secondary analysis of data from an earlier University of Manchester study. In that study, 63 people used 8 dashboards: four with known usability problems and four with those problems corrected. Thirteen responses were discarded, which left 50 to analyse.</p>
 
+  <figure class="viz" data-viz="log">
+    <canvas tabindex="0" role="img" aria-label="Interactive: a small dashboard that turns your own cursor movements into a sequence of hover, scroll and click events. Use a mouse, touch or the arrow keys."></canvas>
+    <figcaption><strong>Try it:</strong> use this small dashboard and watch your own behaviour become data. Raw movements collapse into a few meaningful events, just as in my pre-processing. Nothing you do here is stored or sent.</figcaption>
+  </figure>
+
   <div class="pipeline-row">
     <div class="pipe-step">JSON logs (50 users)</div>
     <div class="pipe-arrow">→</div>
@@ -141,7 +167,7 @@
 
   <p>That is a useful answer: usability cannot be read simply from how often a pattern occurs.</p>
 
-  <a href="https://github.com/suryanaraynan/UoM_Dissertation" target="_blank" rel="noopener" class="github-link">↗ view source code on GitHub</a>
+  <a href="https://github.com/suryanaraynan/UoM_Dissertation" target="_blank" rel="noopener" class="github-link">View the code on GitHub</a>
 
   <div class="two-col" style="margin-top:2.5rem;margin-bottom:2.5rem">
     <div class="detail-card">
@@ -167,15 +193,23 @@
 
 </section>
 
+<div class="next-wrap">
+  <a class="next-card" href="project-golden-dataset.html"><small>Previous project</small><strong>Golden Dataset Pipeline</strong></a>
+  <a class="next-card" href="project-aatt.html"><small>Next project</small><strong>Australian Age Assurance Technology Trial</strong></a>
+</div>
+
 <div class="cta-bar">
   <div class="cta-text"><strong>Interested in this kind of work?</strong> I'm always happy to talk about interesting problems.</div>
-  <a href="index.html#contact" class="btn-accent">→ let's talk</a>
+  <a href="index.html#contact" class="btn-accent">Get in touch</a>
 </div>
 
 <footer>
-  <span>Surya Naraynan Ramessh</span>
-  <a href="index.html#projects" style="color:var(--muted);text-decoration:none;">← all projects</a>
+  <span>&copy; <span class="year">2026</span> Surya Naraynan Ramessh</span>
+  <span class="foot-links"><a href="mailto:suryanaraynanr1@gmail.com">Email</a><a href="https://www.linkedin.com/in/surya-naraynan/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/suryanaraynan" target="_blank" rel="noopener">GitHub</a><a href="Surya_CV.pdf">CV</a></span>
 </footer>
 
+<script>document.querySelectorAll(".year").forEach(function (y) { y.textContent = new Date().getFullYear(); });</script>
+<script src="assets/site.js" defer></script>
+<script src="assets/interactive.js" defer></script>
 </body>
 </html>

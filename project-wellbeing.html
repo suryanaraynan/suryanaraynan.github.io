@@ -3,7 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wellbeing Benchmarking — Surya Ramessh</title>
+  <title>Wellbeing Driver Modelling | Surya Ramessh</title>
+  <meta name="description" content="Regression and NLP on 56,000+ wellbeing survey records, showing eight organisations where to act first.">
+  <link rel="canonical" href="https://suryanaraynan.github.io/project-wellbeing.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#00594C">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Wellbeing Driver Modelling | Surya Ramessh">
+  <meta property="og:description" content="Regression and NLP on 56,000+ wellbeing survey records, showing eight organisations where to act first.">
+  <meta property="og:url" content="https://suryanaraynan.github.io/project-wellbeing.html">
+  <meta property="og:image" content="https://suryanaraynan.github.io/assets/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -60,22 +70,33 @@
     :is(a, button):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
   </style>
+  <link href="assets/interactive.css" rel="stylesheet">
+  <link href="assets/site.css" rel="stylesheet">
 </head>
 <body>
 
-<nav>
-  <a href="index.html" class="logo">surya.ramessh</a>
-  <a href="index.html#projects" class="back">← back to projects</a>
+<nav class="site" aria-label="Main">
+  <a href="index.html" class="logo">Surya Ramessh</a>
+  <ul class="nav-links">
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#experience">Experience</a></li>
+    <li><a href="index.html#projects">Projects</a></li>
+    <li><a href="index.html#skills">Skills</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+    <li><a href="Surya_CV.pdf" class="nav-cv">Download CV</a></li>
+  </ul>
+  <span class="progress" aria-hidden="true"></span>
 </nav>
 
 <div class="hero">
-  <div class="section-label">people analytics · Robertson Cooper (IPRS Group)</div>
+  <a href="index.html#projects" class="crumb">Back to all projects</a>
+  <div class="section-label">People analytics</div>
   <h1>Wellbeing Driver Modelling &amp; Benchmarking</h1>
   <div class="hero-meta">
-    <div class="meta-item"><span>role</span>Data Scientist, sole data owner</div>
-    <div class="meta-item"><span>client type</span>Workplace wellbeing consultancy</div>
-    <div class="meta-item"><span>duration</span>Oct 2025 – Aug 2026</div>
-    <div class="meta-item"><span>status</span>Delivered</div>
+    <div class="meta-item"><span>Role</span>Data Scientist, sole data owner</div>
+    <div class="meta-item"><span>Client type</span>Workplace wellbeing consultancy</div>
+    <div class="meta-item"><span>Duration</span>Oct 2025 – Aug 2026</div>
+    <div class="meta-item"><span>Status</span>Delivered</div>
   </div>
   <div>
     <span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">pandas</span><span class="tag">NLP</span><span class="tag">RAG</span><span class="tag">Regression</span><span class="tag">Azure Pipelines</span>
@@ -85,11 +106,15 @@
 <div class="divider"></div>
 
 <section>
-  <img src="assets/wellbeing-driver-example.png" alt="Illustrative scatter chart of teams by average wellbeing score and predicted turnover risk. One team with an average score has the highest risk, driven mainly by workload and change." class="hero-img" style="margin-bottom:0.75rem">
-  <div style="font-family:var(--font);font-size:0.84rem;color:var(--muted);text-align:center;margin-bottom:3rem">illustrative chart on synthetic data · the pattern is real, the numbers are not</div>
+  <figure class="viz" data-viz="teams">
+    <canvas tabindex="0" role="img" aria-label="Interactive: teams spread by average wellbeing score. Moving over a team shows its turnover risk and what drives it. One team with an average score has the highest risk. Use a mouse, touch or the arrow keys."></canvas>
+    <figcaption><strong>Try it:</strong> scores alone tell you little. Move over the teams to see the risk underneath, and find the one an average would hide. The pattern is real, the numbers are not.</figcaption>
+  </figure>
+  <noscript><img src="assets/wellbeing-driver-example.png" alt="Illustrative scatter chart of teams by average wellbeing score and predicted turnover risk. One team with an average score has the highest risk, driven mainly by workload and change." class="hero-img" style="margin-bottom:0.75rem"></noscript>
+
 
   <h2>The problem</h2>
-  <p>Robertson Cooper runs wellbeing surveys for client organisations. Its occupational psychologists brought broad client worries, such as which teams were struggling and what to do first.</p>
+  <p>A workplace wellbeing consultancy ran staff surveys for client organisations. Its occupational psychologists brought broad client worries, such as which teams were struggling and what to do first.</p>
   <p>Average scores could not answer that. An average shows which teams are struggling, not why. It can also hide a team that looks fine and is about to lose people.</p>
 
   <div class="stat-grid">
@@ -108,7 +133,7 @@
 
   <p>I deployed the models as an automated batch scoring pipeline in Python. It takes a client code and survey year and scores each new dataset across 12 health measures. I compared predictions with the next survey wave and refitted models by hand where client data had drifted.</p>
   <p>Free-text comments made up most of each dataset. I used NLTK, spaCy and gensim to surface themes, and compared several text classifiers against hand-labelled comments. I kept the scikit-learn model because it matched the others and was easier to explain.</p>
-  <p>I also built a retrieval-augmented generation (RAG) pipeline. It finds the relevant comments and a language model answers from them. It answered three in four test questions correctly. Three psychologists used it to prepare client presentations, with a human check on anything client-facing.</p>
+  <p>I also built a question-answering tool over the same comments, tested against known answers. That work has its own page: <a href="project-rag.html" style="color:var(--accent)">RAG Assistant for Survey Comments</a>.</p>
 
   <div class="two-col" style="margin-top:2.5rem;margin-bottom:2.5rem">
     <div class="detail-card">
@@ -118,7 +143,7 @@
         <li>Regression with coefficients, feature importance and SHAP</li>
         <li>Reusable feature step shared by every model</li>
         <li>Topic modelling, sentiment and text classification</li>
-        <li>RAG tested on 35 to 50 questions with known answers</li>
+        <li>Predictions compared with the next survey wave</li>
         <li>Teams with fewer than five responses never reported</li>
       </ul>
     </div>
@@ -139,15 +164,23 @@
 
 </section>
 
+<div class="next-wrap">
+  <a class="next-card" href="project-rag.html"><small>Previous project</small><strong>RAG Assistant for Survey Comments</strong></a>
+  <a class="next-card" href="project-reporting-platform.html"><small>Next project</small><strong>Reporting Data Platform</strong></a>
+</div>
+
 <div class="cta-bar">
   <div class="cta-text"><strong>Interested in this kind of work?</strong> I'm always happy to talk about interesting problems.</div>
-  <a href="index.html#contact" class="btn-accent">→ let's talk</a>
+  <a href="index.html#contact" class="btn-accent">Get in touch</a>
 </div>
 
 <footer>
-  <span>Surya Naraynan Ramessh</span>
-  <a href="index.html#projects" style="color:var(--muted);text-decoration:none;">← all projects</a>
+  <span>&copy; <span class="year">2026</span> Surya Naraynan Ramessh</span>
+  <span class="foot-links"><a href="mailto:suryanaraynanr1@gmail.com">Email</a><a href="https://www.linkedin.com/in/surya-naraynan/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/suryanaraynan" target="_blank" rel="noopener">GitHub</a><a href="Surya_CV.pdf">CV</a></span>
 </footer>
 
+<script>document.querySelectorAll(".year").forEach(function (y) { y.textContent = new Date().getFullYear(); });</script>
+<script src="assets/site.js" defer></script>
+<script src="assets/interactive.js" defer></script>
 </body>
 </html>

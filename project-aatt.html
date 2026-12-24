@@ -3,7 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Age Assurance Technology Trial — Surya Ramessh</title>
+  <title>Australian Age Assurance Technology Trial | Surya Ramessh</title>
+  <meta name="description" content="Evaluating 52 age assurance systems as sole data scientist on a £3.2M Australian Government trial.">
+  <link rel="canonical" href="https://suryanaraynan.github.io/project-aatt.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#00594C">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Australian Age Assurance Technology Trial | Surya Ramessh">
+  <meta property="og:description" content="Evaluating 52 age assurance systems as sole data scientist on a £3.2M Australian Government trial.">
+  <meta property="og:url" content="https://suryanaraynan.github.io/project-aatt.html">
+  <meta property="og:image" content="https://suryanaraynan.github.io/assets/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -65,22 +75,33 @@
     :is(a, button):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
   </style>
+  <link href="assets/interactive.css" rel="stylesheet">
+  <link href="assets/site.css" rel="stylesheet">
 </head>
 <body>
 
-<nav>
-  <a href="index.html" class="logo">surya.ramessh</a>
-  <a href="index.html#projects" class="back">← back to projects</a>
+<nav class="site" aria-label="Main">
+  <a href="index.html" class="logo">Surya Ramessh</a>
+  <ul class="nav-links">
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#experience">Experience</a></li>
+    <li><a href="index.html#projects">Projects</a></li>
+    <li><a href="index.html#skills">Skills</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+    <li><a href="Surya_CV.pdf" class="nav-cv">Download CV</a></li>
+  </ul>
+  <span class="progress" aria-hidden="true"></span>
 </nav>
 
 <div class="hero">
+  <a href="index.html#projects" class="crumb">Back to all projects</a>
   <div class="section-label">Government · AI Evaluation · Online Safety</div>
   <h1>Australian Age Assurance Technology Trial</h1>
   <div class="hero-meta">
-    <div class="meta-item"><span>funder</span>Australian Government</div>
-    <div class="meta-item"><span>role</span>Applied Data Scientist, sole data scientist</div>
-    <div class="meta-item"><span>duration</span>Jan 2025 – Sep 2025</div>
-    <div class="meta-item"><span>visibility</span>Public report</div>
+    <div class="meta-item"><span>Funder</span>Australian Government</div>
+    <div class="meta-item"><span>Role</span>Applied Data Scientist, sole data scientist</div>
+    <div class="meta-item"><span>Duration</span>Jan 2025 – Sep 2025</div>
+    <div class="meta-item"><span>Visibility</span>Public report</div>
   </div>
   <div>
     <span class="tag-gov">Government</span><span class="tag-gov">Public Report</span><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">AWS</span><span class="tag">PySpark</span><span class="tag">Power BI</span><span class="tag">Statistics</span><span class="tag">Evaluation Design</span>
@@ -107,6 +128,11 @@
   <p>I owned the statistics, sampling and evaluation design. I led six data and QA analysts, split the systems between them and reviewed QA results before analysis.</p>
   <p>Every system was tested against one framework. The sample was sized for 95% confidence and a 5% margin of error, which needs about 385 people per subgroup. I scored systems on how often they let an underage person through and how often they wrongly blocked an adult. I calculated the confidence intervals in Python.</p>
 
+  <figure class="viz" data-viz="threshold">
+    <canvas tabindex="0" role="img" aria-label="Interactive: moving a pass mark up and down changes how many under-16s are let in and how many people aged 16 or over are blocked. Use a mouse, touch or the arrow keys."></canvas>
+    <figcaption><strong>Try it:</strong> move your cursor up and down to set the pass mark. Let in fewer under-16s and you block more people who are old enough. The evaluation measured both errors at each age threshold. Simulated people, not trial data.</figcaption>
+  </figure>
+
   <div class="highlight-box">
     <p>One biometric model was stuck at 61% accuracy. The errors came from the data, not the model: duplicates, mislabelled images and a fault in our own pipeline. Once those were corrected, the same model reached 81% and could be compared fairly.</p>
   </div>
@@ -115,9 +141,9 @@
   <p>I tested fairness by skin tone, gender and age. Age estimation errors were about half a year larger for the darkest skin types (a mean error of 3.01 years, against 2.55). That was published as a limitation.</p>
 
   <div class="pub-links">
-    <a href="https://www.infrastructure.gov.au/department/media/publications/age-assurance-technology-trial-final-report" target="_blank" rel="noopener" class="pub-link">↗ final report (Australian Government)</a>
-    <a href="https://ageassurance.com.au/report/" target="_blank" rel="noopener" class="pub-link">↗ trial findings &amp; report parts</a>
-    <a href="https://esafety.gov.au/newsroom/media-releases/new-regulatory-guidance-released-to-support-social-media-industry-ahead-of-minimum-age-law" target="_blank" rel="noopener" class="pub-link">↗ eSafety guidance announcement</a>
+    <a href="https://www.infrastructure.gov.au/department/media/publications/age-assurance-technology-trial-final-report" target="_blank" rel="noopener" class="pub-link">Final report (Australian Government)</a>
+    <a href="https://ageassurance.com.au/report/" target="_blank" rel="noopener" class="pub-link">Trial findings &amp; report parts</a>
+    <a href="https://esafety.gov.au/newsroom/media-releases/new-regulatory-guidance-released-to-support-social-media-industry-ahead-of-minimum-age-law" target="_blank" rel="noopener" class="pub-link">eSafety guidance announcement</a>
   </div>
 
   <div class="two-col" style="margin-top:2.5rem;margin-bottom:2.5rem">
@@ -149,15 +175,23 @@
 
 </section>
 
+<div class="next-wrap">
+  <a class="next-card" href="project-dissertation.html"><small>Previous project</small><strong>Dashboard Usability Research</strong></a>
+  <a class="next-card" href="project-rag.html"><small>Next project</small><strong>RAG Assistant for Survey Comments</strong></a>
+</div>
+
 <div class="cta-bar">
   <div class="cta-text"><strong>Interested in this kind of work?</strong> I'm always happy to talk about interesting problems.</div>
-  <a href="index.html#contact" class="btn-accent">→ let's talk</a>
+  <a href="index.html#contact" class="btn-accent">Get in touch</a>
 </div>
 
 <footer>
-  <span>Surya Naraynan Ramessh</span>
-  <a href="index.html#projects" style="color:var(--muted);text-decoration:none;">← all projects</a>
+  <span>&copy; <span class="year">2026</span> Surya Naraynan Ramessh</span>
+  <span class="foot-links"><a href="mailto:suryanaraynanr1@gmail.com">Email</a><a href="https://www.linkedin.com/in/surya-naraynan/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/suryanaraynan" target="_blank" rel="noopener">GitHub</a><a href="Surya_CV.pdf">CV</a></span>
 </footer>
 
+<script>document.querySelectorAll(".year").forEach(function (y) { y.textContent = new Date().getFullYear(); });</script>
+<script src="assets/site.js" defer></script>
+<script src="assets/interactive.js" defer></script>
 </body>
 </html>

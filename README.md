@@ -19,6 +19,7 @@ Microsoft Certified: [Fabric Data Engineer Associate (DP-700)](https://learn.mic
 | [Health Referrals Pipeline](https://github.com/suryanaraynan/health-referrals-pipeline) | Medallion pipeline in Python and SQL with reconciliation, quarantine, SCD type 2 and 18 tests in CI. Synthetic data. |
 | [Golden Dataset Pipeline](https://github.com/suryanaraynan/golden-dataset-pipeline) | Pseudonymised, versioned dataset with evaluation data for AI models. Synthetic data. |
 | Australian Age Assurance Technology Trial | Sole data scientist evaluating 52 systems on a £3.2M government trial. Co-authored the [Final Report](https://www.infrastructure.gov.au/department/media/publications/age-assurance-technology-trial-final-report). |
+| RAG Assistant for Survey Comments | Question answering over survey free text, scored on 35 to 50 questions with known answers, with a second model checking support. |
 | Wellbeing Driver Modelling | Regression models explaining ~75% of the variation in net wellbeing, for eight client organisations. |
 | Reporting Data Platform | Microsoft Fabric platform that reduced monthly reporting for eight teams from 8 days to 1. |
 | Deepfake Detection Research | 200,000+ facial images curated for UKRI-funded research, and detection models tested. |

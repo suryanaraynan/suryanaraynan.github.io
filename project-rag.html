@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAG Assistant for Survey Comments | Surya Ramessh</title>
+  <meta name="description" content="A retrieval-augmented generation tool that answers from staff survey comments, scored on questions with known answers and checked by a second model.">
+  <link rel="canonical" href="https://suryanaraynan.github.io/project-rag.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#00594C">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="RAG Assistant for Survey Comments | Surya Ramessh">
+  <meta property="og:description" content="A retrieval-augmented generation tool that answers from staff survey comments, scored on questions with known answers and checked by a second model.">
+  <meta property="og:url" content="https://suryanaraynan.github.io/project-rag.html">
+  <meta property="og:image" content="https://suryanaraynan.github.io/assets/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --accent: #00594C; --accent2: #7A2E4D; --bg: #FFFFFF; --bg2: #F5F6F3;
+      --bg3: #E9EBE5; --border: #D5D8D0; --text: #1D1F1C; --muted: #52564F;
+      --font: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.6; }
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 2.5rem; border-bottom: 1px solid var(--border); background: var(--bg); position: sticky; top: 0; z-index: 100; }
+    .logo { font-family: var(--font); font-size: 1rem; color: var(--accent); text-decoration: none; }
+    .back { font-family: var(--font); font-size: 0.88rem; color: var(--muted); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; transition: color 0.2s; }
+    .back:hover { color: var(--text); }
+    .hero { max-width: 860px; margin: 0 auto; padding: 4rem 2.5rem 2rem; }
+    .section-label { font-family: var(--font); font-size: 0.84rem; color: var(--accent); margin-bottom: 0.75rem; }
+    h1 { font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 1.25rem; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 2rem; }
+    .meta-item { font-family: var(--font); font-size: 0.84rem; color: var(--muted); }
+    .meta-item span { color: var(--accent); display: block; margin-bottom: 0.2rem; }
+    .tag { font-family: var(--font); font-size: 0.84rem; color: var(--accent2); background: rgba(122,46,77,0.09); padding: 0.22rem 0.55rem; border-radius: 3px; display: inline-block; margin: 0.2rem 0.2rem 0.2rem 0; }
+    .divider { height: 1px; background: var(--border); margin: 0 2.5rem; }
+    section { max-width: 860px; margin: 0 auto; padding: 3rem 2.5rem; }
+    h2 { font-size: 1.4rem; font-weight: 700; margin-bottom: 1.25rem; letter-spacing: -0.01em; }
+    p { font-size: 0.97rem; color: var(--muted); line-height: 1.9; font-weight: 400; margin-bottom: 1rem; }
+    .hero-img { width: 100%; border-radius: 8px; border: 1px solid var(--border); display: block; margin-bottom: 3rem; }
+    .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin: 2rem 0; }
+    .stat-box { background: var(--bg2); padding: 1.5rem; }
+    .stat-num { font-family: var(--font); font-size: 1.8rem; font-weight: 700; color: var(--accent); }
+    .stat-lbl { font-size: 0.88rem; color: var(--muted); margin-top: 0.3rem; }
+    .highlight-box { background: var(--bg2); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 1.25rem 1.5rem; margin: 1.5rem 0; }
+    .highlight-box p { margin: 0; font-size: 0.95rem; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .detail-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; }
+    .detail-card h3 { font-size: 0.88rem; font-family: var(--font); color: var(--accent); margin-bottom: 1rem; }
+    .detail-card ul { list-style: none; }
+    .detail-card li { font-size: 0.95rem; color: var(--muted); padding: 0.5rem 0; border-bottom: 1px solid var(--border); display: flex; gap: 0.6rem; font-weight: 400; }
+    .detail-card li:last-child { border-bottom: none; }
+    .detail-card li::before { content: '→'; color: var(--accent); flex-shrink: 0; }
+    .cta-bar { background: var(--bg2); border-top: 1px solid var(--border); padding: 2rem 2.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .cta-text { font-size: 0.95rem; color: var(--muted); }
+    .cta-text strong { color: var(--text); font-weight: 600; }
+    .btn-accent { background: var(--accent); color: #fff; padding: 0.65rem 1.5rem; border-radius: 4px; text-decoration: none; font-size: 0.95rem; font-weight: 600; font-family: var(--font); transition: opacity 0.2s; }
+    .btn-accent:hover { opacity: 0.82; }
+    footer { padding: 1.5rem 2.5rem; display: flex; justify-content: space-between; font-size: 0.84rem; color: var(--muted); border-top: 1px solid var(--border); }
+    @media (max-width: 650px) { .two-col { grid-template-columns: 1fr; } nav { padding: 1rem 1.25rem; } .hero, section { padding-left: 1.25rem; padding-right: 1.25rem; } .divider { margin: 0 1.25rem; } .cta-bar { padding: 1.5rem 1.25rem; } }
+
+    /* readable sizes, sentence-case labels, visible keyboard focus */
+    :is(.section-label, .caption, .proj-flag, .edu-grade, .tl-sub-title, .svc-label)::first-letter, .meta-item span::first-letter { text-transform: uppercase; }
+    .nav-links a, .hero-eyebrow-text { display: inline-block; }
+    .nav-links a::first-letter, .hero-eyebrow-text::first-letter { text-transform: uppercase; }
+    :is(a, button):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+  </style>
+  <link href="assets/interactive.css" rel="stylesheet">
+  <link href="assets/site.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="site" aria-label="Main">
+  <a href="index.html" class="logo">Surya Ramessh</a>
+  <ul class="nav-links">
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#experience">Experience</a></li>
+    <li><a href="index.html#projects">Projects</a></li>
+    <li><a href="index.html#skills">Skills</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+    <li><a href="Surya_CV.pdf" class="nav-cv">Download CV</a></li>
+  </ul>
+  <span class="progress" aria-hidden="true"></span>
+</nav>
+
+<div class="hero">
+  <a href="index.html#projects" class="crumb">Back to all projects</a>
+  <div class="section-label">Generative AI and NLP</div>
+  <h1>RAG Assistant for Survey Comments</h1>
+  <div class="hero-meta">
+    <div class="meta-item"><span>Role</span>Data Scientist, sole data owner</div>
+    <div class="meta-item"><span>Type</span>Internal self-service tool</div>
+    <div class="meta-item"><span>Users</span>Three occupational psychologists</div>
+    <div class="meta-item"><span>Period</span>Oct 2025 – Aug 2026</div>
+  </div>
+  <div>
+    <span class="tag">Python</span><span class="tag">RAG</span><span class="tag">Large language models</span><span class="tag">Hugging Face</span><span class="tag">NLP</span><span class="tag">LLM evaluation</span>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<section>
+  <img src="assets/rag-pipeline.png" alt="RAG pipeline in five steps: a question in plain English, retrieval of relevant passages, an answer written from those passages, a second model checking the answer is supported, and review by a psychologist." class="hero-img" style="margin-bottom:3rem">
+
+  <h2>The problem</h2>
+  <p>Each client survey brought in about 1,500 to 2,000 free-text comments. Psychologists needed answers from them to prepare client presentations, but questions had to wait for me. When one of them was away and a colleague was covering, that wait became a problem.</p>
+  <p>A general chatbot was the wrong tool. An answer about a workforce has to come from what those people wrote, not from what a model already believes.</p>
+
+  <div class="highlight-box">
+    <p>The hard part of RAG is not getting an answer. It is knowing when to believe one.</p>
+  </div>
+
+  <figure class="rag" data-rag>
+    <figcaption><strong>Try it:</strong> ask your own question, or pick one that should be refused. This small demo ranks ten made-up comments by keyword and quotes them. It has no language model, so it shows the principle, not the original tool. Nothing you type is stored or sent.</figcaption>
+  </figure>
+
+  <div class="stat-grid">
+    <div class="stat-box"><div class="stat-num">3 in 4</div><div class="stat-lbl">test questions answered correctly</div></div>
+    <div class="stat-box"><div class="stat-num">35 to 50</div><div class="stat-lbl">test questions with known answers</div></div>
+    <div class="stat-box"><div class="stat-num">2</div><div class="stat-lbl">models: one to answer, one to check</div></div>
+    <div class="stat-box"><div class="stat-num">3</div><div class="stat-lbl">psychologists using it themselves</div></div>
+  </div>
+
+  <h2>What I did</h2>
+  <p>I built the pipeline so a psychologist could type a question in plain English. It finds the most relevant passages in the comments and wellbeing guidance, and a language model answers from those passages.</p>
+  <p>I did not want to trust it on a few good-looking examples. So I wrote 35 to 50 questions with known answers and scored it against them. I tuned how many passages it retrieved, how the text was split and how it searched, then tested again. The final version got three in four right.</p>
+  <p>Next, I added a second, independent check. An open-source model, bart-large-mnli, tested whether each answer was supported by the passages it came from. I also tried to make the tool fail, with questions it could not support, prompts fishing for personal data, and off-topic requests.</p>
+
+  <div class="two-col" style="margin-top:2.5rem;margin-bottom:2.5rem">
+    <div class="detail-card">
+      <h3>Technical approach</h3>
+      <ul>
+        <li>Retrieval over comments and wellbeing guidance</li>
+        <li>Tuned passage count, chunk size and search method</li>
+        <li>Answers written from retrieved text</li>
+        <li>Support check with bart-large-mnli from Hugging Face</li>
+        <li>Tests for unsupported, personal-data and off-topic prompts</li>
+        <li>Built with AI coding tools, including Claude Code</li>
+      </ul>
+    </div>
+    <div class="detail-card">
+      <h3>Outcomes</h3>
+      <ul>
+        <li>Psychologists answered their own questions</li>
+        <li>Used to prepare client presentations</li>
+        <li>A person checked anything a client would see</li>
+        <li>Prompting sessions run for the psychologists and another team</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Limits</h2>
+  <p>Three in four is useful for finding evidence quickly. It is not good enough to publish unchecked, which is why a person reviewed everything client-facing. Comments also reflect the people who chose to write them, not a whole workforce.</p>
+
+</section>
+
+<div class="next-wrap">
+  <a class="next-card" href="project-aatt.html"><small>Previous project</small><strong>Australian Age Assurance Technology Trial</strong></a>
+  <a class="next-card" href="project-wellbeing.html"><small>Next project</small><strong>Wellbeing Driver Modelling</strong></a>
+</div>
+
+<div class="cta-bar">
+  <div class="cta-text"><strong>Interested in this kind of work?</strong> I'm always happy to talk about interesting problems.</div>
+  <a href="index.html#contact" class="btn-accent">Get in touch</a>
+</div>
+
+<footer>
+  <span>&copy; <span class="year">2026</span> Surya Naraynan Ramessh</span>
+  <span class="foot-links"><a href="mailto:suryanaraynanr1@gmail.com">Email</a><a href="https://www.linkedin.com/in/surya-naraynan/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/suryanaraynan" target="_blank" rel="noopener">GitHub</a><a href="Surya_CV.pdf">CV</a></span>
+</footer>
+
+<script>document.querySelectorAll(".year").forEach(function (y) { y.textContent = new Date().getFullYear(); });</script>
+<script src="assets/site.js" defer></script>
+<script src="assets/rag.js" defer></script>
+</body>
+</html>
